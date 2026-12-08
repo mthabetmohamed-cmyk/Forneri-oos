@@ -1,0 +1,12 @@
+{
+  "name": "adhoc-froneri-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ADHOC x FRONERI 2026 Ice Cream Availability Live Portal (Neon PostgreSQL + Vercel)",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}
