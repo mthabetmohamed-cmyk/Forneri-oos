@@ -4375,11 +4375,13 @@ body {
 }
 .btn-theme-toggle svg { width: 18px; height: 18px; }
 .btn-clear-filter {
+  flex: 0 0 auto !important;
   width: auto !important;
   position: relative;
-  padding: 5px 26px 5px 9px !important;
+  padding: 4px 26px 4px 9px !important;
   font-size: 11px !important;
-  min-height: 29px !important;
+  min-height: 30px !important;
+  height: 30px !important;
   border-radius: 8px !important;
   gap: 5px !important;
   background: linear-gradient(112deg, var(--brand-a), var(--brand-b)) !important;
@@ -7403,7 +7405,7 @@ body.dark-mode #exec-kpi-oos {
         <button class="btn-ask-ai" onclick="toggleAskAIDrawer(true)" title="Open Ask AI Analyst Assistant">
           <span>✨</span> Ask AI
         </button>
-        <span class="adhoc-user-pill" id="adhocUserPill" style="display:none; margin-inline-start:auto;">🍦 fronari</span>
+        <span class="adhoc-user-pill" id="adhocUserPill" style="display:none; margin-inline-start:auto;">● froneri</span>
         <button class="btn-sign-out" id="btnSignOut" type="button" onclick="handleAdhocLogout()" title="Sign out and return to ADHOC Portal" style="display:none;">🚪 Sign out</button>
       </div>
     </div>
