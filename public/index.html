@@ -17139,6 +17139,7 @@ async function handleAdhocLogin(e) {
 
     const session = json.user;
     CURRENT_ADHOC_USER = session;
+    try { sessionStorage.setItem('adhoc_tab_auth', '1'); } catch (ex) {}
     playIceCreamIntro(session);
   } catch (err) {
     if (errEl) errEl.textContent = 'Cannot reach authentication server. Deploy on Vercel with Neon DATABASE_URL.';
@@ -17150,7 +17151,8 @@ async function handleAdhocLogin(e) {
 }
 
 async function handleAdhocLogout() {
-  try { await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }); } catch (ex) {}
+  try { sessionStorage.removeItem('adhoc_tab_auth'); } catch (ex) {}
+  try { await fetch('/api/logout', { method: 'POST', credentials: 'same-origin', cache: 'no-store' }); } catch (ex) {}
   CURRENT_ADHOC_USER = null;
   // Wipe sensitive data from browser memory on logout
   DATA.rows = [];
@@ -17175,17 +17177,26 @@ async function handleAdhocLogout() {
 
 async function initAdhocAuth() {
   buildKineticAuthLanes();
-  try {
-    const res = await fetch('/api/me', { credentials: 'same-origin' });
-    const json = await res.json().catch(() => ({}));
-    if (res.ok && json.authenticated && json.user) {
-      CURRENT_ADHOC_USER = json.user;
-      applyUserRoleUI(json.user);
-      await initDailyData();
-      unlockAdhocWorkspace(json.user);
-      return;
-    }
-  } catch (e) { /* Stay locked if offline or unauthenticated */ }
+  let hasTabAuth = false;
+  try { hasTabAuth = sessionStorage.getItem('adhoc_tab_auth') === '1'; } catch (e) {}
+
+  if (hasTabAuth) {
+    try {
+      const res = await fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.authenticated && json.user) {
+        CURRENT_ADHOC_USER = json.user;
+        applyUserRoleUI(json.user);
+        await initDailyData();
+        unlockAdhocWorkspace(json.user);
+        return;
+      }
+    } catch (e) { /* Stay locked if offline or unauthenticated */ }
+    try { sessionStorage.removeItem('adhoc_tab_auth'); } catch (e) {}
+  } else {
+    // Every fresh tab / link opened from WhatsApp or Email MUST sign in first
+    try { await fetch('/api/logout', { method: 'POST', credentials: 'same-origin', cache: 'no-store' }); } catch (e) {}
+  }
 
   document.body.classList.add('adhoc-locked');
   applyUserRoleUI(null);
