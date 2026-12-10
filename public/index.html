@@ -8784,6 +8784,16 @@ function clearSlicer(key) {
   renderAll();
 }
 
+function isDateFilterActive() {
+  try {
+    const dates = typeof allDates === 'function' ? allDates() : [];
+    if (dates.length <= 1) return false;
+    if (typeof DATE_MODE !== 'undefined' && DATE_MODE !== 'cumulative') return true;
+    if (typeof ACTIVE_DATE !== 'undefined' && ACTIVE_DATE && ACTIVE_DATE !== dates[dates.length - 1]) return true;
+  } catch (e) {}
+  return false;
+}
+
 function clearAllFilters() {
   for (const key of Object.keys(filters)) {
     filters[key].clear();
@@ -8806,7 +8816,31 @@ function clearAllFilters() {
   if (insSkuSel) insSkuSel.value = 'ALL';
   const brChartSearch = document.getElementById('branchChartSearch');
   if (brChartSearch) brChartSearch.value = '';
+  if (typeof closeAdhocCalendar === 'function') closeAdhocCalendar();
+
+  const dates = typeof allDates === 'function' ? allDates() : [];
+  let dateReset = false;
+  if (dates.length) {
+    const earliest = dates[0];
+    const latest = dates[dates.length - 1];
+    if (DATE_MODE !== 'cumulative' || ACTIVE_DATE !== latest || DATE_FROM !== earliest || (typeof CUSTOM_DATES !== 'undefined' && CUSTOM_DATES.size > 0)) {
+      if (typeof CUSTOM_DATES !== 'undefined') CUSTOM_DATES.clear();
+      DATE_FROM = earliest;
+      ACTIVE_DATE = latest;
+      DATE_MODE = 'cumulative';
+      dateReset = true;
+    }
+  }
+
   rawCurrentPage = 1;
+  if (dateReset) {
+    if (typeof savePrefs === 'function') savePrefs();
+    if (typeof refreshDateSelect === 'function') refreshDateSelect();
+    if (typeof applyDateView === 'function') {
+      applyDateView();
+      return;
+    }
+  }
   renderAll();
 }
 
@@ -16903,6 +16937,7 @@ window.addEventListener('resize', () => { if (branchMap) setTimeout(() => branch
     if (!b || typeof filters === 'undefined') return;
     var c = 0;
     try { Object.keys(filters).forEach(function (k) { if (filters[k] && filters[k].size) c++; }); } catch (e) {}
+    try { if (typeof isDateFilterActive === 'function' && isDateFilterActive()) c++; } catch (e) {}
     b.setAttribute('data-count', String(c));
   }
   if (typeof renderAll === 'function') {
