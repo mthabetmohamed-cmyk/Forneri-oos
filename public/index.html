@@ -7045,8 +7045,8 @@ body.dark-mode .adhoc-logo-light { display: none; }
 }
 .trend-svg {
   width: 100%;
-  min-width: 520px;
-  height: 235px;
+  min-width: 640px;
+  height: 315px;
   display: block;
   overflow: visible;
 }
@@ -7971,7 +7971,7 @@ body.dark-mode #exec-kpi-oos {
           <!-- 0.4 INTERACTIVE DAILY AVAILABILITY TREND CHART -->
           <section class="section-card" id="section-daily-trend">
             <div class="pill-banner pill-blue">
-              <span class="pill-title-wrap">📈 Daily Availability Trend (Click Point to Filter Day)</span>
+              <span class="pill-title-wrap">Daily Availability Trend (Click Point to Filter Day)</span>
               <span class="pill-controls">
                 <div class="adhoc-seg" id="seg-trend-mode" role="group" aria-label="Trend series mode">
                   <button type="button" class="adhoc-seg-btn active" data-trend="overall" onclick="setDailyTrendMode('overall')">Overall &amp; MSL</button>
@@ -9115,9 +9115,11 @@ function renderDailyTrendChart() {
     }
   }
 
-  // Responsive SVG Geometry
-  const W = 920, H = 228;
-  const padL = 46, padR = 28, padT = 20, padB = 34;
+  // Responsive Full-Width SVG Geometry (fills 100% of card width cleanly)
+  const measuredW = container.clientWidth || Math.min(1480, (window.innerWidth || 1360) - 110);
+  const W = Math.max(960, Math.round(measuredW));
+  const H = 315;
+  const padL = 48, padR = 32, padT = 24, padB = 38;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const n = points.length;
@@ -9141,11 +9143,11 @@ function renderDailyTrendChart() {
   [0, 25, 50, 75, 100].forEach(v => {
     const y = yAt(v).toFixed(1);
     gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;
-    gridHtml += `<text x="${padL - 8}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10" font-weight="700">${v}%</text>`;
+    gridHtml += `<text x="${padL - 10}" y="${(Number(y) + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="11" font-weight="700">${v}%</text>`;
   });
   const yTarget = yAt(70).toFixed(1);
-  gridHtml += `<line x1="${padL}" y1="${yTarget}" x2="${W - padR}" y2="${yTarget}" stroke="#e5174b" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.65"/>`;
-  gridHtml += `<text x="${W - padR}" y="${(Number(yTarget) - 5).toFixed(1)}" text-anchor="end" fill="var(--brand-deep)" font-size="9.5" font-weight="800">Target 70%</text>`;
+  gridHtml += `<line x1="${padL}" y1="${yTarget}" x2="${W - padR}" y2="${yTarget}" stroke="#e5174b" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.7"/>`;
+  gridHtml += `<text x="${W - padR}" y="${(Number(yTarget) - 6).toFixed(1)}" text-anchor="end" fill="var(--brand-deep)" font-size="10.5" font-weight="800">Target 70%</text>`;
 
   let seriesHtml = '';
   if (DAILY_TREND_MODE === 'overall') {
@@ -9155,28 +9157,33 @@ function renderDailyTrendChart() {
       const lineD = smoothPath(ovCoords);
       const areaD = `${lineD} L ${ovCoords[ovCoords.length - 1][0].toFixed(1)} ${(padT + plotH).toFixed(1)} L ${ovCoords[0][0].toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
       seriesHtml += `<path d="${areaD}" fill="url(#trendAreaGrad)"/>`;
-      seriesHtml += `<path d="${lineD}" fill="none" stroke="url(#agPortal)" stroke-width="3" stroke-linecap="round"/>`;
+      seriesHtml += `<path d="${lineD}" fill="none" stroke="url(#agPortal)" stroke-width="3.2" stroke-linecap="round"/>`;
     } else if (ovCoords.length === 1) {
       const [cx, cy] = ovCoords[0];
-      seriesHtml += `<rect x="${(cx - 26).toFixed(1)}" y="${cy.toFixed(1)}" width="52" height="${(padT + plotH - cy).toFixed(1)}" rx="10" fill="url(#trendAreaGrad)" stroke="url(#agPortal)" stroke-width="2"/>`;
+      seriesHtml += `<rect x="${(cx - 28).toFixed(1)}" y="${cy.toFixed(1)}" width="56" height="${(padT + plotH - cy).toFixed(1)}" rx="10" fill="url(#trendAreaGrad)" stroke="url(#agPortal)" stroke-width="2"/>`;
     }
     if (mslCoords.length > 1) {
-      seriesHtml += `<path d="${smoothPath(mslCoords)}" fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+      seriesHtml += `<path d="${smoothPath(mslCoords)}" fill="none" stroke="#10b981" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>`;
     }
     points.forEach((p, i) => {
       const cx = xAt(i).toFixed(1);
-      const cy = yAt(p.pct).toFixed(1);
-      const r = p.isActive ? 7.5 : 5.5;
+      const cyNum = yAt(p.pct);
+      const cy = cyNum.toFixed(1);
+      const r = p.isActive ? 8 : 6.2;
+      let mslY = null;
       if (p.mslPct !== null) {
-        seriesHtml += `<circle cx="${cx}" cy="${yAt(p.mslPct).toFixed(1)}" r="4" fill="#10b981" stroke="#fff" stroke-width="1.5"/>`;
+        mslY = yAt(p.mslPct);
+        seriesHtml += `<circle cx="${cx}" cy="${mslY.toFixed(1)}" r="4.5" fill="#10b981" stroke="#fff" stroke-width="1.6"/>`;
       }
       if (p.isActive) {
-        seriesHtml += `<circle cx="${cx}" cy="${cy}" r="13" fill="rgba(229,23,75,0.22)"/>`;
+        seriesHtml += `<circle cx="${cx}" cy="${cy}" r="14" fill="rgba(229,23,75,0.22)"/>`;
       }
-      seriesHtml += `<circle class="trend-hit-node" cx="${cx}" cy="${cy}" r="${r}" fill="${p.isActive ? '#e5174b' : '#f5811f'}" stroke="#fff" stroke-width="2.2"
+      seriesHtml += `<circle class="trend-hit-node" cx="${cx}" cy="${cy}" r="${r}" fill="${p.isActive ? '#e5174b' : '#f5811f'}" stroke="#fff" stroke-width="2.4"
         onclick="clickTrendDay('${p.date}')"
         onmouseenter="showTrendTooltip(event, ${i})" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()"/>`;
-      seriesHtml += `<text x="${cx}" y="${(Number(cy) - 11).toFixed(1)}" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="800">${p.pct.toFixed(1)}%</text>`;
+      const placeBelow = mslY !== null && mslY < cyNum && (cyNum - mslY) < 28;
+      const lblY = placeBelow ? (cyNum + 21) : (cyNum - 13);
+      seriesHtml += `<text x="${cx}" y="${lblY.toFixed(1)}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">${p.pct.toFixed(1)}%</text>`;
     });
   } else {
     ['Nestle', 'Mondelez', 'Dolce'].forEach(cat => {
@@ -9186,27 +9193,27 @@ function renderDailyTrendChart() {
         return st && st.total ? { x: xAt(i), y: yAt((st.avail / st.total) * 100), pct: (st.avail / st.total) * 100, i, date: p.date } : null;
       }).filter(Boolean);
       if (coords.length > 1) {
-        seriesHtml += `<path d="${smoothPath(coords.map(c => [c.x, c.y]))}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
+        seriesHtml += `<path d="${smoothPath(coords.map(c => [c.x, c.y]))}" fill="none" stroke="${col}" stroke-width="2.8" stroke-linecap="round"/>`;
       }
       coords.forEach(c => {
-        seriesHtml += `<circle class="trend-hit-node" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="${col}" stroke="#fff" stroke-width="1.8"
+        seriesHtml += `<circle class="trend-hit-node" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5.6" fill="${col}" stroke="#fff" stroke-width="2"
           onclick="clickTrendDay('${c.date}')"
           onmouseenter="showTrendTooltip(event, ${c.i})" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()"/>`;
         if (points.length === 1) {
-          seriesHtml += `<text x="${(c.x + 12).toFixed(1)}" y="${(c.y + 4).toFixed(1)}" fill="${col}" font-size="10.5" font-weight="800">${cat} ${c.pct.toFixed(1)}%</text>`;
+          seriesHtml += `<text x="${(c.x + 12).toFixed(1)}" y="${(c.y + 4).toFixed(1)}" fill="${col}" font-size="11.5" font-weight="800">${cat} ${c.pct.toFixed(1)}%</text>`;
         }
       });
     });
   }
 
   // X-axis date labels (skip crowded ticks cleanly if many days)
-  const labelStep = n > 14 ? Math.ceil(n / 10) : 1;
+  const labelStep = n > 16 ? Math.ceil(n / 12) : 1;
   let xLabelsHtml = '';
   points.forEach((p, i) => {
     if (i % labelStep !== 0 && i !== n - 1) return;
     const cx = xAt(i).toFixed(1);
     const shortLbl = p.displayDate.length >= 10 ? p.displayDate.slice(0, 5) : p.displayDate;
-    xLabelsHtml += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${p.isActive ? 'var(--brand)' : 'var(--muted)'}" font-size="10.5" font-weight="${p.isActive ? '800' : '700'}" style="cursor:pointer;" onclick="clickTrendDay('${p.date}')">${escHtml(shortLbl)}</text>`;
+    xLabelsHtml += `<text x="${cx}" y="${H - 12}" text-anchor="middle" fill="${p.isActive ? 'var(--brand)' : 'var(--muted)'}" font-size="11.5" font-weight="${p.isActive ? '800' : '700'}" style="cursor:pointer;" onclick="clickTrendDay('${p.date}')">${escHtml(shortLbl)}</text>`;
   });
 
   container.innerHTML = `
@@ -13769,7 +13776,7 @@ const I18N_AR = {
   "🛰️ Satellite": "🛰️ قمر صناعي",
   "🫧 Clustering: ON": "🫧 التجميع: مُفعّل",
   "📍 Clustering: OFF": "📍 التجميع: مُتوقف",
-  "📈 Daily Availability Trend (Click Point to Filter Day)": "📈 ترند التوفر اليومي التفاعلي (اضغط على أي يوم للفلترة)",
+  "Daily Availability Trend (Click Point to Filter Day)": "ترند التوفر اليومي التفاعلي (اضغط على أي يوم للفلترة)",
   "Overall & MSL": "الإجمالي و MSL",
   "By Category": "حسب الفئة",
   "Category": "الفئة (Category)",
@@ -16890,7 +16897,14 @@ window.addEventListener('load', () => {
   };
   boot();
 });
-window.addEventListener('resize', () => { if (branchMap) setTimeout(() => branchMap.invalidateSize({ pan: false }), 120); });
+let _trendResizeTimer = null;
+window.addEventListener('resize', () => {
+  if (branchMap) setTimeout(() => branchMap.invalidateSize({ pan: false }), 120);
+  clearTimeout(_trendResizeTimer);
+  _trendResizeTimer = setTimeout(() => {
+    if (!document.body.classList.contains('adhoc-locked')) renderDailyTrendChart();
+  }, 160);
+});
 </script>
 <script id="filterbar-v3-js">
 (function () {
