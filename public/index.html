@@ -1250,59 +1250,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     padding: 8px;
   }
 
-  .btn-clear-filter {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 0;
-    padding: 10px 18px;
-    font-size: 18px;
-    font-weight: 800;
-    color: #0B4F84;
-    background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FB 100%);
-    border: 2px solid #2B7CB8;
-    border-radius: 14px;
-    box-shadow: 0 2px 6px rgba(0,84,159,0.10), inset 0 1px 0 #fff;
-    cursor: pointer;
-    transition: all 0.18s ease;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    letter-spacing: 0.2px;
-  }
-  .btn-clear-filter::before {
-    content: "✕";
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #EAF4FB;
-    border: 1px solid #B9D7EA;
-    color: #0B5F97;
-    font-size: 12px;
-    font-weight: 900;
-    line-height: 1;
-    flex: 0 0 auto;
-  }
-
-  .btn-clear-filter:hover {
-    background: linear-gradient(180deg, #F7FBFF 0%, #E4F1FA 100%);
-    border-color: #00549F;
-    color: #003E75;
-    box-shadow: 0 4px 10px rgba(0,84,159,0.16), inset 0 1px 0 #fff;
-    transform: translateY(-1px);
-  }
-  .btn-clear-filter:hover::before {
-    background: #DCEFFB;
-    border-color: #8FC1DF;
-  }
-
-  .btn-clear-filter:active {
-    transform: translateY(0);
-    box-shadow: 0 1px 3px rgba(0,0,0,0.18);
-  }
+  /* Legacy .btn-clear-filter rules replaced cleanly in #adhoc-portal-theme */
 
   /* Dark-mode crescent toggle (placed next to language button) */
   .btn-theme-toggle {
@@ -3859,39 +3807,8 @@ html[dir="rtl"] .filter-bar .slicer-dd.align-right .dd-pop { right: auto; left: 
 @media (max-width: 1100px) { .sidebar.filter-bar { display: flex; } }
 @media (max-width: 700px) { .filter-bar .slicer-box { border-left: 0; padding-left: 0; flex-wrap: wrap; } .filter-bar .slicer-dd > .slicer-header { min-width: 130px; } }
 
-/* Clear Filter button */
+/* Clear Filter button — styled exclusively in #adhoc-portal-theme below */
 .clear-filter-box { padding: 10px; background: linear-gradient(180deg, #F8FBFE 0%, #EAF3F9 100%); }
-.btn-clear-filter {
-  position: relative; flex: 1 1 auto; width: 100%; height: 46px; padding: 0 16px; border: 0; border-radius: 999px;
-  font-size: 15px; font-weight: 800; letter-spacing: .3px; color: #fff; cursor: pointer;
-  background: linear-gradient(135deg, #00AEEF 0%, #0079B8 100%);
-  box-shadow: 0 4px 10px rgba(0,121,184,.32), inset 0 1px 0 rgba(255,255,255,.38);
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease, opacity .15s ease;
-}
-.btn-clear-filter::before {
-  content: "↺"; width: 26px; height: 26px; border-radius: 50%; border: 0;
-  background: rgba(255,255,255,.24); color: #fff; font-size: 17px; font-weight: 900; line-height: 1;
-  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
-  transition: transform .35s ease, background .15s ease;
-}
-.btn-clear-filter:hover { background: linear-gradient(135deg, #12B8F6 0%, #0A86C6 100%); color: #fff; border: 0;
-  box-shadow: 0 7px 16px rgba(0,121,184,.38), inset 0 1px 0 rgba(255,255,255,.4); transform: translateY(-1px); }
-.btn-clear-filter:hover::before { background: rgba(255,255,255,.34); transform: rotate(-200deg); }
-.btn-clear-filter:active { transform: translateY(0) scale(.985); box-shadow: 0 2px 5px rgba(0,121,184,.35); }
-.btn-clear-filter:focus-visible { outline: 3px solid rgba(0,174,239,.45); outline-offset: 2px; }
-.btn-clear-filter[data-count="0"] { background: #fff; color: #0079B8; border: 2px solid #9BCBE3; box-shadow: 0 2px 6px rgba(0,121,184,.12), inset 0 1px 0 #fff; }
-.btn-clear-filter[data-count="0"]::before { background: #E6F4FB; color: #0079B8; }
-.btn-clear-filter[data-count="0"]:hover { background: #EAF6FD; border-color: #00AEEF; color: #00649A; box-shadow: 0 5px 12px rgba(0,121,184,.18); }
-.btn-clear-filter[data-count="0"]:hover::before { background: #D4ECF8; }
-.btn-clear-filter::after {
-  content: attr(data-count); position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fff; color: #0079B8;
-  font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: 0 1px 3px rgba(0,0,0,.2);
-}
-.btn-clear-filter[data-count="0"]::after, .btn-clear-filter:not([data-count])::after { display: none; }
-html[dir="rtl"] .btn-clear-filter::after { right: auto; left: 12px; }
 </style>
 <style id="adhoc-portal-theme">
 /* ============================================================================
@@ -4377,50 +4294,93 @@ body {
 .btn-clear-filter {
   flex: 0 0 auto !important;
   width: auto !important;
-  position: relative;
-  padding: 0 36px 0 13px !important;
+  max-width: max-content !important;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding-block: 0 !important;
+  padding-inline-start: 13px !important;
+  padding-inline-end: 36px !important;
+  font-family: var(--f-disp) !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
-  min-height: 38px !important;
-  height: 38px !important;
   border-radius: 11px !important;
-  gap: 7px !important;
   background: linear-gradient(112deg, var(--brand-a), var(--brand-b)) !important;
   color: #fff !important;
   border: 1px solid rgba(255, 255, 255, .18) !important;
   box-shadow: 0 8px 20px -10px var(--brand-glow) !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .14s ease, border-color .16s ease, box-shadow .18s ease, background .16s ease !important;
+}
+.btn-clear-filter:hover {
+  transform: translateY(-1.5px) !important;
+  box-shadow: 0 12px 26px -10px var(--brand-glow) !important;
 }
 .btn-clear-filter::before {
   content: "↺" !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   width: 20px !important;
   height: 20px !important;
+  border-radius: 50% !important;
   font-size: 13px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  flex: 0 0 auto !important;
   background: rgba(255, 255, 255, .24) !important;
   color: #fff !important;
   border: 0 !important;
+  transition: transform .3s ease !important;
 }
+.btn-clear-filter:hover::before { transform: rotate(-180deg); }
 .btn-clear-filter::after {
-  right: 9px !important;
+  content: attr(data-count) !important;
+  position: absolute !important;
+  inset-inline-end: 9px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
   min-width: 19px !important;
   height: 19px !important;
+  padding: 0 5px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   font-size: 11px !important;
+  font-weight: 800 !important;
   background: #fff !important;
   color: var(--brand-deep) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2) !important;
 }
-.btn-clear-filter[data-count="0"] {
-  padding: 0 14px !important;
-  background: color-mix(in srgb, var(--brand) 12%, var(--glass-2)) !important;
+.btn-clear-filter[data-count="0"],
+.btn-clear-filter:not([data-count]) {
+  padding-inline: 14px !important;
+  background: var(--glass-2) !important;
   color: var(--ink) !important;
-  border: 1px solid color-mix(in srgb, var(--brand) 38%, var(--glass-brd)) !important;
+  border: 1px solid color-mix(in srgb, var(--brand) 42%, var(--glass-brd)) !important;
   box-shadow: none !important;
 }
-.btn-clear-filter[data-count="0"]::before {
-  background: color-mix(in srgb, var(--brand) 22%, transparent) !important;
+.btn-clear-filter[data-count="0"]::after,
+.btn-clear-filter:not([data-count])::after {
+  display: none !important;
+}
+.btn-clear-filter[data-count="0"]::before,
+.btn-clear-filter:not([data-count])::before {
+  background: color-mix(in srgb, var(--brand) 20%, transparent) !important;
   color: var(--brand) !important;
 }
-.btn-clear-filter[data-count="0"]:hover {
+.btn-clear-filter[data-count="0"]:hover,
+.btn-clear-filter:not([data-count]):hover {
+  background: var(--glass-solid) !important;
   border-color: var(--brand) !important;
   color: var(--ink) !important;
+  box-shadow: 0 8px 18px -10px var(--brand-glow) !important;
 }
 
 /* ==================== GLASS FILTER BAR ==================== */
