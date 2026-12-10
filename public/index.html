@@ -15623,12 +15623,12 @@ function syncCalendarTriggerLabels() {
   }
   if (DATE_MODE === 'cumulative' && viewDays.length === dates.length && dates.length > 1) {
     lblTo.textContent = isAr ? `كل الأيام (${dates.length})` : `All Days (${dates.length})`;
-  } else if (DATE_MODE === 'multi' && viewDays.length > 1) {
-    lblTo.textContent = isAr ? `${viewDays.length} أيام محددة` : `${viewDays.length} Days Selected`;
-  } else if (viewDays.length > 1) {
-    lblTo.textContent = `${displayDate(viewDays[0].date).slice(0,5)} → ${displayDate(viewDays[viewDays.length - 1].date)}`;
-  } else {
+  } else if (viewDays.length === 1) {
     lblTo.textContent = displayDate(viewDays[0].date);
+  } else if (viewDays.length === 2) {
+    lblTo.textContent = `${displayDate(viewDays[0].date).slice(0,5)} + ${displayDate(viewDays[1].date).slice(0,5)}`;
+  } else {
+    lblTo.textContent = isAr ? `${viewDays.length} أيام محددة` : `${viewDays.length} Days Selected`;
   }
 }
 
@@ -15700,7 +15700,35 @@ function selectAllCalendarDays() {
 
 function selectAdhocCalendarDate(iso) {
   if (!iso) return;
-  CUSTOM_DATES.clear();
+  // Seed current selection into CUSTOM_DATES if coming from single-day mode
+  if (DATE_MODE === 'cumulative') {
+    // Switching from "All Days" starts fresh with the clicked day
+    CUSTOM_DATES = new Set([iso]);
+  } else if (DATE_MODE === 'day') {
+    if (ACTIVE_DATE === iso) {
+      CUSTOM_DATES = new Set([iso]);
+    } else {
+      CUSTOM_DATES = new Set([ACTIVE_DATE, iso]);
+    }
+  } else {
+    if (CUSTOM_DATES.has(iso)) {
+      if (CUSTOM_DATES.size > 1) CUSTOM_DATES.delete(iso);
+    } else {
+      CUSTOM_DATES.add(iso);
+    }
+  }
+  const sorted = [...CUSTOM_DATES].sort();
+  ACTIVE_DATE = sorted[sorted.length - 1] || iso;
+  DATE_MODE = sorted.length === 1 ? 'day' : 'multi';
+  savePrefs();
+  refreshDateSelect();
+  applyDateView();
+  renderAdhocCalendar();
+}
+
+function selectSingleLatestDay(iso) {
+  if (!iso) return;
+  CUSTOM_DATES = new Set([iso]);
   ACTIVE_DATE = iso;
   DATE_MODE = 'day';
   closeAdhocCalendar();
@@ -15726,6 +15754,9 @@ function renderAdhocCalendar() {
   const daysInMonth = new Date(CAL_VIEW_YEAR, CAL_VIEW_MONTH + 1, 0).getDate();
   const pad2 = n => (n < 10 ? '0' + n : '' + n);
 
+  const selectedSet = new Set(getViewDays(ACTIVE_DATE, DATE_MODE).map(d => d.date));
+  const isAllMode = DATE_MODE === 'cumulative' && selectedSet.size === dates.length && dates.length > 1;
+
   let cellsHtml = '';
   for (let i = 0; i < firstDow; i++) {
     cellsHtml += '<span class="adhoc-cal-day is-pad"></span>';
@@ -15737,8 +15768,8 @@ function renderAdhocCalendar() {
       const st = dayObj.stats || summarizeDay(dayObj);
       const pct = st.checks ? (st.avail / st.checks) * 100 : 0;
       const dotCol = pct <= 0 ? '#6B0F2B' : (pct >= 60 ? '#16A34A' : (pct >= 40 ? '#F59E0B' : '#DC2626'));
-      const isSel = (DATE_MODE === 'day' && iso === ACTIVE_DATE);
-      const inRange = (DATE_MODE === 'cumulative' && iso <= ACTIVE_DATE);
+      const isSel = !isAllMode && selectedSet.has(iso);
+      const inRange = isAllMode;
       const tip = `${displayDate(iso)} · ${pct.toFixed(1)}% (${(st.checks || 0).toLocaleString()} checks)`;
       cellsHtml += `<button type="button" class="adhoc-cal-day has-data${isSel ? ' is-selected' : ''}${inRange ? ' in-range' : ''}"
         title="${escHtml(tip)}" onclick="selectAdhocCalendarDate('${iso}')">
@@ -15759,9 +15790,10 @@ function renderAdhocCalendar() {
     <div class="adhoc-cal-dow">${(isAr ? dowAr : dowEn).map(x => `<span>${x}</span>`).join('')}</div>
     <div class="adhoc-cal-grid">${cellsHtml}</div>
     <div class="adhoc-cal-foot">
-      <button type="button" class="adhoc-cal-latest" onclick="selectAllCalendarDays()">${isAr ? `كل الأيام (${dates.length})` : `All Days (${dates.length})`}</button>
+      <button type="button" class="adhoc-cal-latest" onclick="selectAllCalendarDays()">${isAr ? `الكل (${dates.length})` : `All (${dates.length})`}</button>
       <div class="adhoc-cal-foot-actions">
-        ${latestIso ? `<button type="button" class="adhoc-cal-latest" onclick="selectAdhocCalendarDate('${latestIso}')">${isAr ? 'أحدث يوم' : 'Latest'}</button>` : ''}
+        ${latestIso ? `<button type="button" class="adhoc-cal-latest" onclick="selectSingleLatestDay('${latestIso}')">${isAr ? 'أحدث يوم' : 'Latest'}</button>` : ''}
+        <button type="button" class="adhoc-cal-latest" onclick="closeAdhocCalendar()">${isAr ? 'تم' : 'Done'}</button>
       </div>
     </div>
   `;
