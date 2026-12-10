@@ -9305,7 +9305,8 @@ function paintTrendBentoParts() {
       }
     });
   } else {
-    ['Nestle', 'Mondelez', 'Dolce'].forEach(cat => {
+    const catList = ['Nestle', 'Mondelez', 'Dolce'];
+    catList.forEach(cat => {
       const col = STACK_BRAND_COLORS[cat] || '#ef4a28';
       const coords = points.map((p, i) => {
         const st = p.byCat[cat];
@@ -9318,7 +9319,62 @@ function paintTrendBentoParts() {
       }
       coords.forEach(c => {
         const isFoc = c.i === focusIdx;
-        seriesHtml += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isFoc ? 6.2 : 3.6}" fill="${isFoc ? col : 'var(--glass-solid)'}" stroke="${isFoc ? '#ffffff' : col}" stroke-width="${isFoc ? 2.2 : 2}"/>`;
+        const nodeCol = c.pct <= 0 ? '#6B0F2B' : col;
+        seriesHtml += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isFoc ? 6.2 : 3.8}" fill="${isFoc ? nodeCol : 'var(--glass-solid)'}" stroke="${isFoc ? '#ffffff' : nodeCol}" stroke-width="${isFoc ? 2.2 : 2}"/>`;
+      });
+    });
+
+    // Smart collision-free % labels for every Category on every day
+    points.forEach((p, i) => {
+      const isFoc = i === focusIdx;
+      const cx = xAt(i);
+      const dayItems = catList.map(cat => {
+        const st = p.byCat[cat];
+        if (!st || !st.total) return null;
+        const pct = (st.avail / st.total) * 100;
+        const baseCol = STACK_BRAND_COLORS[cat] || '#ef4a28';
+        return {
+          cat,
+          pct,
+          y: yAt(pct),
+          col: pct <= 0 ? '#6B0F2B' : baseCol,
+          lblY: 0
+        };
+      }).filter(Boolean).sort((a, b) => a.y - b.y); // top-to-bottom (smallest y = highest %)
+
+      dayItems.forEach((item, idx) => {
+        const aboveGap = idx > 0 ? (item.y - dayItems[idx - 1].y) : 999;
+        const belowGap = idx < dayItems.length - 1 ? (dayItems[idx + 1].y - item.y) : 999;
+        let placeBelow = false;
+        if (idx === 0) {
+          placeBelow = item.y <= (padT + 18);
+        } else if (aboveGap < 34 && belowGap >= 26) {
+          placeBelow = true;
+        } else if (item.y <= (padT + 18)) {
+          placeBelow = true;
+        }
+        if (placeBelow && (yBase - item.y) < 16) placeBelow = false;
+        item.lblY = placeBelow ? (item.y + (isFoc ? 20 : 17)) : (item.y - (isFoc ? 13 : 10));
+      });
+
+      // Final vertical de-overlap pass within the day column
+      const minGap = isFoc ? 21 : 15;
+      for (let k = 1; k < dayItems.length; k++) {
+        if (dayItems[k].lblY - dayItems[k - 1].lblY < minGap) {
+          dayItems[k].lblY = Math.min(yBase - 4, dayItems[k - 1].lblY + minGap);
+        }
+      }
+
+      dayItems.forEach(item => {
+        const txt = `${item.pct.toFixed(1)}%`;
+        if (isFoc) {
+          const pillW = 46, pillH = 19;
+          const py = item.lblY - 13;
+          seriesHtml += `<rect x="${(cx - pillW / 2).toFixed(1)}" y="${py.toFixed(1)}" width="${pillW}" height="${pillH}" rx="9.5" fill="${item.col}" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1"/>`;
+          seriesHtml += `<text x="${cx.toFixed(1)}" y="${(py + 13).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">${txt}</text>`;
+        } else {
+          seriesHtml += `<text x="${cx.toFixed(1)}" y="${item.lblY.toFixed(1)}" text-anchor="middle" fill="${item.col}" stroke="var(--glass-solid)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round" font-size="10.5" font-weight="800">${txt}</text>`;
+        }
       });
     });
   }
