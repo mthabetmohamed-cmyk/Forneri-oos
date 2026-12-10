@@ -38,7 +38,27 @@ module.exports = async function handler(req, res) {
         savedAt: Math.round(Number(r.saved_at_ms) || Date.now())
       }));
 
-      return res.status(200).json({ ok: true, storage: 'neon', days });
+      const masterRows = await sql`
+        SELECT
+          key,
+          payload_json,
+          file_name,
+          updated_by,
+          EXTRACT(EPOCH FROM updated_at) * 1000 AS updated_at_ms
+        FROM portal_master
+      `;
+      const master = { road: null, sku: null };
+      for (const mr of masterRows) {
+        if (mr.key === 'road' || mr.key === 'sku') {
+          master[mr.key] = Object.assign({}, mr.payload_json || {}, {
+            fileName: mr.file_name || '',
+            updatedBy: mr.updated_by || '',
+            updatedAt: Math.round(Number(mr.updated_at_ms) || Date.now())
+          });
+        }
+      }
+
+      return res.status(200).json({ ok: true, storage: 'neon', days, master });
     }
 
     if (req.method === 'POST') {
@@ -46,6 +66,33 @@ module.exports = async function handler(req, res) {
         return res.status(403).json({ error: 'Admin privileges required to upload daily data.' });
       }
       const day = await readJsonBody(req);
+
+      // Master reference upload (Road Data with GPS coordinates OR SKU List / MSL)
+      if (day && (day.masterKey === 'road' || day.masterKey === 'sku')) {
+        if (!day.payload || typeof day.payload !== 'object') {
+          return res.status(400).json({ error: 'Invalid master data payload.' });
+        }
+        const mKey = day.masterKey;
+        const fName = String(day.fileName || '').slice(0, 260);
+        await sql`
+          INSERT INTO portal_master (key, payload_json, file_name, updated_by, updated_at)
+          VALUES (
+            ${mKey},
+            ${JSON.stringify(day.payload)}::jsonb,
+            ${fName},
+            ${session.user},
+            NOW()
+          )
+          ON CONFLICT (key) DO UPDATE SET
+            payload_json = EXCLUDED.payload_json,
+            file_name = EXCLUDED.file_name,
+            updated_by = EXCLUDED.updated_by,
+            updated_at = NOW()
+        `;
+        await logAudit(sql, session.user, session.role, `master_${mKey}_upload`, fName || mKey);
+        return res.status(200).json({ ok: true, masterKey: mKey, updatedAt: Date.now() });
+      }
+
       const reportDate = String(day && day.date || '').trim();
       if (!/^\d{4}-\d{2}-\d{2}$/.test(reportDate) || !day.meta || !Array.isArray(day.rows)) {
         return res.status(400).json({ error: 'Invalid daily report payload.' });

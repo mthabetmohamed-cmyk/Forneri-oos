@@ -82,15 +82,34 @@ async function runBootstrap() {
     )
   `;
 
-  // Seed default Client & Admin accounts if not present (salted scrypt hashes)
+  await sql`
+    CREATE TABLE IF NOT EXISTS portal_master (
+      key TEXT PRIMARY KEY,
+      payload_json JSONB NOT NULL,
+      file_name TEXT,
+      updated_by TEXT,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `;
+
+  // Seed/migrate default Client (froneri) & Admin (admin) accounts (salted scrypt hashes)
   const existingUsers = await sql`SELECT username FROM portal_users`;
   const userSet = new Set(existingUsers.map(u => u.username));
 
-  if (!userSet.has('fronari')) {
+  if (userSet.has('fronari') && !userSet.has('froneri')) {
+    await sql`UPDATE portal_users SET username = 'froneri' WHERE username = 'fronari'`;
+    userSet.delete('fronari');
+    userSet.add('froneri');
+  } else if (userSet.has('fronari') && userSet.has('froneri')) {
+    await sql`DELETE FROM portal_users WHERE username = 'fronari'`;
+    userSet.delete('fronari');
+  }
+
+  if (!userSet.has('froneri')) {
     const clientPass = process.env.SEED_CLIENT_PASS || '1234';
     await sql`
       INSERT INTO portal_users (username, password_hash, role, display_label)
-      VALUES ('fronari', ${hashPassword(clientPass)}, 'client', 'FRONERI Client')
+      VALUES ('froneri', ${hashPassword(clientPass)}, 'client', 'FRONERI Client')
       ON CONFLICT (username) DO NOTHING
     `;
   }
