@@ -7190,6 +7190,179 @@ body.dark-mode #exec-kpi-oos {
   color: #FFFFFF !important;
   border: 1px solid #9F1239;
 }
+
+/* ==================== CUSTOM ADHOC GLASS CALENDAR DATE PICKER ==================== */
+.cal-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--glass-brd);
+  background: var(--glass-solid);
+  color: var(--ink);
+  font-family: var(--f-disp);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.cal-trigger-btn:hover,
+.cal-trigger-btn.open {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-subtle);
+}
+.cal-trigger-btn .cal-caret {
+  font-size: 10px;
+  opacity: .72;
+  transition: transform .15s ease;
+}
+.cal-trigger-btn.open .cal-caret { transform: rotate(180deg); }
+
+#adhocCalPopover {
+  position: fixed;
+  z-index: 9500;
+  width: 304px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--glass-solid);
+  border: 1px solid var(--glass-brd);
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08) inset;
+  backdrop-filter: blur(24px) saturate(1.45);
+  -webkit-backdrop-filter: blur(24px) saturate(1.45);
+  display: none;
+  user-select: none;
+}
+#adhocCalPopover.open { display: block; animation: calPopIn .16s cubic-bezier(.2,.8,.2,1); }
+@keyframes calPopIn {
+  from { opacity: 0; transform: translateY(-6px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.adhoc-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.adhoc-cal-month {
+  font-family: var(--f-disp);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: .2px;
+}
+.adhoc-cal-nav {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid var(--glass-brd);
+  background: var(--glass-2);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color .14s, background .14s;
+}
+.adhoc-cal-nav:hover { border-color: var(--brand); background: var(--brand-subtle); color: var(--brand); }
+.adhoc-cal-dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-bottom: 5px;
+  text-align: center;
+  font-family: var(--f-disp);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.adhoc-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.adhoc-cal-day {
+  position: relative;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--f-disp);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: default;
+  opacity: .26;
+}
+.adhoc-cal-day.is-pad { visibility: hidden; pointer-events: none; }
+.adhoc-cal-day.has-data {
+  opacity: 1;
+  color: var(--ink);
+  background: var(--glass-2);
+  border-color: var(--glass-brd);
+  cursor: pointer;
+  transition: transform .12s ease, border-color .14s ease, background .14s ease;
+}
+.adhoc-cal-day.has-data:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand);
+  background: var(--brand-subtle);
+}
+.adhoc-cal-day.in-range {
+  background: color-mix(in srgb, var(--brand) 16%, var(--glass-2));
+  border-color: color-mix(in srgb, var(--brand) 36%, transparent);
+}
+.adhoc-cal-day.is-selected {
+  background: linear-gradient(112deg, var(--brand-a), var(--brand-b)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px -6px var(--brand-glow);
+}
+.adhoc-cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  display: block;
+}
+.adhoc-cal-day.is-selected .adhoc-cal-dot {
+  background: #fff !important;
+  box-shadow: 0 0 4px rgba(255,255,255,.8);
+}
+.adhoc-cal-foot {
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.adhoc-cal-latest {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--brand) 42%, var(--glass-brd));
+  background: var(--brand-subtle);
+  color: var(--brand-deep);
+  font-family: var(--f-disp);
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.adhoc-cal-latest:hover { background: var(--brand); color: #fff; }
 </style>
 </head>
 <body class="adhoc-locked">
@@ -7383,9 +7556,15 @@ body.dark-mode #exec-kpi-oos {
       </div>
       <div class="date-range-row is-hidden" id="dateRangeRow">
         <span class="date-range-label">From</span>
-        <select class="date-select" id="dateFromSelect" onchange="onDateFromChange()" title="Start of the reporting range"></select>
+        <select class="date-select" id="dateFromSelect" onchange="onDateFromChange()" title="Start of the reporting range" style="display:none;"></select>
+        <button type="button" class="cal-trigger-btn" id="calTriggerFrom" onclick="openAdhocCalendar('from', this)" title="Choose start date from calendar">
+          <span>📅</span><span id="calLabelFrom">--</span><span class="cal-caret">▾</span>
+        </button>
       </div>
-      <select class="date-select" id="dateSelect" onchange="onDateSelectChange()" title="End of the reporting period"></select>
+      <select class="date-select" id="dateSelect" onchange="onDateSelectChange()" title="End of the reporting period" style="display:none;"></select>
+      <button type="button" class="cal-trigger-btn" id="calTriggerTo" onclick="openAdhocCalendar('to', this)" title="Choose uploaded report date from calendar">
+        <span>📅</span><span id="calLabelTo">--</span><span class="cal-caret">▾</span>
+      </button>
       <div class="date-mode-toggle">
         <button class="date-mode-btn" id="dateModeDay" onclick="setDateMode('day')" title="Show only the selected day">📅 Day</button>
         <button class="date-mode-btn" id="dateModeRange" onclick="setDateMode('range')" title="Show the range between the From and To dates">📆 Range</button>
@@ -15266,12 +15445,14 @@ function refreshDateSelect() {
   }
   const count = document.getElementById('dateCountBadge');
   if (count) count.textContent = getViewDays(ACTIVE_DATE, DATE_MODE).length;
+  syncCalendarTriggerLabels();
 }
 function updateDateUI() {
   const sel = document.getElementById('dateSelect');
   if (sel) sel.value = ACTIVE_DATE;
   const fromSel = document.getElementById('dateFromSelect');
   if (fromSel) fromSel.value = DATE_FROM;
+  syncCalendarTriggerLabels();
   const rangeRow = document.getElementById('dateRangeRow');
   if (rangeRow) rangeRow.classList.toggle('is-hidden', DATE_MODE !== 'range');
 
@@ -15328,6 +15509,167 @@ function setDateMode(mode) {
   savePrefs();
   refreshDateSelect();
   applyDateView();
+}
+
+/* ===================== Custom Glass Calendar Date Picker ===================== */
+let CAL_TARGET = null; // 'to' | 'from'
+let CAL_VIEW_YEAR = 2026;
+let CAL_VIEW_MONTH = 10; // 0-indexed (0 = Jan .. 11 = Dec)
+let CAL_ANCHOR_BTN = null;
+
+function ensureCalendarPopover() {
+  let pop = document.getElementById('adhocCalPopover');
+  if (!pop) {
+    pop = document.createElement('div');
+    pop.id = 'adhocCalPopover';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Select report date');
+    document.body.appendChild(pop);
+    document.addEventListener('click', (e) => {
+      if (!pop.classList.contains('open')) return;
+      if (pop.contains(e.target)) return;
+      if (e.target.closest && e.target.closest('.cal-trigger-btn')) return;
+      closeAdhocCalendar();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAdhocCalendar();
+    });
+    window.addEventListener('resize', () => {
+      if (pop.classList.contains('open')) closeAdhocCalendar();
+    });
+  }
+  return pop;
+}
+
+function syncCalendarTriggerLabels() {
+  const lblTo = document.getElementById('calLabelTo');
+  const lblFrom = document.getElementById('calLabelFrom');
+  if (lblTo) lblTo.textContent = ACTIVE_DATE ? displayDate(ACTIVE_DATE) : '--';
+  if (lblFrom) lblFrom.textContent = DATE_FROM ? displayDate(DATE_FROM) : '--';
+}
+
+function closeAdhocCalendar() {
+  const pop = document.getElementById('adhocCalPopover');
+  if (pop) pop.classList.remove('open');
+  document.querySelectorAll('.cal-trigger-btn.open').forEach(b => b.classList.remove('open'));
+  CAL_TARGET = null;
+  CAL_ANCHOR_BTN = null;
+}
+
+function openAdhocCalendar(target, btnEl) {
+  const pop = ensureCalendarPopover();
+  if (pop.classList.contains('open') && CAL_TARGET === target) {
+    closeAdhocCalendar();
+    return;
+  }
+  CAL_TARGET = target;
+  CAL_ANCHOR_BTN = btnEl;
+  document.querySelectorAll('.cal-trigger-btn.open').forEach(b => b.classList.remove('open'));
+  if (btnEl) btnEl.classList.add('open');
+
+  const refIso = (target === 'from' ? DATE_FROM : ACTIVE_DATE) || (allDates().slice(-1)[0]) || '2026-12-01';
+  const m = String(refIso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) {
+    CAL_VIEW_YEAR = Number(m[1]);
+    CAL_VIEW_MONTH = Number(m[2]) - 1;
+  }
+  renderAdhocCalendar();
+  pop.classList.add('open');
+
+  // Position cleanly under trigger button, keeping inside viewport
+  if (btnEl) {
+    const r = btnEl.getBoundingClientRect();
+    const pw = 304;
+    const ph = pop.offsetHeight || 310;
+    let left = r.left;
+    if (document.documentElement.getAttribute('dir') === 'rtl') left = r.right - pw;
+    if (left + pw > window.innerWidth - 10) left = window.innerWidth - pw - 10;
+    if (left < 10) left = 10;
+    let top = r.bottom + 8;
+    if (top + ph > window.innerHeight - 10) top = Math.max(10, r.top - ph - 8);
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+}
+
+function shiftAdhocCalendarMonth(delta) {
+  CAL_VIEW_MONTH += delta;
+  if (CAL_VIEW_MONTH < 0) { CAL_VIEW_MONTH = 11; CAL_VIEW_YEAR -= 1; }
+  else if (CAL_VIEW_MONTH > 11) { CAL_VIEW_MONTH = 0; CAL_VIEW_YEAR += 1; }
+  renderAdhocCalendar();
+}
+
+function selectAdhocCalendarDate(iso) {
+  if (!iso) return;
+  if (CAL_TARGET === 'from') {
+    DATE_FROM = iso;
+    if (DATE_FROM > ACTIVE_DATE) ACTIVE_DATE = DATE_FROM;
+  } else {
+    ACTIVE_DATE = iso;
+    if (DATE_MODE === 'range' && DATE_FROM > ACTIVE_DATE) DATE_FROM = ACTIVE_DATE;
+  }
+  closeAdhocCalendar();
+  savePrefs();
+  refreshDateSelect();
+  applyDateView();
+}
+
+function renderAdhocCalendar() {
+  const pop = ensureCalendarPopover();
+  const dayMap = allDayMap();
+  const dates = [...dayMap.keys()].sort();
+  const latestIso = dates[dates.length - 1] || '';
+  const isAr = (typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'ar');
+
+  const monthsEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const monthsAr = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const dowEn = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  const dowAr = ['ح','ن','ث','ر','خ','ج','س'];
+
+  const monthLabel = (isAr ? monthsAr[CAL_VIEW_MONTH] : monthsEn[CAL_VIEW_MONTH]) + ' ' + CAL_VIEW_YEAR;
+  const firstDow = new Date(CAL_VIEW_YEAR, CAL_VIEW_MONTH, 1).getDay();
+  const daysInMonth = new Date(CAL_VIEW_YEAR, CAL_VIEW_MONTH + 1, 0).getDate();
+
+  const selectedIso = CAL_TARGET === 'from' ? DATE_FROM : ACTIVE_DATE;
+  const pad2 = n => (n < 10 ? '0' + n : '' + n);
+
+  let cellsHtml = '';
+  for (let i = 0; i < firstDow; i++) {
+    cellsHtml += '<span class="adhoc-cal-day is-pad"></span>';
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${CAL_VIEW_YEAR}-${pad2(CAL_VIEW_MONTH + 1)}-${pad2(d)}`;
+    const dayObj = dayMap.get(iso);
+    if (dayObj) {
+      const st = dayObj.stats || summarizeDay(dayObj);
+      const pct = st.checks ? (st.avail / st.checks) * 100 : 0;
+      const dotCol = pct <= 0 ? '#6B0F2B' : (pct >= 60 ? '#16A34A' : (pct >= 40 ? '#F59E0B' : '#DC2626'));
+      const isSel = iso === selectedIso;
+      const inRange = DATE_MODE === 'range' && DATE_FROM && ACTIVE_DATE && iso >= DATE_FROM && iso <= ACTIVE_DATE && !isSel;
+      const tip = `${displayDate(iso)} · ${pct.toFixed(1)}% (${(st.checks || 0).toLocaleString()} checks)`;
+      cellsHtml += `<button type="button" class="adhoc-cal-day has-data${isSel ? ' is-selected' : ''}${inRange ? ' in-range' : ''}"
+        title="${escHtml(tip)}" onclick="selectAdhocCalendarDate('${iso}')">
+        <span>${d}</span>
+        <i class="adhoc-cal-dot" style="background:${dotCol};"></i>
+      </button>`;
+    } else {
+      cellsHtml += `<span class="adhoc-cal-day" aria-disabled="true">${d}</span>`;
+    }
+  }
+
+  pop.innerHTML = `
+    <div class="adhoc-cal-head">
+      <button type="button" class="adhoc-cal-nav" onclick="shiftAdhocCalendarMonth(-1)" aria-label="Previous month">‹</button>
+      <div class="adhoc-cal-month">${escHtml(monthLabel)}</div>
+      <button type="button" class="adhoc-cal-nav" onclick="shiftAdhocCalendarMonth(1)" aria-label="Next month">›</button>
+    </div>
+    <div class="adhoc-cal-dow">${(isAr ? dowAr : dowEn).map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="adhoc-cal-grid">${cellsHtml}</div>
+    <div class="adhoc-cal-foot">
+      <span>${isAr ? `${dates.length} يوم مرفوع` : `${dates.length} uploaded day(s)`}</span>
+      ${latestIso ? `<button type="button" class="adhoc-cal-latest" onclick="selectAdhocCalendarDate('${latestIso}')">${isAr ? 'أحدث يوم' : 'Latest'} (${escHtml(displayDate(latestIso))})</button>` : ''}
+    </div>
+  `;
 }
 
 /* ============================ import UI ============================ */
