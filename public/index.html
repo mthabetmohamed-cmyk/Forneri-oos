@@ -7422,8 +7422,11 @@ body.dark-mode #exec-kpi-oos {
   gap: 6px;
 }
 .date-control-box.cal-only-box {
-  padding: 4px 6px !important;
+  padding: 0 !important;
   gap: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid color-mix(in srgb, var(--brand) 38%, var(--glass-brd)) !important;
+  background: var(--glass-solid) !important;
 }
 .date-control-box.cal-only-box .slicer-header,
 .date-control-box.cal-only-box .date-range-row,
@@ -7432,11 +7435,30 @@ body.dark-mode #exec-kpi-oos {
   display: none !important;
 }
 .cal-trigger-btn.cal-solo {
-  height: 32px;
-  padding: 0 13px;
+  height: auto;
+  padding: 6px 12px;
   border: 0;
+  border-radius: 999px;
   background: transparent;
-  font-size: 12.5px;
+  font-size: 12px;
+  gap: 6px;
+}
+.cal-trigger-btn.cal-solo .cal-title {
+  font-family: var(--f-disp);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.cal-trigger-btn.cal-solo .cal-summary {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--brand-deep);
+  white-space: nowrap;
+}
+.cal-trigger-btn.cal-solo .cal-caret {
+  color: var(--brand);
+  font-size: 11px;
 }
 .cal-trigger-btn.cal-solo:hover,
 .cal-trigger-btn.cal-solo.open {
@@ -7642,8 +7664,8 @@ body.dark-mode #exec-kpi-oos {
         </button>
       </div>
       <select class="date-select" id="dateSelect" onchange="onDateSelectChange()" title="End of the reporting period" style="display:none;"></select>
-      <button type="button" class="cal-trigger-btn cal-solo" id="calTriggerTo" onclick="openAdhocCalendar('to', this)" title="Open Calendar — pick any day, range, multiple days, or all days">
-        <span>📅</span><span id="calLabelTo">--</span><span class="cal-caret">▾</span>
+      <button type="button" class="cal-trigger-btn cal-solo" id="calTriggerTo" onclick="openAdhocCalendar('to', this)" title="Date Range — open calendar to pick day(s)">
+        <span class="cal-icon">📅</span><span class="cal-title" id="calTitleLabel">Date Range</span><span class="cal-summary" id="calLabelTo">--</span><span class="cal-caret">▾</span>
       </button>
       <div class="date-mode-toggle">
         <button class="date-mode-btn" id="dateModeDay" onclick="setDateMode('day')" title="Show only the selected day">📅 Day</button>
@@ -15649,22 +15671,24 @@ function ensureCalendarPopover() {
 
 function syncCalendarTriggerLabels() {
   const lblTo = document.getElementById('calLabelTo');
+  const titleEl = document.getElementById('calTitleLabel');
   if (!lblTo) return;
   const isAr = (typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'ar');
+  if (titleEl) titleEl.textContent = isAr ? 'الفترة' : 'Date Range';
   const dates = allDates();
   const viewDays = getViewDays(ACTIVE_DATE, DATE_MODE);
   if (!dates.length || !viewDays.length) {
-    lblTo.textContent = isAr ? 'التقويم' : 'Calendar';
+    lblTo.textContent = isAr ? 'الكل' : 'All';
     return;
   }
   if (DATE_MODE === 'cumulative' && viewDays.length === dates.length && dates.length > 1) {
-    lblTo.textContent = isAr ? `كل الأيام (${dates.length})` : `All Days (${dates.length})`;
+    lblTo.textContent = isAr ? `الكل (${dates.length})` : `All (${dates.length})`;
   } else if (viewDays.length === 1) {
     lblTo.textContent = displayDate(viewDays[0].date);
   } else if (viewDays.length === 2) {
     lblTo.textContent = `${displayDate(viewDays[0].date).slice(0,5)} + ${displayDate(viewDays[1].date).slice(0,5)}`;
   } else {
-    lblTo.textContent = isAr ? `${viewDays.length} أيام محددة` : `${viewDays.length} Days Selected`;
+    lblTo.textContent = isAr ? `${viewDays.length} أيام` : `${viewDays.length} Days`;
   }
 }
 
