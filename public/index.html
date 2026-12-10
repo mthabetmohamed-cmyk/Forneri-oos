@@ -4497,10 +4497,29 @@ html[dir="rtl"] .sidebar.filter-bar .slicer-box {
 }
 
 /* Dropdown Slicers */
+.filter-bar .slicer-box.slicer-dd {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  padding: 0 !important;
+}
+.filter-bar [data-key="ct"] { order: 2; }
+.filter-bar [data-key="sb"] { order: 3; }
+.filter-bar [data-key="sk"] { order: 4; }
+.filter-bar [data-key="ms"] { order: 5; }
+.filter-bar [data-key="ch"] { order: 6; }
+.filter-bar [data-key="br"] { order: 7; }
+.filter-bar [data-key="mc"] { order: 8; }
+.filter-bar [data-key="cl"] { order: 9; }
+.filter-bar [data-key="gv"] { order: 10; }
 .filter-bar .slicer-dd > .slicer-header {
+  min-width: auto !important;
+  padding: 6px 11px !important;
   border: 1px solid var(--glass-brd) !important;
   background: var(--glass-solid) !important;
   color: var(--ink) !important;
+}
+.filter-bar .dd-pop.dd-compact {
+  width: 220px;
 }
 .filter-bar .slicer-dd > .slicer-header:hover {
   border-color: var(--brand) !important;
@@ -7642,36 +7661,48 @@ body.dark-mode #exec-kpi-oos {
     </div>
 
     <!-- MSL Slicer -->
-    <div class="slicer-box slicer-chips" data-key="ms">
-      <div class="slicer-header">
+    <div class="slicer-box slicer-dd" data-key="ms">
+      <div class="slicer-header" role="button" tabindex="0" aria-haspopup="listbox">
         <span class="slicer-title">MSL</span>
+        <span class="dd-summary" id="ddSum-ms">All</span>
+        <span class="dd-caret">▾</span>
         <div class="slicer-actions">
           <button class="slicer-btn-mini" title="Clear MSL" onclick="clearSlicer('ms')">✕</button>
         </div>
       </div>
-      <div class="slicer-list horizontal" id="slicer-ms"></div>
+      <div class="dd-pop dd-compact">
+        <div class="slicer-list" id="slicer-ms"></div>
+      </div>
     </div>
 
     <!-- Classification Slicer -->
-    <div class="slicer-box slicer-chips" data-key="cl">
-      <div class="slicer-header">
+    <div class="slicer-box slicer-dd" data-key="cl">
+      <div class="slicer-header" role="button" tabindex="0" aria-haspopup="listbox">
         <span class="slicer-title">Classification</span>
+        <span class="dd-summary" id="ddSum-cl">All</span>
+        <span class="dd-caret">▾</span>
         <div class="slicer-actions">
           <button class="slicer-btn-mini" title="Clear Classification" onclick="clearSlicer('cl')">✕</button>
         </div>
       </div>
-      <div class="slicer-list" id="slicer-cl"></div>
+      <div class="dd-pop dd-compact">
+        <div class="slicer-list" id="slicer-cl"></div>
+      </div>
     </div>
 
     <!-- Governorate Slicer -->
-    <div class="slicer-box slicer-chips" data-key="gv">
-      <div class="slicer-header">
+    <div class="slicer-box slicer-dd" data-key="gv">
+      <div class="slicer-header" role="button" tabindex="0" aria-haspopup="listbox">
         <span class="slicer-title">Governorate</span>
+        <span class="dd-summary" id="ddSum-gv">All</span>
+        <span class="dd-caret">▾</span>
         <div class="slicer-actions">
           <button class="slicer-btn-mini" title="Clear Governorate" onclick="clearSlicer('gv')">✕</button>
         </div>
       </div>
-      <div class="slicer-list" id="slicer-gv"></div>
+      <div class="dd-pop dd-compact">
+        <div class="slicer-list" id="slicer-gv"></div>
+      </div>
     </div>
 
     <!-- Chains Slicer -->
@@ -7723,14 +7754,18 @@ body.dark-mode #exec-kpi-oos {
     </div>
 
     <!-- Category Slicer -->
-    <div class="slicer-box slicer-chips" data-key="ct">
-      <div class="slicer-header">
+    <div class="slicer-box slicer-dd" data-key="ct">
+      <div class="slicer-header" role="button" tabindex="0" aria-haspopup="listbox">
         <span class="slicer-title">Category</span>
+        <span class="dd-summary" id="ddSum-ct">All</span>
+        <span class="dd-caret">▾</span>
         <div class="slicer-actions">
           <button class="slicer-btn-mini" title="Clear Category" onclick="clearSlicer('ct')">✕</button>
         </div>
       </div>
-      <div class="slicer-list horizontal" id="slicer-ct"></div>
+      <div class="dd-pop dd-compact">
+        <div class="slicer-list" id="slicer-ct"></div>
+      </div>
     </div>
 
     <!-- Brand Slicer -->
@@ -16790,7 +16825,7 @@ window.addEventListener('resize', () => { if (branchMap) setTimeout(() => branch
 </script>
 <script id="filterbar-v3-js">
 (function () {
-  var KEYS = ['ch', 'br', 'mc', 'sb', 'sk'];
+  var KEYS = ['ch', 'br', 'mc', 'ct', 'sb', 'sk', 'ms', 'cl', 'gv'];
   function isAr() { try { return typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'ar'; } catch (e) { return false; } }
   function closeAll(except) {
     document.querySelectorAll('.slicer-dd.open').forEach(function (d) { if (d !== except) d.classList.remove('open'); });
@@ -16815,7 +16850,10 @@ window.addEventListener('resize', () => { if (branchMap) setTimeout(() => branch
       if (box.classList.contains('open')) box.classList.remove('open'); else openDd(box);
       return;
     }
-    if (!(e.target.closest && e.target.closest('.slicer-dd'))) closeAll();
+    var insideDd = e.composedPath
+      ? e.composedPath().some(function (el) { return el && el.classList && el.classList.contains('slicer-dd'); })
+      : !!(e.target.closest && e.target.closest('.slicer-dd'));
+    if (!insideDd) closeAll();
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeAll();
