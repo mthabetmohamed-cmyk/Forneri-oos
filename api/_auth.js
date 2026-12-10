@@ -9,7 +9,6 @@ function getSecret() {
 
 function normalizeUsername(raw) {
   const u = String(raw || '').trim().toLowerCase();
-  if (u === 'froneri') return 'fronari';
   if (u === 'damin') return 'admin';
   return u;
 }
@@ -99,12 +98,12 @@ function isSecureReq(req) {
 }
 
 function setSessionCookie(req, res, token) {
+  // Pure Session Cookie (no Max-Age): expires automatically when browser/tab session ends
   const parts = [
     `${COOKIE_NAME}=${encodeURIComponent(token)}`,
     'Path=/',
     'HttpOnly',
-    'SameSite=Lax',
-    `Max-Age=${SESSION_TTL_SEC}`
+    'SameSite=Lax'
   ];
   if (isSecureReq(req)) parts.push('Secure');
   res.setHeader('Set-Cookie', parts.join('; '));
