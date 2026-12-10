@@ -4404,6 +4404,17 @@ body {
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--brand-deep) !important;
+  gap: 9px !important;
+  padding-inline: 2px 4px;
+}
+.filter-bar .fb-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0077c8, #00aeef);
+  box-shadow: 0 0 0 4px rgba(0, 174, 239, .18);
+  flex: 0 0 auto;
 }
 .filter-bar .slicer-box {
   border-left: 1px solid var(--line) !important;
@@ -7649,7 +7660,7 @@ body.dark-mode #exec-kpi-oos {
 
   <!-- FILTER BAR (slicers moved here from the left sidebar) -->
   <aside class="sidebar filter-bar" id="filterBar">
-    <div class="fb-title"><span>🎛️</span><b>Filters</b></div>
+    <div class="fb-title"><span class="fb-dot" aria-hidden="true"></span><b>Filters</b></div>
     <!-- Report Period: Clean Single Interactive Calendar Trigger -->
     <div class="slicer-box date-control-box cal-only-box">
       <div class="slicer-header">
