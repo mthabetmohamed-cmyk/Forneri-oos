@@ -8587,36 +8587,38 @@ body.dark-mode #exec-kpi-oos {
           <div class="import-hero">
             <div class="import-hero-copy">
               <div class="pill-banner pill-cyan" style="display:inline-block; padding:3px 10px;">📥 Daily Data Import</div>
-              <h2>Upload the 3 daily Excel exports, validate them, then add the day to the dashboard.</h2>
+              <h2>Upload any Excel file independently — Road Data, SKU List, or Daily OutOfStock.</h2>
               <p>
-                Raw export <code>froneri-OutOfStock…xlsx</code> · Road Data <code>Froneri_Plan_Visit…xlsx</code> · SKU List <code>FRONERI SKU list…xlsx</code>.
-                Stores are linked by <code>Client Code ↔ Code</code>, products by <code>Product ↔ SKU's Ar</code>, and MSL by <code>Chain + "_" + SKU</code>.
-                Every visited store is expanded to the full <strong>68-SKU</strong> matrix; a store/SKU that is not listed in the OutOfStock export counts as <strong>available</strong>.
+                Upload <strong>2 · Road Data (خط السير)</strong> alone to save stores &amp; show all GPS coordinates on the map,
+                <strong>3 · SKU List</strong> alone to save the 68 SKUs &amp; MSL rules, or
+                <strong>1 · Raw OutOfStock</strong> alone to add a new day using your saved Road Data &amp; SKU List automatically (or upload 2–3 files together).
               </p>
             </div>
             <div class="import-hero-stats" id="importHeroStats"></div>
           </div>
+
+          <div class="import-master-status" id="importMasterStatus" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;"></div>
 
           <div class="import-drop-grid">
             <label class="import-drop" id="drop-raw" ondragover="event.preventDefault(); this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="onImportDrop('raw', event)">
               <input type="file" accept=".xlsx,.xls,.csv" onchange="onImportFile('raw', this)">
               <span class="import-drop-icon">🧾</span>
               <strong>1 · Raw OutOfStock</strong>
-              <span class="import-drop-hint">Repzo export with Date, Client Code, Product and Available.</span>
+              <span class="import-drop-hint">Upload alone (or with Road/SKU) to add a new day — Date, Client Code, Product, Available.</span>
               <span class="import-file-name" id="file-raw">No file selected</span>
             </label>
             <label class="import-drop" id="drop-road" ondragover="event.preventDefault(); this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="onImportDrop('road', event)">
               <input type="file" accept=".xlsx,.xls,.csv" onchange="onImportFile('road', this)">
               <span class="import-drop-icon">🗺️</span>
-              <strong>2 · Road Data</strong>
-              <span class="import-drop-hint">Plan Visit export with Code, Classification, Chains, Branch Name and GOV.</span>
+              <strong>2 · Road Data (خط السير)</strong>
+              <span class="import-drop-hint">Upload alone to update stores &amp; GPS coordinates (Lat/Lng or Location link) on the map!</span>
               <span class="import-file-name" id="file-road">No file selected</span>
             </label>
             <label class="import-drop" id="drop-sku" ondragover="event.preventDefault(); this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="onImportDrop('sku', event)">
               <input type="file" accept=".xlsx,.xls,.csv" onchange="onImportFile('sku', this)">
               <span class="import-drop-icon">🍦</span>
               <strong>3 · SKU List</strong>
-              <span class="import-drop-hint">Brand, Brand Name, SKU's, SKU's Ar, New Code, MSL and Chains.</span>
+              <span class="import-drop-hint">Upload alone to update the 68 SKUs, Brands, and Chain MSL mapping.</span>
               <span class="import-file-name" id="file-sku">No file selected</span>
             </label>
           </div>
@@ -13865,13 +13867,15 @@ function branchPopupHtml(branch, stats, point, pointIndex, pointCount) {
   const pct = statPct(avail, total);
   const barColor = pct <= 0 ? '#6B0F2B' : (pct >= 60 ? '#16A34A' : (pct >= 40 ? '#F59E0B' : '#DC2626'));
   const chainHit = stats ? mostFrequentKey(stats.chains) : null;
-  const chainName = chainHit ? (DATA.meta.ch[chainHit.key] || '') : '';
+  const chainName = (chainHit ? (DATA.meta.ch[chainHit.key] || '') : '') || (point && point.ch ? String(point.ch) : '');
   const mcHit = stats ? mostFrequentKey(stats.mc) : null;
   let mcName = '';
   if (mcHit) {
     mcName = DATA.meta.mc[mcHit.key] || '';
     const distinct = Array.from(stats.mc.keys()).filter(k => k !== mcHit.key).length;
     if (distinct > 0) mcName += ' +' + distinct;
+  } else if (point && point.merch) {
+    mcName = String(point.merch);
   }
   const brandRank = stats ? pickBestWorst(Array.from(stats.brands.values())) : { best: null, worst: null };
   const skuRank = stats ? pickBestWorst(Array.from(stats.skus.values())) : { best: null, worst: null };
@@ -13880,7 +13884,11 @@ function branchPopupHtml(branch, stats, point, pointIndex, pointCount) {
     <div class="bap-head"><strong>${escHtml(branch)}</strong>${chainName ? `<span class="bap-chain">${escHtml(chainName)}</span>` : ''}</div>`;
 
   if (!total) {
-    html += `<div class="bap-row"><span>Status</span><b>No checks in the current filters</b></div>`;
+    html += `<div class="bap-row"><span>Status</span><b style="color:#64748B;">Route Plan · No audit in selected period</b></div>`;
+    if (point && point.code) html += `<div class="bap-row"><span>Store Code</span><b>${escHtml(point.code)}</b></div>`;
+    if (point && point.cl) html += `<div class="bap-row"><span>Classification</span><b>${escHtml(point.cl)}</b></div>`;
+    if (point && point.gv) html += `<div class="bap-row"><span>Governorate</span><b>${escHtml(point.gv)}</b></div>`;
+    if (mcName) html += `<div class="bap-row"><span>Coordinator</span><b>${escHtml(mcName)}</b></div>`;
   } else {
     html += `<div class="bap-kpis">
       <div class="bap-kpi"><span>Availability</span><b class="${pct <= 0 ? 'zero-pct-chip' : ''}" style="${pct <= 0 ? '' : 'color:' + barColor + ';'}">${pct}%</b></div>
@@ -13905,8 +13913,100 @@ function branchPopupHtml(branch, stats, point, pointIndex, pointCount) {
     }
   }
   const customer = point && point.customer && point.customer !== '0' ? String(point.customer) : '';
-  html += `<div class="bap-foot">${customer ? escHtml(customer) + ' · ' : ''}Location ${pointIndex + 1} of ${pointCount}</div></div>`;
+  const coordStr = point && isFinite(Number(point.lat)) && isFinite(Number(point.lon))
+    ? `${Number(point.lat).toFixed(5)}, ${Number(point.lon).toFixed(5)}` : '';
+  html += `<div class="bap-foot">${customer ? escHtml(customer) + ' · ' : ''}${coordStr ? escHtml(coordStr) + ' · ' : ''}Location ${pointIndex + 1} of ${pointCount}</div></div>`;
   return html;
+}
+
+let DYNAMIC_CODE_GEO = new Map();
+let DYNAMIC_BRANCH_GEO = new Map();
+let STATIC_BRANCH_GEO_NORM = null;
+
+function geoNormKey(v) {
+  return String(v == null ? '' : v)
+    .replace(/\u00A0/g, ' ')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function rebuildDynamicGeoIndex() {
+  if (!STATIC_BRANCH_GEO_NORM) {
+    STATIC_BRANCH_GEO_NORM = new Map();
+    Object.keys(BRANCH_GEO || {}).forEach(k => {
+      const nk = geoNormKey(k);
+      if (!nk) return;
+      const arr = STATIC_BRANCH_GEO_NORM.get(nk) || [];
+      (BRANCH_GEO[k] || []).forEach(p => arr.push(p));
+      STATIC_BRANCH_GEO_NORM.set(nk, arr);
+    });
+  }
+  DYNAMIC_CODE_GEO = new Map();
+  DYNAMIC_BRANCH_GEO = new Map();
+  if (typeof MASTER_ROAD !== 'undefined' && MASTER_ROAD && Array.isArray(MASTER_ROAD.stores)) {
+    MASTER_ROAD.stores.forEach(st => {
+      if (!st || !isFinite(Number(st.lat)) || !isFinite(Number(st.lon))) return;
+      const lat = Number(st.lat), lon = Number(st.lon);
+      if ((lat === 0 && lon === 0) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
+      const pt = {
+        lat,
+        lon,
+        code: String(st.code || ''),
+        ch: st.ch || '',
+        cl: st.cl || '',
+        gv: st.gv || '',
+        merch: st.merch || '',
+        customer: st.br || st.code || '',
+        address: st.address || ''
+      };
+      if (pt.code) DYNAMIC_CODE_GEO.set(pt.code, pt);
+      const nk = geoNormKey(st.br);
+      if (nk) {
+        const list = DYNAMIC_BRANCH_GEO.get(nk) || [];
+        list.push(pt);
+        DYNAMIC_BRANCH_GEO.set(nk, list);
+      }
+    });
+  }
+}
+
+function getBranchGeoPoints(branchName, storeCodes) {
+  if (!STATIC_BRANCH_GEO_NORM) rebuildDynamicGeoIndex();
+  const out = [];
+  const seen = new Set();
+  const pushPt = (p) => {
+    if (!p) return;
+    const lat = Number(p.lat), lon = Number(p.lon);
+    if (!isFinite(lat) || !isFinite(lon) || (lat === 0 && lon === 0) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
+    const k = `${lat.toFixed(4)}|${lon.toFixed(4)}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push(p);
+  };
+  // 1. Exact Store Code coordinates from uploaded Road Data (highest accuracy!)
+  if (storeCodes && storeCodes.size) {
+    storeCodes.forEach(code => {
+      const pt = DYNAMIC_CODE_GEO.get(String(code));
+      if (pt) pushPt(pt);
+    });
+  }
+  // 2. Normalized Branch Name from uploaded Road Data
+  const nk = geoNormKey(branchName);
+  if (nk && DYNAMIC_BRANCH_GEO.has(nk)) {
+    DYNAMIC_BRANCH_GEO.get(nk).forEach(pushPt);
+  }
+  // 3. Built-in BRANCH_GEO exact + normalized fallback (if still no points from Road Data)
+  if (!out.length) {
+    if (BRANCH_GEO[branchName]) BRANCH_GEO[branchName].forEach(pushPt);
+    else if (nk && STATIC_BRANCH_GEO_NORM && STATIC_BRANCH_GEO_NORM.has(nk)) {
+      STATIC_BRANCH_GEO_NORM.get(nk).forEach(pushPt);
+    }
+  }
+  return out;
 }
 
 function renderBranchMap() {
@@ -13918,22 +14018,34 @@ function renderBranchMap() {
     return;
   }
   if (!initBranchMap() || !branchMapLayer) return;
+  if (!STATIC_BRANCH_GEO_NORM) rebuildDynamicGeoIndex();
   branchMapLayer.clearLayers();
   branchMapMarkers = [];
 
   const filteredRows = getFilteredRows();
   updateMapScopeBanner(filteredRows);
   const branchAnalysis = buildBranchAnalysis(filteredRows);
-  const visibleBranchIdx = new Set(filteredRows.map(r => r[4]));
-  const visibleBranches = Array.from(visibleBranchIdx)
-    .map(idx => DATA.meta.br[idx])
-    .filter(Boolean);
+  const branchCodesMap = new Map();
+  for (let i = 0; i < filteredRows.length; i++) {
+    const r = filteredRows[i];
+    const brName = DATA.meta.br[r[4]];
+    const code = DATA.meta.ad && DATA.meta.ad[r[9]] ? String(DATA.meta.ad[r[9]]) : '';
+    if (!brName) continue;
+    let set = branchCodesMap.get(brName);
+    if (!set) { set = new Set(); branchCodesMap.set(brName, set); }
+    if (code) set.add(code);
+  }
+  const visibleBranches = Array.from(branchCodesMap.keys());
   const pointsAdded = [];
   const bandCounts = { all: 0, high: 0, medium: 0, low: 0, zero: 0, none: 0 };
   const located = [];
+  const pinnedCoords = new Set();
+  const pinnedCodes = new Set();
 
+  // 1. Pin every visited/audited branch matching active filters
   visibleBranches.forEach(branch => {
-    const branchPoints = BRANCH_GEO[branch] || [];
+    const codes = branchCodesMap.get(branch);
+    const branchPoints = getBranchGeoPoints(branch, codes);
     const stats = branchAnalysis.get(branch);
     const pctValue = stats && stats.total ? (stats.avail / stats.total) * 100 : null;
     const band = getAvailabilityBand(pctValue);
@@ -13941,11 +14053,58 @@ function renderBranchMap() {
       const lat = Number(p.lat);
       const lon = Number(p.lon);
       if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
+      pinnedCoords.add(`${lat.toFixed(4)}|${lon.toFixed(4)}`);
+      if (p.code) pinnedCodes.add(String(p.code));
+      if (codes) codes.forEach(c => pinnedCodes.add(String(c)));
       bandCounts.all += 1;
       bandCounts[band] = (bandCounts[band] || 0) + 1;
       located.push({ branch: branch, stats: stats, band: band, p: p, pointIndex: pointIndex, pointCount: branchPoints.length, lat: lat, lon: lon });
     });
   });
+
+  // 2. Pin ALL remaining Route Plan (خط السير) stores that have valid GPS coordinates
+  //    (respecting active location/store slicers, when no SKU-only filter restricts to audited SKUs)
+  const hasSkuOnlyFilter = !!(filters.ct.size || filters.sb.size || filters.sk.size || filters.ms.size);
+  let plannedCount = 0;
+  if (!hasSkuOnlyFilter && typeof MASTER_ROAD !== 'undefined' && MASTER_ROAD && Array.isArray(MASTER_ROAD.stores)) {
+    const activeCl = filters.cl.size ? new Set(Array.from(filters.cl).map(i => geoNormKey(DATA.meta.cl[i]))) : null;
+    const activeGv = filters.gv.size ? new Set(Array.from(filters.gv).map(i => geoNormKey(DATA.meta.gv[i]))) : null;
+    const activeCh = filters.ch.size ? new Set(Array.from(filters.ch).map(i => geoNormKey(DATA.meta.ch[i]))) : null;
+    const activeBr = filters.br.size ? new Set(Array.from(filters.br).map(i => geoNormKey(DATA.meta.br[i]))) : null;
+    const activeMc = filters.mc.size ? new Set(Array.from(filters.mc).map(i => geoNormKey(DATA.meta.mc[i]))) : null;
+
+    MASTER_ROAD.stores.forEach(st => {
+      if (!st || !isFinite(Number(st.lat)) || !isFinite(Number(st.lon))) return;
+      const lat = Number(st.lat), lon = Number(st.lon);
+      if ((lat === 0 && lon === 0) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
+      const codeStr = String(st.code || '');
+      const coordKey = `${lat.toFixed(4)}|${lon.toFixed(4)}`;
+      if ((codeStr && pinnedCodes.has(codeStr)) || pinnedCoords.has(coordKey)) return;
+
+      if (activeCl && !activeCl.has(geoNormKey(st.cl))) return;
+      if (activeGv && !activeGv.has(geoNormKey(st.gv))) return;
+      if (activeCh && !activeCh.has(geoNormKey(st.ch))) return;
+      if (activeBr && !activeBr.has(geoNormKey(st.br))) return;
+      if (activeMc && !activeMc.has(geoNormKey(st.merch))) return;
+
+      pinnedCoords.add(coordKey);
+      if (codeStr) pinnedCodes.add(codeStr);
+      const pt = {
+        lat, lon,
+        code: codeStr,
+        ch: st.ch || '',
+        cl: st.cl || '',
+        gv: st.gv || '',
+        merch: st.merch || '',
+        customer: st.br || codeStr,
+        address: st.address || ''
+      };
+      bandCounts.all += 1;
+      bandCounts.none = (bandCounts.none || 0) + 1;
+      plannedCount += 1;
+      located.push({ branch: st.br || codeStr || 'Store', stats: null, band: 'none', p: pt, pointIndex: 0, pointCount: 1, lat, lon });
+    });
+  }
 
   updateMapBandCounts(bandCounts);
   const shownPins = activeMapBand === 'all' ? located : located.filter(item => item.band === activeMapBand);
@@ -13975,13 +14134,14 @@ function renderBranchMap() {
       const m = branchMapMarkers.find(mk => mk._branchName === singleSelectedPin.branch);
       if (m) m.openPopup();
     }
-    const noCoords = visibleBranches.filter(b => !(BRANCH_GEO[b] && BRANCH_GEO[b].length));
+    const noCoords = visibleBranches.filter(b => !getBranchGeoPoints(b, branchCodesMap.get(b)).length);
     const bandNote = activeMapBand === 'all' ? '' : ` Showing only the ${MAP_BAND_LABELS[activeMapBand]} band.`;
+    const plannedNote = plannedCount ? ` (incl. ${plannedCount} Route Plan store(s) without audit in selected period)` : '';
     const clusterNote = MAP_CLUSTER_ENABLED
       ? ` Analytical clustering active (${ACTIVE_CLUSTERS.length} cluster(s), ${branchMapMarkers.length} individual pin(s)).`
       : '';
-    status.textContent = `${pointsAdded.length} mapped location(s) across ${visibleBranches.length} visible branch(es).` + bandNote + clusterNote +
-      (noCoords.length ? ' Some branches have no coordinates in the source file.' : '') +
+    status.textContent = `${pointsAdded.length} mapped location(s) across ${visibleBranches.length} audited branch(es)${plannedNote}.` + bandNote + clusterNote +
+      (noCoords.length ? ` ${noCoords.length} audited branch(es) still have no coordinates.` : '') +
       ' Click a cluster ring for aggregated insights or double-click to expand.';
   } else {
     branchMapLayer.clearLayers();
@@ -13995,8 +14155,8 @@ function renderBranchMap() {
         ? Array.from(filters.br).map(idx => DATA.meta.br[idx]).filter(Boolean)
         : [];
       status.textContent = selectedBranchNames.length
-        ? `No coordinates are saved for ${selectedBranchNames.join('، ')}. The branch filter still works, but a pin can only appear after latitude and longitude are added to the source file.`
-        : 'No coordinates are available for the selected branches yet. The dashboard filters still work; add latitude and longitude to the source file to show these branches on the map.';
+        ? `No coordinates are saved for ${selectedBranchNames.join('، ')}. Upload Road Data (خط السير) with Latitude/Longitude or Location coordinates to pin them.`
+        : 'No coordinates are available for the selected branches yet. Upload Road Data (خط السير) with GPS coordinates in Data Import to show them on the map.';
     }
   }
   requestAnimationFrame(() => { if (branchMap) branchMap.invalidateSize({ pan: false }); });
@@ -15204,15 +15364,130 @@ function persistLS() {
     throw new Error('Browser storage is full. Delete an old day, then try again.');
   }
 }
+let MASTER_ROAD = null; // { byCode: Map, stores: [], coordsCount, fileName, updatedAt }
+let MASTER_SKU = null;  // { skuList: [], mslByChainAr: Map, fileName, updatedAt }
+
+function applyMasterPayload(master) {
+  if (!master || typeof master !== 'object') return;
+  if (master.road && Array.isArray(master.road.stores)) {
+    const byCode = new Map();
+    let coordsCount = 0;
+    master.road.stores.forEach(st => {
+      if (!st || !st.code) return;
+      const code = String(st.code);
+      if (isFinite(Number(st.lat)) && isFinite(Number(st.lon)) && !(Number(st.lat) === 0 && Number(st.lon) === 0)) {
+        coordsCount++;
+      }
+      byCode.set(code, st);
+    });
+    MASTER_ROAD = {
+      byCode,
+      stores: master.road.stores,
+      coordsCount,
+      fileName: master.road.fileName || '',
+      updatedAt: master.road.updatedAt || 0
+    };
+  }
+  if (master.sku && Array.isArray(master.sku.skuList)) {
+    const mslByChainAr = new Map();
+    (master.sku.mslEntries || []).forEach(pair => {
+      if (Array.isArray(pair) && pair.length >= 2) mslByChainAr.set(pair[0], pair[1]);
+    });
+    MASTER_SKU = {
+      skuList: master.sku.skuList,
+      mslByChainAr,
+      fileName: master.sku.fileName || '',
+      updatedAt: master.sku.updatedAt || 0
+    };
+  }
+  if (typeof rebuildDynamicGeoIndex === 'function') rebuildDynamicGeoIndex();
+}
+
+function deriveFallbackRoadData() {
+  const byCode = new Map();
+  const days = [...allDayMap().values()];
+  for (let di = days.length - 1; di >= 0; di--) {
+    const day = days[di];
+    if (!day || !day.meta || !Array.isArray(day.rows)) continue;
+    const m = day.meta;
+    for (let i = 0; i < day.rows.length; i++) {
+      const r = day.rows[i];
+      const code = m.ad && m.ad[r[9]] != null ? String(m.ad[r[9]]) : '';
+      if (!code || byCode.has(code)) continue;
+      byCode.set(code, {
+        code,
+        cl: (m.cl && m.cl[r[0]]) || 'Unknown',
+        ch: (m.ch && m.ch[r[3]]) || 'Unknown',
+        br: (m.br && m.br[r[4]]) || 'Unknown',
+        gv: (m.gv && m.gv[r[2]]) || 'Unknown',
+        merch: (m.mc && m.mc[r[1]]) || '',
+        lat: null,
+        lon: null,
+        address: ''
+      });
+    }
+  }
+  return { byCode, stores: [...byCode.values()], coordsCount: 0, derived: true };
+}
+
+function deriveFallbackSkuData() {
+  const days = [...allDayMap().values()];
+  let skuList = [];
+  const mslByChainAr = new Map();
+  for (let di = days.length - 1; di >= 0; di--) {
+    const day = days[di];
+    if (!day || !day.meta || !Array.isArray(day.rows)) continue;
+    const m = day.meta;
+    if (!skuList.length && Array.isArray(m.skus) && m.skus.length) {
+      skuList = m.skus.map(s => ({ sr: Number(s.sr), ct: s.ct, sb: s.sb, sk: s.sk, ar: s.ar }));
+    }
+    const msArr = m.ms || ['-', 'No', 'Yes'];
+    for (let i = 0; i < day.rows.length; i++) {
+      const r = day.rows[i];
+      const ch = m.ch && m.ch[r[3]];
+      const sku = m.skus && m.skus[r[5]];
+      const mslVal = msArr[r[6]];
+      if (!ch || !sku || !sku.ar || !mslVal || mslVal === '-') continue;
+      const k = cleanKey(ch) + '|' + cleanKey(sku.ar);
+      if (!mslByChainAr.has(k)) mslByChainAr.set(k, mslVal);
+    }
+  }
+  return { skuList, mslByChainAr, derived: true };
+}
+
+function getEffectiveRoadData() {
+  if (MASTER_ROAD && MASTER_ROAD.byCode && MASTER_ROAD.byCode.size) return MASTER_ROAD;
+  return deriveFallbackRoadData();
+}
+
+function getEffectiveSkuData() {
+  if (MASTER_SKU && MASTER_SKU.skuList && MASTER_SKU.skuList.length) return MASTER_SKU;
+  return deriveFallbackSkuData();
+}
+
 async function storageInit() {
   STORAGE_MODE = 'neon';
 }
 async function storageGetAll() {
-  const res = await fetch('/api/days', { credentials: 'same-origin' });
+  const res = await fetch('/api/days', { credentials: 'same-origin', cache: 'no-store' });
   if (res.status === 401) return [];
   const json = await res.json();
   if (!res.ok || !json.ok) throw new Error(json.error || 'Failed to load data from Neon PostgreSQL.');
+  if (json.master) applyMasterPayload(json.master);
   return Array.isArray(json.days) ? json.days : [];
+}
+async function storagePutMaster(masterKey, payload, fileName) {
+  const res = await fetch('/api/days', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'same-origin',
+    body: JSON.stringify({ masterKey, payload, fileName: fileName || '' })
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.ok) {
+    throw new Error(json.error || `Failed to save ${masterKey} master to Neon PostgreSQL.`);
+  }
+  return json;
 }
 async function storagePut(day) {
   const res = await fetch('/api/days', {
@@ -15461,12 +15736,16 @@ const RAW_CONCEPTS = {
   city: ['city']
 };
 const ROAD_CONCEPTS = {
-  code: ['code'],
-  cl: ['classification'],
-  ch: ['chains', 'chain'],
-  br: ['branch name', 'branch'],
-  gv: ['gov', 'government', 'governorate'],
-  merch: ['merchandisers name ar', 'merchandiser name ar', 'merchandisers name', 'merchandiser']
+  code: ['code', 'client code', 'store code', 'outlet code', 'customer code', 'كود', 'كود العميل'],
+  cl: ['classification', 'channel', 'type', 'تصنيف'],
+  ch: ['chains', 'chain', 'سلسلة', 'السلسلة'],
+  br: ['branch name', 'branch', 'store name', 'outlet', 'client', 'الفرع', 'اسم الفرع'],
+  gv: ['gov', 'government', 'governorate', 'city', 'المحافظة', 'محافظة'],
+  merch: ['merchandisers name ar', 'merchandiser name ar', 'merchandisers name', 'merchandiser', 'rep', 'المنسق'],
+  lat: ['lat', 'latitude', 'lat.', 'geo lat', 'gps lat', 'y', 'خط العرض', 'عرض', 'إحداثي العرض', 'احداثي العرض'],
+  lon: ['lon', 'lng', 'long', 'longitude', 'long.', 'lng.', 'geo lon', 'geo lng', 'gps lon', 'gps lng', 'x', 'خط الطول', 'طول', 'إحداثي الطول', 'احداثي الطول'],
+  loc: ['location', 'coordinates', 'coordinate', 'coords', 'coord', 'gps', 'gps location', 'map', 'map link', 'google map', 'google maps', 'location link', 'lat,lng', 'lat,lon', 'lat/lng', 'lat/lon', 'lat lon', 'lat long', 'geo', 'الموقع', 'الاحداثيات', 'الإحداثيات', 'احداثيات', 'لوكيشن', 'رابط الموقع'],
+  address: ['address', 'العنوان', 'عنوان']
 };
 const SKU_LONG_CONCEPTS = {
   conc: ['conc'],
@@ -15552,23 +15831,119 @@ function parseRawRows(matrix, info) {
   return { rows, skipped };
 }
 
+function normalizeArabicDigits(str) {
+  return String(str == null ? '' : str).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+}
+
+function validLatLon(lat, lon) {
+  if (!isFinite(lat) || !isFinite(lon)) return false;
+  if (lat === 0 && lon === 0) return false;
+  if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return false;
+  return true;
+}
+
+function parseLocString(raw) {
+  if (raw == null || raw === '') return null;
+  const s = normalizeArabicDigits(raw).trim();
+  if (!s) return null;
+  // Google Maps URL patterns: @lat,lon | ?q=lat,lon | !3dlat!4dlon
+  let m = s.match(/@(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/)
+    || s.match(/[?&](?:q|ll|destination|query)=(-?\d+(?:\.\d+)?)\s*[,\s+]\s*(-?\d+(?:\.\d+)?)/i)
+    || s.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/);
+  if (m) {
+    const lat = parseFloat(m[1]), lon = parseFloat(m[2]);
+    if (validLatLon(lat, lon)) return { lat, lon };
+  }
+  // Plain "lat, lon" / "lat / lon" / "lat; lon" / "lat lon" (require decimals so codes aren't misread)
+  m = s.match(/(-?\d+\.\d+)\s*[,;\/\s]+\s*(-?\d+\.\d+)/);
+  if (m) {
+    const lat = parseFloat(m[1]), lon = parseFloat(m[2]);
+    if (validLatLon(lat, lon)) return { lat, lon };
+  }
+  return null;
+}
+
+function parseSingleNumCoord(raw) {
+  if (raw == null || raw === '') return NaN;
+  if (typeof raw === 'number') return raw;
+  const s = normalizeArabicDigits(raw).replace(/,/g, '.').trim();
+  if (!/^-?\d+(?:\.\d+)?$/.test(s)) return NaN;
+  return parseFloat(s);
+}
+
+function extractRowCoords(row, c) {
+  // 1. Separate Lat & Lon columns
+  if (c.lat >= 0 && c.lon >= 0) {
+    const lat = parseSingleNumCoord(row[c.lat]);
+    const lon = parseSingleNumCoord(row[c.lon]);
+    if (validLatLon(lat, lon)) return { lat, lon };
+  }
+  // 2. Maybe the Lat column itself holds "lat, lon"
+  if (c.lat >= 0) {
+    const fromLat = parseLocString(row[c.lat]);
+    if (fromLat) return fromLat;
+  }
+  // 3. Dedicated Location / Coordinates / GPS URL column
+  if (c.loc >= 0) {
+    const fromLoc = parseLocString(row[c.loc]);
+    if (fromLoc) return fromLoc;
+  }
+  // 4. Smart auto-scan across row cells for any Google Maps URL or "lat, lon" decimal pair
+  for (let i = 0; i < row.length; i++) {
+    if (i === c.code || i === c.br || i === c.ch || i === c.cl || i === c.gv || i === c.merch) continue;
+    const val = row[i];
+    if (typeof val === 'string' && val.length >= 9) {
+      const hit = parseLocString(val);
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
 function parseRoadRows(matrix, info) {
   const byCode = new Map();
-  const c = info.cols;
+  const c = Object.assign({}, info.cols);
+  // Smart fuzzy header detection for GPS coordinate columns with custom/Arabic names
+  const hdrCells = matrix[info.headerRow] || [];
+  for (let i = 0; i < hdrCells.length; i++) {
+    const h = normHeader(hdrCells[i]);
+    if (!h) continue;
+    if (c.lat < 0 && /(?:^|[\s_-])lat|latitude|latitute|خط العرض|احداثي العرض|إحداثي العرض/.test(h)) c.lat = i;
+    else if (c.lon < 0 && /(?:^|[\s_-])(?:lon|lng|long)|longitude|longtude|خط الطول|احداثي الطول|إحداثي الطول/.test(h)) c.lon = i;
+    else if (c.loc < 0 && /location|coord|gps|google\s*map|map\s*link|احداث|إحداث|الموقع|موقع|لوكيشن/.test(h)) c.loc = i;
+  }
+  let coordsCount = 0;
   for (let r = info.headerRow + 1; r < matrix.length; r++) {
     const row = matrix[r] || [];
     const code = cleanCode(row[c.code]);
-    if (!code || byCode.has(code)) continue;
+    if (!code) continue;
+    const pt = extractRowCoords(row, c);
+    const addr = c.address >= 0 ? cleanText(row[c.address]) : '';
+    if (byCode.has(code)) {
+      // If an earlier row for the same store lacked coordinates, enrich it!
+      const existing = byCode.get(code);
+      if (existing && existing.lat == null && pt) {
+        existing.lat = pt.lat;
+        existing.lon = pt.lon;
+        coordsCount++;
+      }
+      if (existing && !existing.address && addr) existing.address = addr;
+      continue;
+    }
+    if (pt) coordsCount++;
     byCode.set(code, {
       code,
       cl: cleanText(row[c.cl]) || 'Unknown',
       ch: cleanText(row[c.ch]) || 'Unknown',
       br: cleanText(row[c.br]) || 'Unknown',
       gv: cleanText(row[c.gv]) || 'Unknown',
-      merch: c.merch >= 0 ? cleanText(row[c.merch]) : ''
+      merch: c.merch >= 0 ? cleanText(row[c.merch]) : '',
+      lat: pt ? pt.lat : null,
+      lon: pt ? pt.lon : null,
+      address: addr
     });
   }
-  return { byCode };
+  return { byCode, stores: [...byCode.values()], coordsCount };
 }
 
 function parseSkuLong(matrix, info) {
@@ -15653,33 +16028,130 @@ function dedupeSkuList(recs) {
 async function parseImportFiles(files) {
   const out = {
     valid: false,
+    mode: 'days', // 'days' (has raw) | 'master' (road and/or sku only)
     errors: [],
     warnings: [],
     dates: [],
     rawRows: [],
     skuList: [],
     mslByChainAr: new Map(),
-    road: { byCode: new Map() },
+    road: { byCode: new Map(), stores: [], coordsCount: 0 },
+    uploadedRoad: null,
+    uploadedSku: null,
+    usedSavedRoad: false,
+    usedSavedSku: false,
     preview: [],
     mslCoverage: 0,
     skippedRawRows: 0,
     duplicatePairs: 0
   };
-  if (!files || !files.raw || !files.road || !files.sku) {
-    out.errors.push('Please select all three Excel files (Raw, Road Data, SKU List).');
+  const hasRaw = !!(files && files.raw);
+  const hasRoad = !!(files && files.road);
+  const hasSku = !!(files && files.sku);
+  if (!hasRaw && !hasRoad && !hasSku) {
+    out.errors.push('Please select at least one Excel file (Raw OutOfStock, Road Data, or SKU List).');
+    return out;
+  }
+  out.mode = hasRaw ? 'days' : 'master';
+
+  let rawWb = null, roadWb = null, skuWb = null;
+  if (hasRaw) {
+    try { rawWb = await readWorkbook(files.raw); }
+    catch (e) { out.errors.push('Raw file could not be read: ' + (e.message || e)); }
+  }
+  if (hasRoad) {
+    try { roadWb = await readWorkbook(files.road); }
+    catch (e) { out.errors.push('Road Data file could not be read: ' + (e.message || e)); }
+  }
+  if (hasSku) {
+    try { skuWb = await readWorkbook(files.sku); }
+    catch (e) { out.errors.push('SKU List file could not be read: ' + (e.message || e)); }
+  }
+  if (out.errors.length) return out;
+
+  /* --- Road Data (uploaded OR saved master fallback) --- */
+  if (hasRoad) {
+    const roadPick = pickBestSheet(roadWb, ROAD_CONCEPTS, ['code', 'cl', 'ch', 'br', 'gv']);
+    if (!roadPick) {
+      out.errors.push('Road Data file: could not find the columns Code, Classification, Chains, Branch Name and GOV.');
+      return out;
+    }
+    out.road = parseRoadRows(roadPick.matrix, roadPick.info);
+    if (!out.road.byCode.size) {
+      out.errors.push('Road Data file: no valid store rows with Code were found.');
+      return out;
+    }
+    out.uploadedRoad = {
+      stores: out.road.stores,
+      coordsCount: out.road.coordsCount,
+      fileName: files.road.name || ''
+    };
+    if (out.road.coordsCount === 0) {
+      out.warnings.push('No GPS coordinates (Latitude/Longitude or Location/Google Maps link) were detected in this Road Data file.');
+    }
+  } else if (hasRaw) {
+    const effRoad = getEffectiveRoadData();
+    if (!effRoad || !effRoad.byCode || !effRoad.byCode.size) {
+      out.errors.push('No saved Road Data (خط السير) found yet. Please upload 2 · Road Data once so stores can be linked.');
+      return out;
+    }
+    out.road = effRoad;
+    out.usedSavedRoad = true;
+    out.warnings.push(`Using saved Road Data (${effRoad.byCode.size} stores${effRoad.fileName ? ' · ' + effRoad.fileName : ' · from existing days'}).`);
+  }
+
+  /* --- SKU List (uploaded OR saved master fallback) --- */
+  if (hasSku) {
+    let skuPick = pickBestSheet(skuWb, SKU_LONG_CONCEPTS, ['conc', 'brand', 'brandName', 'skuAr', 'newCode', 'msl', 'chains']);
+    let skuRecs = [];
+    if (skuPick) {
+      skuRecs = parseSkuLong(skuPick.matrix, skuPick.info);
+    } else {
+      const widePick = pickBestSheet(skuWb, SKU_WIDE_CONCEPTS, ['brand', 'brandName', 'sku', 'skuAr', 'newCode']);
+      if (!widePick) {
+        out.errors.push("SKU List file: could not find the columns Brand, Brand Name, SKU's, SKU's Ar and New Code (long or matrix sheet).");
+        return out;
+      }
+      skuRecs = parseSkuWide(widePick.matrix, widePick.info);
+    }
+    out.skuList = dedupeSkuList(skuRecs);
+    for (const rec of skuRecs) {
+      if (!rec.chains) continue;
+      out.mslByChainAr.set(cleanKey(rec.chains) + '|' + cleanKey(rec.ar), rec.msl);
+    }
+    if (out.skuList.length !== IMPORT_SKU_TARGET) {
+      out.errors.push(`SKU List has ${out.skuList.length} unique SKUs, but the project requires exactly ${IMPORT_SKU_TARGET}.`);
+    } else {
+      const codes = out.skuList.map(s => Number(s.sr)).sort((a, b) => a - b);
+      const contiguous = codes.every((c, i) => c === i + 1);
+      if (!contiguous) {
+        out.errors.push(`SKU List has ${IMPORT_SKU_TARGET} SKUs but the New Code column is not the required 1 → ${IMPORT_SKU_TARGET} sequence.`);
+      }
+    }
+    out.uploadedSku = {
+      skuList: out.skuList.map(s => ({ sr: s.sr, ct: s.ct, sb: s.sb, sk: s.sk, ar: s.ar })),
+      mslEntries: [...out.mslByChainAr.entries()],
+      fileName: files.sku.name || ''
+    };
+  } else if (hasRaw) {
+    const effSku = getEffectiveSkuData();
+    if (!effSku || !effSku.skuList || !effSku.skuList.length) {
+      out.errors.push('No saved SKU List found yet. Please upload 3 · SKU List once so products & MSL can be linked.');
+      return out;
+    }
+    out.skuList = effSku.skuList;
+    out.mslByChainAr = effSku.mslByChainAr || new Map();
+    out.usedSavedSku = true;
+    out.warnings.push(`Using saved SKU List (${effSku.skuList.length} SKUs · ${out.mslByChainAr.size} MSL mappings${effSku.fileName ? ' · ' + effSku.fileName : ' · from existing days'}).`);
+  }
+
+  /* --- If Master-Only Upload (Road and/or SKU without Raw), we're ready! --- */
+  if (!hasRaw) {
+    out.valid = out.errors.length === 0;
     return out;
   }
 
-  let rawWb = null, roadWb = null, skuWb = null;
-  try { rawWb = await readWorkbook(files.raw); }
-  catch (e) { out.errors.push('Raw file could not be read: ' + (e.message || e)); }
-  try { roadWb = await readWorkbook(files.road); }
-  catch (e) { out.errors.push('Road Data file could not be read: ' + (e.message || e)); }
-  try { skuWb = await readWorkbook(files.sku); }
-  catch (e) { out.errors.push('SKU List file could not be read: ' + (e.message || e)); }
-  if (!rawWb || !roadWb || !skuWb) return out;
-
-  /* --- Raw --- */
+  /* --- Raw OutOfStock --- */
   const rawPick = pickBestSheet(rawWb, RAW_CONCEPTS, ['date', 'clientCode', 'product', 'available']);
   if (!rawPick) {
     out.errors.push('Raw file: could not find the columns Date, Client Code, Product and Available. Please check the export.');
@@ -15689,63 +16161,28 @@ async function parseImportFiles(files) {
   out.rawRows = rawParsed.rows;
   out.skippedRawRows = rawParsed.skipped;
 
-  /* --- Road Data --- */
-  const roadPick = pickBestSheet(roadWb, ROAD_CONCEPTS, ['code', 'cl', 'ch', 'br', 'gv']);
-  if (!roadPick) {
-    out.errors.push('Road Data file: could not find the columns Code, Classification, Chains, Branch Name and GOV.');
-    return out;
-  }
-  out.road = parseRoadRows(roadPick.matrix, roadPick.info);
-
-  /* --- SKU List --- */
-  let skuPick = pickBestSheet(skuWb, SKU_LONG_CONCEPTS, ['conc', 'brand', 'brandName', 'skuAr', 'newCode', 'msl', 'chains']);
-  let skuRecs = [];
-  if (skuPick) {
-    skuRecs = parseSkuLong(skuPick.matrix, skuPick.info);
-  } else {
-    const widePick = pickBestSheet(skuWb, SKU_WIDE_CONCEPTS, ['brand', 'brandName', 'sku', 'skuAr', 'newCode']);
-    if (!widePick) {
-      out.errors.push("SKU List file: could not find the columns Brand, Brand Name, SKU's, SKU's Ar and New Code (long or matrix sheet).");
-      return out;
-    }
-    skuRecs = parseSkuWide(widePick.matrix, widePick.info);
-  }
-
-  out.skuList = dedupeSkuList(skuRecs);
   const skuByAr = new Map();
   for (const s of out.skuList) {
     if (!skuByAr.has(cleanKey(s.ar))) skuByAr.set(cleanKey(s.ar), s);
-  }
-  for (const rec of skuRecs) {
-    if (!rec.chains) continue;
-    out.mslByChainAr.set(cleanKey(rec.chains) + '|' + cleanKey(rec.ar), rec.msl);
   }
 
   /* --- Validation --- */
   const dates = [...new Set(out.rawRows.map(r => r.dateISO))].sort();
   out.dates = dates;
 
-  if (out.skuList.length !== IMPORT_SKU_TARGET) {
-    out.errors.push(`SKU List has ${out.skuList.length} unique SKUs, but the project requires exactly ${IMPORT_SKU_TARGET}. The upload was rejected.`);
-  } else {
-    const codes = out.skuList.map(s => Number(s.sr)).sort((a, b) => a - b);
-    const contiguous = codes.every((c, i) => c === i + 1);
-    if (!contiguous) {
-      out.errors.push(`SKU List has ${IMPORT_SKU_TARGET} SKUs but the New Code column is not the required 1 → ${IMPORT_SKU_TARGET} sequence.`);
-    }
-  }
-  /* Every visited store is expanded to all 68 SKUs in the preview step below. */
   const unmatchedProducts = [...new Set(out.rawRows.map(r => r.product))]
     .filter(p => !skuByAr.has(cleanKey(p)));
   if (unmatchedProducts.length) {
     out.errors.push(`${unmatchedProducts.length} product(s) in the Raw file have no match in the SKU List (Product ↔ SKU's Ar): ` +
-      unmatchedProducts.slice(0, 8).join(' | ') + (unmatchedProducts.length > 8 ? ' …' : ''));
+      unmatchedProducts.slice(0, 8).join(' | ') + (unmatchedProducts.length > 8 ? ' …' : '') +
+      (out.usedSavedSku ? ' — try uploading the updated 3 · SKU List file.' : ''));
   }
   const unmatchedCodes = [...new Set(out.rawRows.map(r => r.code))]
     .filter(code => !out.road.byCode.has(code));
   if (unmatchedCodes.length) {
     out.errors.push(`${unmatchedCodes.length} store code(s) in the Raw file have no match in Road Data (Client Code ↔ Code): ` +
-      unmatchedCodes.slice(0, 12).join(', ') + (unmatchedCodes.length > 12 ? ' …' : ''));
+      unmatchedCodes.slice(0, 12).join(', ') + (unmatchedCodes.length > 12 ? ' …' : '') +
+      (out.usedSavedRoad ? ' — upload the updated 2 · Road Data (خط السير) file so these new stores are recognized.' : ''));
   }
   if (!dates.length) {
     out.errors.push('Raw file: no valid visit dates were found.');
@@ -16257,10 +16694,10 @@ function onImportDrop(kind, event) {
 function scheduleImportValidation() {
   if (IMPORT_VALIDATE_TIMER) clearTimeout(IMPORT_VALIDATE_TIMER);
   const btn = document.getElementById('btnAnalyzeImport');
-  const ready = IMPORT_FILES.raw && IMPORT_FILES.road && IMPORT_FILES.sku;
+  const ready = !!(IMPORT_FILES.raw || IMPORT_FILES.road || IMPORT_FILES.sku);
   if (!ready) {
     PENDING_IMPORT = null;
-    if (btn) { btn.disabled = true; btn.textContent = '⚡ Analyze & Add Day'; }
+    if (btn) { btn.disabled = true; btn.textContent = '⚡ Analyze & Apply'; }
     renderImportReport(null);
     return;
   }
@@ -16278,8 +16715,8 @@ function scheduleImportValidation() {
       refreshAnalyzeButton();
     } catch (e) {
       PENDING_IMPORT = null;
-      renderImportReport({ valid: false, errors: ['Unexpected error: ' + (e.message || e)], warnings: [], dates: [], preview: [], rawRows: [], skuList: [] });
-      if (btn) { btn.disabled = true; btn.textContent = '⚡ Analyze & Add Day'; }
+      renderImportReport({ valid: false, mode: 'days', errors: ['Unexpected error: ' + (e.message || e)], warnings: [], dates: [], preview: [], rawRows: [], skuList: [] });
+      if (btn) { btn.disabled = true; btn.textContent = '⚡ Analyze & Apply'; }
     }
   }, 120);
 }
@@ -16301,7 +16738,18 @@ function refreshAnalyzeButton() {
   if (!btn) return;
   if (!PENDING_IMPORT || !PENDING_IMPORT.valid) {
     btn.disabled = true;
-    btn.textContent = '⚡ Analyze & Add Day';
+    btn.textContent = '⚡ Analyze & Apply';
+    return;
+  }
+  if (PENDING_IMPORT.mode === 'master') {
+    btn.disabled = false;
+    if (PENDING_IMPORT.uploadedRoad && PENDING_IMPORT.uploadedSku) {
+      btn.textContent = '💾 Save Road Data & SKU List';
+    } else if (PENDING_IMPORT.uploadedRoad) {
+      btn.textContent = '🗺️ Save Road Data & Update Map';
+    } else {
+      btn.textContent = '🍦 Save SKU List & MSL';
+    }
     return;
   }
   const targets = importTargetDays(PENDING_IMPORT);
@@ -16326,11 +16774,54 @@ function renderImportReport(parsed) {
   if (!box) return;
   if (!parsed) {
     box.className = 'import-report';
-    box.innerHTML = '<div class="import-empty">Select the three Excel files to validate the day before adding it to the dashboard.</div>';
+    box.innerHTML = '<div class="import-empty">Drop any 1, 2, or all 3 Excel files above — Road Data updates stores &amp; map GPS, SKU List updates SKUs/MSL, and Raw OutOfStock adds the day automatically.</div>';
     return;
   }
   const valid = !!parsed.valid;
   box.className = 'import-report ' + (valid ? 'ok' : 'bad');
+
+  /* --- Master-only preview (Road Data and/or SKU List without Raw) --- */
+  if (parsed.mode === 'master') {
+    let html = '';
+    const parts = [];
+    if (parsed.uploadedRoad) parts.push('Road Data (خط السير & Map GPS)');
+    if (parsed.uploadedSku) parts.push('SKU List & MSL');
+    html += `<div class="import-status">${valid ? '✅ Ready to save ' + parts.join(' + ') : '⛔ Cannot save file(s)'}` +
+      `<span>${valid ? 'This reference file will be saved in Neon PostgreSQL and applied immediately across the dashboard &amp; map.' : 'Fix the items below, then re-select the file.'}</span></div>`;
+
+    let statCards = '';
+    if (parsed.uploadedRoad) {
+      const stores = parsed.uploadedRoad.stores || [];
+      const chains = new Set(stores.map(s => s.ch).filter(Boolean)).size;
+      const govs = new Set(stores.map(s => s.gv).filter(Boolean)).size;
+      statCards += `
+        <div class="import-stat"><span>Stores in Road Data</span><strong>${stores.length.toLocaleString()}</strong></div>
+        <div class="import-stat"><span>With GPS Coordinates</span><strong style="color:${parsed.uploadedRoad.coordsCount ? '#10b981' : '#f59e0b'};">${parsed.uploadedRoad.coordsCount.toLocaleString()}</strong></div>
+        <div class="import-stat"><span>Chains</span><strong>${chains}</strong></div>
+        <div class="import-stat"><span>Governorates</span><strong>${govs}</strong></div>
+      `;
+    }
+    if (parsed.uploadedSku) {
+      const skus = parsed.uploadedSku.skuList || [];
+      const msls = (parsed.uploadedSku.mslEntries || []).length;
+      statCards += `
+        <div class="import-stat"><span>SKUs in list</span><strong>${skus.length}${skus.length === IMPORT_SKU_TARGET ? ' ✔' : ' ✖'}</strong></div>
+        <div class="import-stat"><span>Chain MSL Rules</span><strong>${msls.toLocaleString()}</strong></div>
+      `;
+    }
+    if (statCards) html += `<div class="import-stats-grid">${statCards}</div>`;
+
+    if (parsed.errors && parsed.errors.length) {
+      html += `<div class="import-errors"><strong>Errors (${parsed.errors.length})</strong><ul>` +
+        parsed.errors.slice(0, 30).map(e => `<li>${escHtml(e)}</li>`).join('') + `</ul></div>`;
+    }
+    if (parsed.warnings && parsed.warnings.length) {
+      html += `<div class="import-warnings"><strong>Notes (${parsed.warnings.length})</strong><ul>` +
+        parsed.warnings.slice(0, 20).map(e => `<li>${escHtml(e)}</li>`).join('') + '</ul></div>';
+    }
+    box.innerHTML = html;
+    return;
+  }
 
   const preview = parsed.preview || [];
   const dates = parsed.dates || [];
@@ -16358,7 +16849,7 @@ function renderImportReport(parsed) {
 
   let html = '';
   html += `<div class="import-status">${valid ? '✅ Ready to add' : '⛔ Cannot add this file set'}` +
-    `<span>${valid ? 'All three files are linked correctly and every store expands to the full SKU list.' : 'Fix the items below, then re-select the files.'}</span></div>`;
+    `<span>${valid ? 'Validated and linked cleanly (using uploaded files + saved Neon master references where omitted).' : 'Fix the items below, then re-select the files.'}</span></div>`;
 
   if (valid) {
     if (dates.length > 1) {
@@ -16388,6 +16879,7 @@ function renderImportReport(parsed) {
     <div class="import-stat"><span>Out of stock</span><strong>${(selStats.oos || 0).toLocaleString()}</strong></div>
     <div class="import-stat"><span>Availability</span><strong>${pct.toFixed(1)}%</strong></div>
     <div class="import-stat"><span>MSL coverage</span><strong>${(parsed.mslCoverage || 0).toFixed(0)}%</strong></div>
+    ${parsed.uploadedRoad ? `<div class="import-stat"><span>GPS Coords Found</span><strong style="color:#10b981;">${parsed.uploadedRoad.coordsCount.toLocaleString()}</strong></div>` : ''}
   </div>`;
 
   if (preview.length) {
@@ -16412,20 +16904,54 @@ function renderImportReport(parsed) {
       `</ul>${parsed.errors.length > 30 ? `<div>…and ${parsed.errors.length - 30} more</div>` : ''}</div>`;
   }
   if (parsed.warnings && parsed.warnings.length) {
-    html += `<div class="import-warnings"><strong>Warnings (${parsed.warnings.length})</strong><ul>` +
+    html += `<div class="import-warnings"><strong>Notes (${parsed.warnings.length})</strong><ul>` +
       parsed.warnings.slice(0, 20).map(e => `<li>${escHtml(e)}</li>`).join('') + '</ul></div>';
   }
 
   box.innerHTML = html;
 }
 
+async function saveUploadedMasters(parsed) {
+  const saved = [];
+  if (parsed.uploadedRoad) {
+    const roadPayload = { stores: parsed.uploadedRoad.stores };
+    await storagePutMaster('road', roadPayload, parsed.uploadedRoad.fileName);
+    applyMasterPayload({
+      road: {
+        stores: parsed.uploadedRoad.stores,
+        fileName: parsed.uploadedRoad.fileName,
+        updatedAt: Date.now()
+      }
+    });
+    saved.push(`Road Data (${parsed.uploadedRoad.stores.length} stores · ${parsed.uploadedRoad.coordsCount} GPS)`);
+  }
+  if (parsed.uploadedSku) {
+    const skuPayload = {
+      skuList: parsed.uploadedSku.skuList,
+      mslEntries: parsed.uploadedSku.mslEntries
+    };
+    await storagePutMaster('sku', skuPayload, parsed.uploadedSku.fileName);
+    applyMasterPayload({
+      sku: {
+        skuList: parsed.uploadedSku.skuList,
+        mslEntries: parsed.uploadedSku.mslEntries,
+        fileName: parsed.uploadedSku.fileName,
+        updatedAt: Date.now()
+      }
+    });
+    saved.push(`SKU List (${parsed.uploadedSku.skuList.length} SKUs)`);
+  }
+  return saved;
+}
+
 async function commitParsedDays(parsed, opts) {
   opts = opts || {};
   if (!parsed || !parsed.valid) throw new Error('The import is not valid.');
+  await saveUploadedMasters(parsed);
   const files = {
     raw: (IMPORT_FILES.raw && IMPORT_FILES.raw.name) || '',
-    road: (IMPORT_FILES.road && IMPORT_FILES.road.name) || '',
-    sku: (IMPORT_FILES.sku && IMPORT_FILES.sku.name) || ''
+    road: (IMPORT_FILES.road && IMPORT_FILES.road.name) || (MASTER_ROAD && MASTER_ROAD.fileName) || '',
+    sku: (IMPORT_FILES.sku && IMPORT_FILES.sku.name) || (MASTER_SKU && MASTER_SKU.fileName) || ''
   };
   const committed = [];
   for (const baseDay of parsed.preview) {
@@ -16445,7 +16971,7 @@ async function commitParsedDays(parsed, opts) {
     committed.push(day.date);
   }
   saveDeletedDates();
-  if (opts.makeActive !== false) {
+  if (opts.makeActive !== false && committed.length) {
     ACTIVE_DATE = committed[committed.length - 1];
     DATE_MODE = 'cumulative';
     savePrefs();
@@ -16459,6 +16985,29 @@ async function commitParsedDays(parsed, opts) {
 async function analyzeAndAddDay() {
   if (!PENDING_IMPORT || !PENDING_IMPORT.valid) return;
   if (IMPORT_BUSY) return;
+
+  /* --- Master-only save (Road Data and/or SKU List without Raw) --- */
+  if (PENDING_IMPORT.mode === 'master') {
+    IMPORT_BUSY = true;
+    const btn = document.getElementById('btnAnalyzeImport');
+    if (btn) { btn.disabled = true; btn.textContent = '💾 Saving…'; }
+    try {
+      const hadRoad = !!PENDING_IMPORT.uploadedRoad;
+      const saved = await saveUploadedMasters(PENDING_IMPORT);
+      renderImportTab();
+      renderBranchMap();
+      showImportToast('Saved ' + saved.join(' + ') + ' to Neon PostgreSQL!');
+      resetImportForm(true);
+      if (hadRoad) switchTab('dashboard');
+    } catch (e) {
+      alert('Could not save reference file: ' + (e.message || e));
+      refreshAnalyzeButton();
+    } finally {
+      IMPORT_BUSY = false;
+    }
+    return;
+  }
+
   const targets = importTargetDays(PENDING_IMPORT);
   if (!targets.length) { alert('Choose the report date to add.'); return; }
   const existing = targets.filter(t => STORED_DAYS.has(t.date)).map(t => t.date);
@@ -16478,7 +17027,7 @@ async function analyzeAndAddDay() {
     switchTab('dashboard');
   } catch (e) {
     alert('Could not save the day: ' + (e.message || e));
-    if (btn) { btn.disabled = false; btn.textContent = '⚡ Analyze & Add Day'; }
+    refreshAnalyzeButton();
   } finally {
     IMPORT_BUSY = false;
   }
@@ -16575,6 +17124,23 @@ function renderImportTab() {
   }
   const badge = document.getElementById('badge-import');
   if (badge) badge.textContent = STORED_DAYS.size;
+  const masterBar = document.getElementById('importMasterStatus');
+  if (masterBar) {
+    const effRoad = getEffectiveRoadData();
+    const effSku = getEffectiveSkuData();
+    const roadSaved = !!(MASTER_ROAD && MASTER_ROAD.stores && MASTER_ROAD.stores.length);
+    const skuSaved = !!(MASTER_SKU && MASTER_SKU.skuList && MASTER_SKU.skuList.length);
+    masterBar.innerHTML = `
+      <span class="trend-pill" style="padding:6px 12px;">
+        🗺️ Saved Road Data: <strong style="color:${roadSaved ? '#10b981' : 'var(--ink)'};">${effRoad.byCode.size} stores${roadSaved ? ' · ' + MASTER_ROAD.coordsCount + ' GPS' : ' (auto from days)'}</strong>
+        ${roadSaved && MASTER_ROAD.fileName ? `<em style="font-style:normal;opacity:.75;">(${escHtml(MASTER_ROAD.fileName)})</em>` : ''}
+      </span>
+      <span class="trend-pill" style="padding:6px 12px;">
+        🍦 Saved SKU List: <strong style="color:${skuSaved ? '#10b981' : 'var(--ink)'};">${effSku.skuList.length} SKUs · ${(effSku.mslByChainAr ? effSku.mslByChainAr.size : 0).toLocaleString()} MSL</strong>
+        ${skuSaved && MASTER_SKU.fileName ? `<em style="font-style:normal;opacity:.75;">(${escHtml(MASTER_SKU.fileName)})</em>` : ''}
+      </span>
+    `;
+  }
   renderImportDaysTable();
 }
 
@@ -17159,6 +17725,9 @@ async function handleAdhocLogout() {
   DATA.meta = { cl:[], mc:[], gv:[], ch:[], br:[], ms:['-','No','Yes'], skus:[], ad:[], dt:[], reportDate:'' };
   BASELINE_SNAPSHOT = null;
   STORED_DAYS = new Map();
+  MASTER_ROAD = null;
+  MASTER_SKU = null;
+  if (typeof rebuildDynamicGeoIndex === 'function') rebuildDynamicGeoIndex();
   applyUserRoleUI(null);
   document.body.classList.add('adhoc-locked');
   const pEl = document.getElementById('authPass');
