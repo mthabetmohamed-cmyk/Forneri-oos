@@ -6941,16 +6941,38 @@ body.dark-mode .adhoc-logo-light { display: none; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: var(--glass-2);
-  border: 1px solid color-mix(in srgb, #00b9db 32%, var(--glass-brd));
-  margin-inline-start: 6px;
+  border: 1px solid color-mix(in srgb, #00b9db 36%, var(--glass-brd));
+  margin-inline-start: auto;
   flex: none;
   box-shadow: 0 6px 18px -12px rgba(0, 185, 219, 0.55);
 }
+.adhoc-nav-in.adhoc-nav-stacked {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+.adhoc-header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.adhoc-header-actions-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
 .froneri-logo-img {
-  height: 24px;
+  height: 28px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -7295,24 +7317,30 @@ body.dark-mode .bap-filtered-title { color: #ff889c; }
     </defs>
   </svg>
 
-  <!-- TOP HEADER (ADHOC Portal Sticky Glass Nav — ADHOC Left, FRONERI Right) -->
+  <!-- TOP HEADER (ADHOC Portal Sticky Glass Nav — Row 1: ADHOC Left + FRONERI Top-Right, Row 2: Actions) -->
   <header class="top-header">
-    <div class="adhoc-nav-in adhoc-glass">
-      <div class="adhoc-brand-group">
-        <a class="adhoc-brand-mark" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="ADHOC Portal home">
-          <img class="adhoc-logo-img adhoc-logo-dark" src="/assets/adhoc-logo-dark.png" alt="ADHOC — Amplifying Your Reach">
-          <img class="adhoc-logo-img adhoc-logo-light" src="/assets/adhoc-logo-light.png" alt="ADHOC — Amplifying Your Reach">
-        </a>
-        <span class="adhoc-nav-sep" aria-hidden="true"></span>
-        <div class="adhoc-report-meta">
-          <div class="banner-title">Available - 2026</div>
-          <span class="banner-subtitle" id="reportSubtitle">Daily Report: 28-11-2026 | Linked: Raw Data + Plan + SKU List</span>
+    <div class="adhoc-nav-in adhoc-nav-stacked adhoc-glass">
+      <div class="adhoc-header-top-row">
+        <div class="adhoc-brand-group">
+          <a class="adhoc-brand-mark" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="ADHOC Portal home">
+            <img class="adhoc-logo-img adhoc-logo-dark" src="/assets/adhoc-logo-dark.png" alt="ADHOC — Amplifying Your Reach">
+            <img class="adhoc-logo-img adhoc-logo-light" src="/assets/adhoc-logo-light.png" alt="ADHOC — Amplifying Your Reach">
+          </a>
+          <span class="adhoc-nav-sep" aria-hidden="true"></span>
+          <div class="adhoc-report-meta">
+            <div class="banner-title">Available - 2026</div>
+            <span class="banner-subtitle" id="reportSubtitle" style="display:none !important;">Daily Report: 28-11-2026 | Linked: Raw Data + Plan + SKU List</span>
+          </div>
+        </div>
+
+        <!-- Official FRONERI Logo Top-Right -->
+        <div class="froneri-right-brand" title="FRONERI Egypt — Live Availability">
+          <img class="froneri-logo-img" src="/assets/froneri-logo.png" alt="FRONERI">
+          <span class="adhoc-live-dot"><b></b>LIVE</span>
         </div>
       </div>
 
-      <div class="adhoc-nav-spacer"></div>
-
-      <div class="header-right-actions">
+      <div class="header-right-actions adhoc-header-actions-row">
         <button class="btn-clear-filter" onclick="clearAllFilters()" data-count="0">Clear Filter</button>
         <button class="btn-lang-toggle" id="btnLangToggle" type="button" onclick="toggleLanguage()" title="Switch to Arabic" aria-label="Switch to Arabic" aria-pressed="false">🌐 العربية</button>
         <button class="btn-theme-toggle" id="btnThemeToggle" type="button" onclick="toggleDarkMode()" title="Switch to dark mode" aria-label="Switch to dark mode" aria-pressed="false"></button>
@@ -7325,13 +7353,8 @@ body.dark-mode .bap-filtered-title { color: #ff889c; }
         <button class="btn-ask-ai" onclick="toggleAskAIDrawer(true)" title="Open Ask AI Analyst Assistant">
           <span>✨</span> Ask AI
         </button>
-        <span class="adhoc-user-pill" id="adhocUserPill" style="display:none;">🍦 fronari</span>
+        <span class="adhoc-user-pill" id="adhocUserPill" style="display:none; margin-inline-start:auto;">🍦 fronari</span>
         <button class="btn-sign-out" id="btnSignOut" type="button" onclick="handleAdhocLogout()" title="Sign out and return to ADHOC Portal" style="display:none;">🚪 Sign out</button>
-        <!-- Official FRONERI Logo on the Right -->
-        <div class="froneri-right-brand" title="FRONERI Egypt — Live Availability">
-          <img class="froneri-logo-img" src="/assets/froneri-logo.png" alt="FRONERI">
-          <span class="adhoc-live-dot"><b></b>LIVE</span>
-        </div>
       </div>
     </div>
   </header>
