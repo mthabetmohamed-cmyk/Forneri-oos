@@ -6982,50 +6982,161 @@ body.dark-mode .adhoc-logo-light { display: none; }
   object-fit: contain;
 }
 
-/* ==================== INTERACTIVE DAILY AVAILABILITY TREND CHART ==================== */
+/* ==================== INTERACTIVE DAILY AVAILABILITY TREND (EXECUTIVE BENTO SPLIT) ==================== */
 .trend-summary-row {
+  display: none !important;
+}
+.trend-bento-grid {
+  display: grid;
+  grid-template-columns: minmax(270px, 330px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.trend-bento-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 20px 6px 4px;
+  border-inline-end: 1px solid var(--line);
+}
+.trend-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.trend-hero-date {
+  font-family: var(--f-disp);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.trend-hero-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--f-disp);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.trend-hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.trend-hero-pct-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.trend-hero-pct {
+  font-family: var(--f-disp);
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(112deg, #e5174b, #f5811f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.trend-hero-pct.is-zero {
+  background: none;
+  -webkit-text-fill-color: #6B0F2B;
+  color: #6B0F2B;
+}
+.trend-hero-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.trend-hero-sub {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.trend-hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.trend-hero-kpis.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.trend-mini-tile {
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: var(--glass-2);
+  border: 1px solid var(--glass-brd);
+}
+.trend-mini-tile span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.trend-mini-tile strong {
+  font-family: var(--f-disp);
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.trend-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.trend-bento-chart {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.trend-chart-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 10px;
-}
-.trend-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.trend-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 10px;
-  background: var(--glass-2);
-  border: 1px solid var(--glass-brd);
-  font-size: 11.5px;
-  color: var(--ink-2);
-}
-.trend-pill strong {
-  font-family: var(--f-disp);
-  font-size: 12.5px;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
 }
 .trend-legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  font-size: 11px;
+  gap: 14px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--ink-2);
 }
 .trend-leg-item {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+}
+.trend-leg-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
 }
 .trend-leg-swatch {
   width: 14px;
@@ -7038,6 +7149,11 @@ body.dark-mode .adhoc-logo-light { display: none; }
   border-top: 2px dashed;
   height: 0;
 }
+.trend-hint-txt {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
 .trend-svg-wrap {
   position: relative;
   width: 100%;
@@ -7045,23 +7161,27 @@ body.dark-mode .adhoc-logo-light { display: none; }
 }
 .trend-svg {
   width: 100%;
-  min-width: 640px;
-  height: 315px;
+  min-width: 520px;
+  height: 288px;
   display: block;
   overflow: visible;
-}
-.trend-hit-node {
-  cursor: pointer;
-  transition: r .15s ease, filter .15s ease;
-}
-.trend-hit-node:hover {
-  filter: drop-shadow(0 0 8px rgba(229, 23, 75, .75));
 }
 .trend-single-hint {
   margin-top: 6px;
   font-size: 11.5px;
   color: var(--muted);
   text-align: center;
+}
+@media (max-width: 900px) {
+  .trend-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .trend-bento-hero {
+    padding: 0 0 14px 0;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
 }
 
 /* ==================== MAP FILTERED SCOPE BANNER & POPUP BREAKDOWN ==================== */
@@ -8926,10 +9046,12 @@ function renderSlicers() {
 }
 
 // =========================================================================
-// INTERACTIVE DAILY AVAILABILITY TREND CHART
+// INTERACTIVE DAILY AVAILABILITY TREND CHART (EXECUTIVE BENTO SPLIT)
 // =========================================================================
 let DAILY_TREND_MODE = 'overall'; // 'overall' | 'category'
 let LAST_TREND_POINTS = [];
+let TREND_HOVER_IDX = null;
+let TREND_SUMMARY_META = null;
 
 function setDailyTrendMode(mode) {
   DAILY_TREND_MODE = mode === 'category' ? 'category' : 'overall';
@@ -8948,65 +9070,318 @@ function clickTrendDay(isoDate) {
     const dates = allDates();
     ACTIVE_DATE = dates[dates.length - 1] || isoDate;
     DATE_MODE = 'cumulative';
+    if (typeof CUSTOM_DATES !== 'undefined') CUSTOM_DATES.clear();
   } else {
     ACTIVE_DATE = isoDate;
     DATE_MODE = 'day';
+    if (typeof CUSTOM_DATES !== 'undefined') CUSTOM_DATES = new Set([isoDate]);
   }
   savePrefs();
   refreshDateSelect();
   applyDateView();
 }
 
-function showTrendTooltip(e, idx) {
-  const pt = LAST_TREND_POINTS[idx];
-  if (!pt) return;
-  const deltaHtml = pt.delta !== null
-    ? `<span style="color:${pt.delta >= 0 ? '#10b981' : '#f43f5e'}; font-weight:800;">${pt.delta >= 0 ? '▲ +' : '▼ '}${pt.delta.toFixed(1)}% vs prev</span>`
-    : `<span style="color:var(--muted);">Baseline Day</span>`;
-  const catLines = ['Nestle', 'Mondelez', 'Dolce']
-    .map(c => {
-      const st = pt.byCat[c];
-      if (!st || !st.total) return '';
-      const p = (st.avail / st.total) * 100;
-      const col = STACK_BRAND_COLORS[c] || '#ef4a28';
-      return `<div style="display:flex;justify-content:space-between;gap:12px;font-size:11px;margin-top:2px;">
-        <span style="color:${col};font-weight:700;">● ${c}</span>
-        <span><strong>${p.toFixed(1)}%</strong> (${st.avail}/${st.total})</span>
+function getDefaultTrendFocusIdx(points) {
+  if (!points.length) return 0;
+  const actIdx = points.findIndex(p => p.isActive);
+  if (actIdx >= 0) return actIdx;
+  return points.length - 1;
+}
+
+function hoverTrendBento(idx) {
+  if (idx < 0 || idx >= LAST_TREND_POINTS.length) return;
+  if (TREND_HOVER_IDX === idx) return;
+  TREND_HOVER_IDX = idx;
+  paintTrendBentoParts();
+}
+
+function leaveTrendBento() {
+  if (TREND_HOVER_IDX === null) return;
+  TREND_HOVER_IDX = null;
+  paintTrendBentoParts();
+}
+
+function catmullRomTrendPath(pts) {
+  if (!pts.length) return '';
+  if (pts.length === 1) return `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+
+function paintTrendBentoParts() {
+  const heroEl = document.getElementById('trendBentoHero');
+  const svgWrap = document.getElementById('trendBentoSvgWrap');
+  const points = LAST_TREND_POINTS;
+  if (!heroEl || !svgWrap || !points.length || !TREND_SUMMARY_META) return;
+
+  const isAr = (typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'ar');
+  const focusIdx = TREND_HOVER_IDX !== null ? TREND_HOVER_IDX : getDefaultTrendFocusIdx(points);
+  const cur = points[focusIdx] || points[points.length - 1];
+  const { bestDay, netDelta, totalDays } = TREND_SUMMARY_META;
+
+  // 1. LEFT EXECUTIVE HERO PANEL
+  const dlt = cur.delta;
+  const badgeHtml = dlt !== null
+    ? `<span class="trend-hero-badge" style="background:${dlt >= 0 ? 'rgba(16,185,129,.16)' : 'rgba(244,63,94,.16)'};color:${dlt >= 0 ? '#10b981' : '#f43f5e'};">${dlt >= 0 ? '▲ +' : '▼ '}${dlt.toFixed(1)}%</span>`
+    : `<span class="trend-hero-badge" style="background:var(--glass-2);color:var(--muted);border:1px solid var(--glass-brd);">${isAr ? 'اليوم الأول' : 'Baseline'}</span>`;
+
+  const gapVal = cur.pct - 70;
+  const gapColor = gapVal >= 0 ? '#10b981' : (cur.pct <= 0 ? '#6B0F2B' : '#e5174b');
+  const mslStr = cur.mslPct !== null ? `${cur.mslPct.toFixed(1)}%` : '—';
+  const mslColor = cur.mslPct !== null && cur.mslPct <= 0 ? '#6B0F2B' : '#10b981';
+
+  let kpiTilesHtml = '';
+  if (DAILY_TREND_MODE === 'overall') {
+    kpiTilesHtml = `
+      <div class="trend-hero-kpis">
+        <div class="trend-mini-tile">
+          <span>${isAr ? 'توفر الـ MSL' : 'MSL (Yes)'}</span>
+          <strong style="color:${mslColor};">${mslStr}</strong>
+        </div>
+        <div class="trend-mini-tile">
+          <span>${isAr ? 'الفجوة عن 70%' : 'Target Gap'}</span>
+          <strong style="color:${gapColor};">${gapVal >= 0 ? '+' : ''}${gapVal.toFixed(1)}%</strong>
+        </div>
+      </div>
+    `;
+  } else {
+    const catCards = ['Nestle', 'Mondelez', 'Dolce'].map(cat => {
+      const st = cur.byCat[cat];
+      const cp = st && st.total ? (st.avail / st.total) * 100 : null;
+      const col = cp !== null && cp <= 0 ? '#6B0F2B' : (STACK_BRAND_COLORS[cat] || '#ef4a28');
+      return `<div class="trend-mini-tile" style="padding:9px 10px;">
+        <span>${cat}</span>
+        <strong style="font-size:15.5px;color:${col};">${cp !== null ? cp.toFixed(1) + '%' : '—'}</strong>
       </div>`;
     }).join('');
-  tooltip.innerHTML = `
-    <div class="tt-head" style="display:flex;justify-content:space-between;gap:12px;">
-      <span>📅 ${escHtml(pt.displayDate)}</span>
-      <span style="font-size:10.5px;color:var(--muted);">${pt.visits} Visits</span>
+    kpiTilesHtml = `<div class="trend-hero-kpis cols-3">${catCards}</div>`;
+  }
+
+  const activePill = cur.isActive
+    ? `<span style="width:7px;height:7px;border-radius:50%;background:#e5174b;box-shadow:0 0 0 3px rgba(229,23,75,.25);display:inline-block;"></span>`
+    : '';
+  const peakShort = bestDay.displayDate.length >= 10 ? bestDay.displayDate.slice(0, 5) : bestDay.displayDate;
+
+  heroEl.innerHTML = `
+    <div class="trend-hero-top">
+      <div class="trend-hero-date">${activePill}<span>${escHtml(cur.displayDate)}</span></div>
+      ${badgeHtml}
     </div>
-    <div class="tt-row">
-      <span class="tt-pct" style="color:var(--brand);">${pt.pct.toFixed(1)}%</span>
-      <span class="tt-cnt">${pt.avail.toLocaleString()} / ${pt.total.toLocaleString()}</span>
+    <div class="trend-hero-main">
+      <div class="trend-hero-pct-row">
+        <span class="trend-hero-pct${cur.pct <= 0 ? ' is-zero' : ''}">${cur.pct.toFixed(1)}%</span>
+        <span class="trend-hero-lbl">${isAr ? 'نسبة التوفر' : 'Overall Avail'}</span>
+      </div>
+      <div class="trend-hero-sub">${cur.avail.toLocaleString()} / ${cur.total.toLocaleString()} SKUs · ${cur.visits} ${isAr ? 'زيارة' : 'Visits'}</div>
     </div>
-    <div class="tt-bar"><i style="width:${Math.min(100, Math.max(2, pt.pct))}%; background:linear-gradient(90deg,#e5174b,#f5811f);"></i></div>
-    <div style="display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-top:5px;">
-      <span>MSL (Yes): <strong style="color:#10b981;">${pt.mslPct !== null ? pt.mslPct.toFixed(1) + '%' : '—'}</strong></span>
-      ${deltaHtml}
+    ${kpiTilesHtml}
+    <div class="trend-hero-foot">
+      <span>${isAr ? 'الأعلى:' : 'Peak:'} <strong style="color:#10b981;">${bestDay.pct.toFixed(1)}%</strong> (${escHtml(peakShort)})</span>
+      ${netDelta !== null ? `<span>${isAr ? 'الصافي:' : 'Net:'} <strong style="color:${netDelta >= 0 ? '#10b981' : '#f43f5e'};">${netDelta >= 0 ? '▲ +' : '▼ '}${netDelta.toFixed(1)}%</strong></span>` : ''}
+      <span><strong>${totalDays}</strong> ${isAr ? 'أيام' : 'Days'}</span>
     </div>
-    ${catLines ? `<div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--glass-brd);">${catLines}</div>` : ''}
-    <div style="margin-top:5px;font-size:10px;color:var(--muted);">Click point to filter this day</div>
   `;
-  tooltip.style.display = 'block';
-  moveTooltip(e);
+
+  // 2. RIGHT SILK GLOW CURVE (AUTO-ZOOMED Y-AXIS)
+  const measuredW = svgWrap.clientWidth || Math.max(620, Math.min(1060, (window.innerWidth || 1360) - 460));
+  const W = Math.max(540, Math.round(measuredW));
+  const H = 288;
+  const padL = 46, padR = 26, padT = 26, padB = 36;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const n = points.length;
+  const xAt = (i) => n === 1 ? (padL + plotW / 2) : (padL + (i / (n - 1)) * plotW);
+
+  // Smart Auto-Zoom Y-range so curves breathe cleanly without looking flat
+  const allVals = [];
+  points.forEach(p => {
+    if (DAILY_TREND_MODE === 'overall') {
+      allVals.push(p.pct);
+      if (p.mslPct !== null) allVals.push(p.mslPct);
+    } else {
+      ['Nestle', 'Mondelez', 'Dolce'].forEach(c => {
+        const st = p.byCat[c];
+        if (st && st.total) allVals.push((st.avail / st.total) * 100);
+      });
+    }
+  });
+  const rawMin = allVals.length ? Math.min(...allVals) : 0;
+  const rawMax = allVals.length ? Math.max(...allVals) : 100;
+  const yMin = rawMin <= 12 ? 0 : Math.max(0, Math.floor((rawMin - 10) / 5) * 5);
+  const yMax = Math.min(100, Math.max(76, Math.ceil((rawMax + 8) / 5) * 5));
+  const ySpan = Math.max(20, yMax - yMin);
+  const yAt = (pct) => padT + plotH * (1 - (Math.min(yMax, Math.max(yMin, pct)) - yMin) / ySpan);
+  const yBase = padT + plotH;
+
+  // Build clean 4-5 Y-axis ticks + always highlight Target 70%
+  const step = ySpan <= 35 ? 10 : (ySpan <= 65 ? 15 : 25);
+  const tickSet = new Set();
+  for (let v = yMin; v <= yMax; v += step) tickSet.add(Math.round(v));
+  if (70 >= yMin && 70 <= yMax) tickSet.add(70);
+  const ticks = [...tickSet].sort((a, b) => a - b);
+
+  let gridHtml = `<rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="url(#trendDotGrid)" opacity="0.48"/>`;
+  ticks.forEach(v => {
+    const y = yAt(v);
+    const isTgt = v === 70;
+    gridHtml += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}"
+      stroke="${isTgt ? '#e5174b' : 'var(--line)'}"
+      stroke-width="${isTgt ? 1.4 : 1}"
+      stroke-dasharray="${isTgt ? '6 5' : '2 4'}"
+      opacity="${isTgt ? 0.78 : 0.75}"/>`;
+    gridHtml += `<text x="${padL - 9}" y="${(y + 4).toFixed(1)}" text-anchor="end"
+      fill="${isTgt ? 'var(--brand-deep)' : 'var(--muted)'}" font-size="11.5" font-weight="${isTgt ? 800 : 600}">${v}%</text>`;
+  });
+  if (70 >= yMin && 70 <= yMax) {
+    gridHtml += `<text x="${W - padR}" y="${(yAt(70) - 6).toFixed(1)}" text-anchor="end" fill="var(--brand-deep)" font-size="10.5" font-weight="800">Target 70%</text>`;
+  }
+
+  // Spotlight vertical beam on focused/hovered day
+  const fx = xAt(focusIdx);
+  let seriesHtml = `
+    <rect x="${(fx - 20).toFixed(1)}" y="${padT}" width="40" height="${plotH}" rx="10" fill="url(#trendBeamGrad)"/>
+    <line x1="${fx.toFixed(1)}" y1="${padT}" x2="${fx.toFixed(1)}" y2="${yBase.toFixed(1)}" stroke="#f5811f" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.65"/>
+  `;
+
+  if (DAILY_TREND_MODE === 'overall') {
+    const ovCoords = points.map((p, i) => [xAt(i), yAt(p.pct)]);
+    const mslCoords = points.map((p, i) => p.mslPct !== null ? [xAt(i), yAt(p.mslPct)] : null).filter(Boolean);
+
+    if (ovCoords.length > 1) {
+      const lineD = catmullRomTrendPath(ovCoords);
+      const areaD = `${lineD} L ${ovCoords[ovCoords.length - 1][0].toFixed(1)} ${yBase.toFixed(1)} L ${ovCoords[0][0].toFixed(1)} ${yBase.toFixed(1)} Z`;
+      seriesHtml += `<path d="${areaD}" fill="url(#trendAreaGrad)"/>`;
+      if (mslCoords.length > 1) {
+        seriesHtml += `<path d="${catmullRomTrendPath(mslCoords)}" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5 5" opacity="0.82" stroke-linecap="round"/>`;
+      }
+      seriesHtml += `<path d="${lineD}" fill="none" stroke="url(#trendNeonStroke)" stroke-width="7.5" stroke-linecap="round" opacity="0.26" filter="url(#trendSoftGlow)"/>`;
+      seriesHtml += `<path d="${lineD}" fill="none" stroke="url(#trendNeonStroke)" stroke-width="3.2" stroke-linecap="round"/>`;
+    } else if (ovCoords.length === 1) {
+      const [cx, cy] = ovCoords[0];
+      seriesHtml += `<rect x="${(cx - 28).toFixed(1)}" y="${cy.toFixed(1)}" width="56" height="${Math.max(6, yBase - cy).toFixed(1)}" rx="10" fill="url(#trendAreaGrad)" stroke="url(#trendNeonStroke)" stroke-width="2"/>`;
+    }
+
+    // Draw non-focused pills first, then focused pill on top so every day's value is visible & crisp
+    const drawOrder = points.map((p, i) => i).sort((a, b) => (a === focusIdx ? 1 : (b === focusIdx ? -1 : a - b)));
+    drawOrder.forEach(i => {
+      const p = points[i];
+      const [cx, cy] = ovCoords[i];
+      const isFoc = i === focusIdx;
+      const isZero = p.pct <= 0;
+      const mslY = p.mslPct !== null ? yAt(p.mslPct) : null;
+      if (isFoc && mslY !== null) {
+        seriesHtml += `<circle cx="${cx.toFixed(1)}" cy="${mslY.toFixed(1)}" r="4.8" fill="#10b981" stroke="var(--glass-solid)" stroke-width="2"/>`;
+      }
+      if (isFoc || p.isActive) {
+        seriesHtml += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="13.5" fill="${isZero ? 'rgba(107,15,43,0.28)' : 'rgba(245,129,31,0.22)'}"/>`;
+        seriesHtml += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6.5" fill="${isZero ? '#6B0F2B' : '#e5174b'}" stroke="#ffffff" stroke-width="2.4"/>`;
+      } else {
+        seriesHtml += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.2" fill="var(--glass-solid)" stroke="${isZero ? '#6B0F2B' : '#f5811f'}" stroke-width="2.2"/>`;
+      }
+      const nearMslAbove = mslY !== null && mslY < cy && (cy - mslY) < 28;
+      const placeBelow = cy <= (padT + 34) || nearMslAbove;
+      if (isFoc || n <= 16) {
+        const pillW = isFoc ? 50 : 45, pillH = isFoc ? 21 : 19;
+        const py = placeBelow ? (cy + 13) : (cy - (pillH + 10));
+        const pillFill = isFoc ? (isZero ? '#6B0F2B' : '#e5174b') : 'var(--glass-solid)';
+        const pillTxt = isFoc ? '#ffffff' : (isZero ? '#6B0F2B' : 'var(--ink)');
+        seriesHtml += `<rect x="${(cx - pillW / 2).toFixed(1)}" y="${py.toFixed(1)}" width="${pillW}" height="${pillH}" rx="${(pillH / 2).toFixed(1)}"
+          fill="${pillFill}" stroke="${isFoc ? 'none' : 'var(--glass-brd)'}" stroke-width="1"/>`;
+        seriesHtml += `<text x="${cx.toFixed(1)}" y="${(py + (isFoc ? 14.5 : 13)).toFixed(1)}" text-anchor="middle" fill="${pillTxt}" font-size="${isFoc ? 11.5 : 10.5}" font-weight="800">${p.pct.toFixed(1)}%</text>`;
+      } else {
+        const ly = placeBelow ? (cy + 20) : (cy - 11);
+        seriesHtml += `<text x="${cx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="${isZero ? '#6B0F2B' : 'var(--ink)'}" font-size="10.5" font-weight="700">${p.pct.toFixed(1)}%</text>`;
+      }
+    });
+  } else {
+    ['Nestle', 'Mondelez', 'Dolce'].forEach(cat => {
+      const col = STACK_BRAND_COLORS[cat] || '#ef4a28';
+      const coords = points.map((p, i) => {
+        const st = p.byCat[cat];
+        return st && st.total ? { x: xAt(i), y: yAt((st.avail / st.total) * 100), pct: (st.avail / st.total) * 100, i } : null;
+      }).filter(Boolean);
+      if (coords.length > 1) {
+        const lineD = catmullRomTrendPath(coords.map(c => [c.x, c.y]));
+        seriesHtml += `<path d="${lineD}" fill="none" stroke="${col}" stroke-width="6" opacity="0.18" filter="url(#trendSoftGlow)" stroke-linecap="round"/>`;
+        seriesHtml += `<path d="${lineD}" fill="none" stroke="${col}" stroke-width="2.8" stroke-linecap="round"/>`;
+      }
+      coords.forEach(c => {
+        const isFoc = c.i === focusIdx;
+        seriesHtml += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isFoc ? 6.2 : 3.6}" fill="${isFoc ? col : 'var(--glass-solid)'}" stroke="${isFoc ? '#ffffff' : col}" stroke-width="${isFoc ? 2.2 : 2}"/>`;
+      });
+    });
+  }
+
+  // X-axis dates + wide invisible hover & click strips
+  const labelStep = n > 18 ? Math.ceil(n / 14) : 1;
+  const hitW = n > 1 ? (plotW / (n - 1)) : plotW;
+  let xLabelsHtml = '';
+  let hitsHtml = '';
+  points.forEach((p, i) => {
+    const cx = xAt(i);
+    const isFoc = i === focusIdx;
+    if (i % labelStep === 0 || i === n - 1 || isFoc) {
+      const shortLbl = p.displayDate.length >= 10 ? p.displayDate.slice(0, 5) : p.displayDate;
+      xLabelsHtml += `<text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle"
+        fill="${isFoc || p.isActive ? 'var(--brand)' : 'var(--muted)'}" font-size="11.5" font-weight="${isFoc || p.isActive ? 800 : 600}">${escHtml(shortLbl)}</text>`;
+    }
+    hitsHtml += `<rect x="${(cx - hitW / 2).toFixed(1)}" y="${padT}" width="${hitW.toFixed(1)}" height="${plotH + padB}" fill="transparent" style="cursor:pointer;"
+      onmouseenter="hoverTrendBento(${i})" onclick="clickTrendDay('${p.date}')"/>`;
+  });
+
+  svgWrap.innerHTML = `
+    <svg class="trend-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" onmouseleave="leaveTrendBento()">
+      <defs>
+        <filter id="trendSoftGlow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <pattern id="trendDotGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1" fill="var(--muted)" opacity="0.28"/>
+        </pattern>
+        <linearGradient id="trendNeonStroke" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#e5174b"/>
+          <stop offset="55%" stop-color="#f5811f"/>
+          <stop offset="100%" stop-color="#ffb062"/>
+        </linearGradient>
+        <linearGradient id="trendAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e5174b" stop-opacity="0.34"/>
+          <stop offset="60%" stop-color="#f5811f" stop-opacity="0.09"/>
+          <stop offset="100%" stop-color="#f5811f" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="trendBeamGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f5811f" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="#f5811f" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      ${gridHtml}
+      ${seriesHtml}
+      ${xLabelsHtml}
+      ${hitsHtml}
+    </svg>
+    ${n === 1 ? '<div class="trend-single-hint">📅 Currently 1 report day loaded — upload additional days in <strong>Data Import</strong> (Admin) to expand the multi-day trend line automatically.</div>' : ''}
+  `;
 }
 
 function renderDailyTrendChart() {
   const container = document.getElementById('chart-daily-trend');
-  const pillsEl = document.getElementById('trend-summary-pills');
-  const legendEl = document.getElementById('trend-legend');
   if (!container) return;
 
   const dayMap = typeof allDayMap === 'function' ? allDayMap() : new Map();
   const dates = [...dayMap.keys()].sort();
   if (!dates.length) {
     container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);font-weight:700;">No daily data loaded yet.</div>`;
-    if (pillsEl) pillsEl.innerHTML = '';
-    if (legendEl) legendEl.innerHTML = '';
     return;
   }
 
@@ -9079,157 +9454,40 @@ function renderDailyTrendChart() {
   const nonEmpty = points.filter(p => p.total > 0);
   if (!nonEmpty.length) {
     container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);font-weight:700;">No daily records match the active filters.</div>`;
-    if (pillsEl) pillsEl.innerHTML = '';
     return;
   }
 
-  // Summary KPI Pills
   const latest = nonEmpty[nonEmpty.length - 1];
   const first = nonEmpty[0];
   const bestDay = nonEmpty.reduce((a, b) => (b.pct > a.pct ? b : a), nonEmpty[0]);
   const netDelta = nonEmpty.length > 1 ? (latest.pct - first.pct) : null;
+  TREND_SUMMARY_META = { bestDay, netDelta, totalDays: nonEmpty.length };
+  if (TREND_HOVER_IDX !== null && TREND_HOVER_IDX >= points.length) TREND_HOVER_IDX = null;
 
-  if (pillsEl) {
-    pillsEl.innerHTML = `
-      <span class="trend-pill">Days: <strong>${nonEmpty.length}</strong></span>
-      <span class="trend-pill">Latest (${escHtml(latest.displayDate)}): <strong style="color:var(--brand);">${latest.pct.toFixed(1)}%</strong></span>
-      <span class="trend-pill">Peak Day: <strong style="color:#10b981;">${escHtml(bestDay.displayDate)} (${bestDay.pct.toFixed(1)}%)</strong></span>
-      ${netDelta !== null ? `<span class="trend-pill">Net Trend: <strong style="color:${netDelta >= 0 ? '#10b981' : '#f43f5e'};">${netDelta >= 0 ? '▲ +' : '▼ '}${netDelta.toFixed(1)}%</strong></span>` : ''}
-    `;
-  }
-
-  if (legendEl) {
-    if (DAILY_TREND_MODE === 'overall') {
-      legendEl.innerHTML = `
-        <span class="trend-leg-item"><i class="trend-leg-swatch" style="background:linear-gradient(90deg,#e5174b,#f5811f);"></i>Overall Avail %</span>
-        <span class="trend-leg-item"><i class="trend-leg-swatch dashed" style="border-color:#10b981;"></i>MSL (Yes) %</span>
-        <span class="trend-leg-item"><i class="trend-leg-swatch dashed" style="border-color:rgba(229,23,75,.55);"></i>Target 70%</span>
-      `;
-    } else {
-      legendEl.innerHTML = `
-        <span class="trend-leg-item"><i class="trend-leg-swatch" style="background:#e5174b;"></i>Nestle</span>
-        <span class="trend-leg-item"><i class="trend-leg-swatch" style="background:#8b5cf6;"></i>Mondelez</span>
-        <span class="trend-leg-item"><i class="trend-leg-swatch" style="background:#0ea5e9;"></i>Dolce</span>
-        <span class="trend-leg-item"><i class="trend-leg-swatch dashed" style="border-color:rgba(229,23,75,.55);"></i>Target 70%</span>
-      `;
-    }
-  }
-
-  // Responsive Full-Width SVG Geometry (fills 100% of card width cleanly)
-  const measuredW = container.clientWidth || Math.min(1480, (window.innerWidth || 1360) - 110);
-  const W = Math.max(960, Math.round(measuredW));
-  const H = 315;
-  const padL = 48, padR = 32, padT = 24, padB = 38;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-  const n = points.length;
-  const xAt = (i) => n === 1 ? (padL + plotW / 2) : (padL + (i / (n - 1)) * plotW);
-  const yAt = (pct) => padT + plotH * (1 - Math.min(100, Math.max(0, pct)) / 100);
-
-  const smoothPath = (coords) => {
-    if (!coords.length) return '';
-    if (coords.length === 1) return `M ${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)}`;
-    let d = `M ${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)}`;
-    for (let i = 1; i < coords.length; i++) {
-      const [x0, y0] = coords[i - 1];
-      const [x1, y1] = coords[i];
-      const cx = ((x0 + x1) / 2).toFixed(1);
-      d += ` C ${cx} ${y0.toFixed(1)}, ${cx} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`;
-    }
-    return d;
-  };
-
-  let gridHtml = '';
-  [0, 25, 50, 75, 100].forEach(v => {
-    const y = yAt(v).toFixed(1);
-    gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;
-    gridHtml += `<text x="${padL - 10}" y="${(Number(y) + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="11" font-weight="700">${v}%</text>`;
-  });
-  const yTarget = yAt(70).toFixed(1);
-  gridHtml += `<line x1="${padL}" y1="${yTarget}" x2="${W - padR}" y2="${yTarget}" stroke="#e5174b" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.7"/>`;
-  gridHtml += `<text x="${W - padR}" y="${(Number(yTarget) - 6).toFixed(1)}" text-anchor="end" fill="var(--brand-deep)" font-size="10.5" font-weight="800">Target 70%</text>`;
-
-  let seriesHtml = '';
-  if (DAILY_TREND_MODE === 'overall') {
-    const ovCoords = points.map((p, i) => [xAt(i), yAt(p.pct)]);
-    const mslCoords = points.map((p, i) => p.mslPct !== null ? [xAt(i), yAt(p.mslPct)] : null).filter(Boolean);
-    if (ovCoords.length > 1) {
-      const lineD = smoothPath(ovCoords);
-      const areaD = `${lineD} L ${ovCoords[ovCoords.length - 1][0].toFixed(1)} ${(padT + plotH).toFixed(1)} L ${ovCoords[0][0].toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
-      seriesHtml += `<path d="${areaD}" fill="url(#trendAreaGrad)"/>`;
-      seriesHtml += `<path d="${lineD}" fill="none" stroke="url(#agPortal)" stroke-width="3.2" stroke-linecap="round"/>`;
-    } else if (ovCoords.length === 1) {
-      const [cx, cy] = ovCoords[0];
-      seriesHtml += `<rect x="${(cx - 28).toFixed(1)}" y="${cy.toFixed(1)}" width="56" height="${(padT + plotH - cy).toFixed(1)}" rx="10" fill="url(#trendAreaGrad)" stroke="url(#agPortal)" stroke-width="2"/>`;
-    }
-    if (mslCoords.length > 1) {
-      seriesHtml += `<path d="${smoothPath(mslCoords)}" fill="none" stroke="#10b981" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>`;
-    }
-    points.forEach((p, i) => {
-      const cx = xAt(i).toFixed(1);
-      const cyNum = yAt(p.pct);
-      const cy = cyNum.toFixed(1);
-      const r = p.isActive ? 8 : 6.2;
-      let mslY = null;
-      if (p.mslPct !== null) {
-        mslY = yAt(p.mslPct);
-        seriesHtml += `<circle cx="${cx}" cy="${mslY.toFixed(1)}" r="4.5" fill="#10b981" stroke="#fff" stroke-width="1.6"/>`;
-      }
-      if (p.isActive) {
-        seriesHtml += `<circle cx="${cx}" cy="${cy}" r="14" fill="rgba(229,23,75,0.22)"/>`;
-      }
-      seriesHtml += `<circle class="trend-hit-node" cx="${cx}" cy="${cy}" r="${r}" fill="${p.isActive ? '#e5174b' : '#f5811f'}" stroke="#fff" stroke-width="2.4"
-        onclick="clickTrendDay('${p.date}')"
-        onmouseenter="showTrendTooltip(event, ${i})" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()"/>`;
-      const placeBelow = mslY !== null && mslY < cyNum && (cyNum - mslY) < 28;
-      const lblY = placeBelow ? (cyNum + 21) : (cyNum - 13);
-      seriesHtml += `<text x="${cx}" y="${lblY.toFixed(1)}" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">${p.pct.toFixed(1)}%</text>`;
-    });
-  } else {
-    ['Nestle', 'Mondelez', 'Dolce'].forEach(cat => {
-      const col = STACK_BRAND_COLORS[cat] || '#ef4a28';
-      const coords = points.map((p, i) => {
-        const st = p.byCat[cat];
-        return st && st.total ? { x: xAt(i), y: yAt((st.avail / st.total) * 100), pct: (st.avail / st.total) * 100, i, date: p.date } : null;
-      }).filter(Boolean);
-      if (coords.length > 1) {
-        seriesHtml += `<path d="${smoothPath(coords.map(c => [c.x, c.y]))}" fill="none" stroke="${col}" stroke-width="2.8" stroke-linecap="round"/>`;
-      }
-      coords.forEach(c => {
-        seriesHtml += `<circle class="trend-hit-node" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5.6" fill="${col}" stroke="#fff" stroke-width="2"
-          onclick="clickTrendDay('${c.date}')"
-          onmouseenter="showTrendTooltip(event, ${c.i})" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()"/>`;
-        if (points.length === 1) {
-          seriesHtml += `<text x="${(c.x + 12).toFixed(1)}" y="${(c.y + 4).toFixed(1)}" fill="${col}" font-size="11.5" font-weight="800">${cat} ${c.pct.toFixed(1)}%</text>`;
-        }
-      });
-    });
-  }
-
-  // X-axis date labels (skip crowded ticks cleanly if many days)
-  const labelStep = n > 16 ? Math.ceil(n / 12) : 1;
-  let xLabelsHtml = '';
-  points.forEach((p, i) => {
-    if (i % labelStep !== 0 && i !== n - 1) return;
-    const cx = xAt(i).toFixed(1);
-    const shortLbl = p.displayDate.length >= 10 ? p.displayDate.slice(0, 5) : p.displayDate;
-    xLabelsHtml += `<text x="${cx}" y="${H - 12}" text-anchor="middle" fill="${p.isActive ? 'var(--brand)' : 'var(--muted)'}" font-size="11.5" font-weight="${p.isActive ? '800' : '700'}" style="cursor:pointer;" onclick="clickTrendDay('${p.date}')">${escHtml(shortLbl)}</text>`;
-  });
+  const isAr = (typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'ar');
+  const legendHtml = DAILY_TREND_MODE === 'overall'
+    ? `<span class="trend-leg-item"><i class="trend-leg-dot" style="background:linear-gradient(135deg,#e5174b,#f5811f);"></i>${isAr ? 'التوفر الإجمالي' : 'Overall Avail %'}</span>
+       <span class="trend-leg-item"><i class="trend-leg-swatch dashed" style="border-color:#10b981;"></i>${isAr ? 'توفر الـ MSL' : 'MSL (Yes) %'}</span>
+       <span class="trend-leg-item"><i class="trend-leg-swatch dashed" style="border-color:rgba(229,23,75,.65);"></i>${isAr ? 'الهدف 70%' : 'Target 70%'}</span>`
+    : `<span class="trend-leg-item"><i class="trend-leg-dot" style="background:#e5174b;"></i>Nestle</span>
+       <span class="trend-leg-item"><i class="trend-leg-dot" style="background:#8b5cf6;"></i>Mondelez</span>
+       <span class="trend-leg-item"><i class="trend-leg-dot" style="background:#0ea5e9;"></i>Dolce</span>
+       <span class="trend-leg-item"><i class="trend-leg-swatch dashed" style="border-color:rgba(229,23,75,.65);"></i>${isAr ? 'الهدف 70%' : 'Target 70%'}</span>`;
 
   container.innerHTML = `
-    <svg class="trend-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <linearGradient id="trendAreaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#e5174b" stop-opacity="0.34"/>
-          <stop offset="100%" stop-color="#f5811f" stop-opacity="0.02"/>
-        </linearGradient>
-      </defs>
-      ${gridHtml}
-      ${seriesHtml}
-      ${xLabelsHtml}
-    </svg>
-    ${n === 1 ? '<div class="trend-single-hint">📅 Currently 1 report day loaded — upload additional days in <strong>Data Import</strong> (Admin) to expand the multi-day trend line automatically.</div>' : ''}
+    <div class="trend-bento-grid">
+      <div class="trend-bento-hero" id="trendBentoHero"></div>
+      <div class="trend-bento-chart">
+        <div class="trend-chart-top">
+          <div class="trend-legend">${legendHtml}</div>
+          <span class="trend-hint-txt">${isAr ? 'مرّر الماوس للتفاصيل · اضغط للفلترة باليوم' : 'Hover any day to inspect · Click to filter'}</span>
+        </div>
+        <div class="trend-svg-wrap" id="trendBentoSvgWrap"></div>
+      </div>
+    </div>
   `;
+
+  paintTrendBentoParts();
 }
 
 // =========================================================================
