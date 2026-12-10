@@ -15594,6 +15594,7 @@ function ensureCalendarPopover() {
     pop.id = 'adhocCalPopover';
     pop.setAttribute('role', 'dialog');
     pop.setAttribute('aria-label', 'Select report date');
+    pop.addEventListener('click', (e) => e.stopPropagation());
     document.body.appendChild(pop);
     document.addEventListener('click', (e) => {
       if (!pop.classList.contains('open')) return;
