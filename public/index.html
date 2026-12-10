@@ -6921,6 +6921,240 @@ body:not(.dark-mode) .kin-login-card {
 @media print {
   #adhocAuthGate, #iceCreamIntro, .adhoc-user-pill, .btn-sign-out { display: none !important; }
 }
+
+/* ==================== OFFICIAL ADHOC & FRONERI LOGOS + HEADER RIGHT PLACEMENT ==================== */
+.adhoc-logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+.adhoc-logo-img.adhoc-logo-sm { height: 26px; }
+.adhoc-logo-dark { display: none; }
+.adhoc-logo-light { display: block; }
+:root[data-theme="dark"] .adhoc-logo-dark,
+body.dark-mode .adhoc-logo-dark { display: block; }
+:root[data-theme="dark"] .adhoc-logo-light,
+body.dark-mode .adhoc-logo-light { display: none; }
+
+.froneri-right-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--glass-2);
+  border: 1px solid color-mix(in srgb, #00b9db 32%, var(--glass-brd));
+  margin-inline-start: 6px;
+  flex: none;
+  box-shadow: 0 6px 18px -12px rgba(0, 185, 219, 0.55);
+}
+.froneri-logo-img {
+  height: 24px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+.kin-froneri-logo {
+  height: 24px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ==================== INTERACTIVE DAILY AVAILABILITY TREND CHART ==================== */
+.trend-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.trend-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: var(--glass-2);
+  border: 1px solid var(--glass-brd);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.trend-pill strong {
+  font-family: var(--f-disp);
+  font-size: 12.5px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.trend-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.trend-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.trend-leg-swatch {
+  width: 14px;
+  height: 3px;
+  border-radius: 99px;
+  display: inline-block;
+}
+.trend-leg-swatch.dashed {
+  background: none !important;
+  border-top: 2px dashed;
+  height: 0;
+}
+.trend-svg-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+.trend-svg {
+  width: 100%;
+  min-width: 520px;
+  height: 235px;
+  display: block;
+  overflow: visible;
+}
+.trend-hit-node {
+  cursor: pointer;
+  transition: r .15s ease, filter .15s ease;
+}
+.trend-hit-node:hover {
+  filter: drop-shadow(0 0 8px rgba(229, 23, 75, .75));
+}
+.trend-single-hint {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ==================== MAP FILTERED SCOPE BANNER & POPUP BREAKDOWN ==================== */
+.map-scope-banner {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  margin-bottom: 8px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--brand) 10%, var(--glass-solid));
+  border: 1px solid color-mix(in srgb, var(--brand) 34%, var(--glass-brd));
+  font-size: 11.5px;
+  color: var(--ink);
+}
+.map-scope-banner.visible { display: flex; }
+.map-scope-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--glass-2);
+  border: 1px solid var(--glass-brd);
+  font-family: var(--f-disp);
+  font-size: 11px;
+  font-weight: 700;
+}
+.bap-filtered-box {
+  margin: 7px 0;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: rgba(229, 23, 75, 0.08);
+  border: 1px solid rgba(229, 23, 75, 0.24);
+}
+.bap-filtered-title {
+  font-family: var(--f-disp);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: #e5174b;
+  margin-bottom: 5px;
+}
+:root[data-theme="dark"] .bap-filtered-title,
+body.dark-mode .bap-filtered-title { color: #ff889c; }
+.bap-filtered-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  padding: 2px 0;
+}
+.bap-filtered-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 175px;
+}
+.bap-filtered-row b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bap-cat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 6px 0;
+}
+.bap-cat-chip {
+  padding: 4px 5px;
+  border-radius: 6px;
+  text-align: center;
+  background: rgba(128, 128, 128, .12);
+  font-size: 10px;
+  line-height: 1.25;
+}
+.bap-cat-chip b { display: block; font-size: 11px; }
+
+/* ==================== RECOMMENDATIONS BILINGUAL EXCEL EXPORT BAR ==================== */
+.rec-export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.btn-rec-excel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  font-family: var(--f-disp);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform .13s ease, background .15s ease, box-shadow .15s ease;
+}
+.btn-rec-excel:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, .24);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, .35);
+}
+.btn-rec-excel.ar {
+  background: linear-gradient(112deg, rgba(16, 185, 129, .85), rgba(5, 150, 105, .92));
+  border-color: rgba(255, 255, 255, .32);
+}
 </style>
 </head>
 <body class="adhoc-locked">
@@ -6939,18 +7173,12 @@ body:not(.dark-mode) .kin-login-card {
 
   <!-- Minimal Top Brand Bar -->
   <header class="kin-topbar">
-    <a class="auth-brand enter-ltr enter-ltr-1" href="#authPortalCard" onclick="return false;">
-      <svg class="mk" viewBox="0 0 48 48" aria-hidden="true">
-        <defs><linearGradient id="agAuth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5174b"/><stop offset="1" stop-color="#f5811f"/></linearGradient></defs>
-        <rect width="48" height="48" rx="13" fill="url(#agAuth)"/>
-        <path d="M14 35 L24 13 L34 35" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M18.6 28 H29.4" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
-        <path d="M30.5 22 L34.5 16 L37 22 Z" fill="#fff"/>
-      </svg>
-      <span><span class="bt">ADHOC</span><span class="bs">Geo-Marketing Intelligence</span></span>
+    <a class="auth-brand enter-ltr enter-ltr-1" href="#authPortalCard" onclick="return false;" aria-label="ADHOC">
+      <img class="adhoc-logo-img adhoc-logo-dark" src="/assets/adhoc-logo-dark.png" alt="ADHOC — Amplifying Your Reach">
+      <img class="adhoc-logo-img adhoc-logo-light" src="/assets/adhoc-logo-light.png" alt="ADHOC — Amplifying Your Reach">
     </a>
     <div class="kin-top-right">
-      <div class="kin-live-pill"><b></b><span>FRONERI · COLD-CHAIN TELEMETRY · 2026</span></div>
+      <div class="kin-live-pill"><b></b><img class="kin-froneri-logo" src="/assets/froneri-logo.png" alt="FRONERI"><span>· 2026</span></div>
       <button type="button" class="auth-icon-btn" id="authThemeBtn" onclick="toggleDarkMode()" aria-label="Toggle theme" title="Toggle Light / Dark theme"></button>
     </div>
   </header>
@@ -7057,33 +7285,25 @@ body:not(.dark-mode) .kin-login-card {
 </div>
 
 <div class="dashboard-wrapper">
-  <!-- TOP HEADER (ADHOC Portal Sticky Glass Nav) -->
+  <!-- Shared SVG Gradient Defs (used by KPI rings) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="agPortal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e5174b"/>
+        <stop offset="1" stop-color="#f5811f"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- TOP HEADER (ADHOC Portal Sticky Glass Nav — ADHOC Left, FRONERI Right) -->
   <header class="top-header">
     <div class="adhoc-nav-in adhoc-glass">
       <div class="adhoc-brand-group">
         <a class="adhoc-brand-mark" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" aria-label="ADHOC Portal home">
-          <svg class="mk" viewBox="0 0 48 48" aria-hidden="true">
-            <defs>
-              <linearGradient id="agPortal" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#e5174b"/>
-                <stop offset="1" stop-color="#f5811f"/>
-              </linearGradient>
-            </defs>
-            <rect width="48" height="48" rx="13" fill="url(#agPortal)"/>
-            <path d="M14 35 L24 13 L34 35" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M18.6 28 H29.4" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
-            <path d="M30.5 22 L34.5 16 L37 22 Z" fill="#fff"/>
-          </svg>
-          <span>
-            <span class="bt">ADHOC</span>
-            <span class="bs">Geo-Marketing Intelligence</span>
-          </span>
+          <img class="adhoc-logo-img adhoc-logo-dark" src="/assets/adhoc-logo-dark.png" alt="ADHOC — Amplifying Your Reach">
+          <img class="adhoc-logo-img adhoc-logo-light" src="/assets/adhoc-logo-light.png" alt="ADHOC — Amplifying Your Reach">
         </a>
         <span class="adhoc-nav-sep" aria-hidden="true"></span>
-        <div class="adhoc-client-pill">
-          <div class="logo-froneri">FRONERI</div>
-          <span class="adhoc-live-dot"><b></b>LIVE</span>
-        </div>
         <div class="adhoc-report-meta">
           <div class="banner-title">Available - 2026</div>
           <span class="banner-subtitle" id="reportSubtitle">Daily Report: 28-11-2026 | Linked: Raw Data + Plan + SKU List</span>
@@ -7107,6 +7327,11 @@ body:not(.dark-mode) .kin-login-card {
         </button>
         <span class="adhoc-user-pill" id="adhocUserPill" style="display:none;">🍦 fronari</span>
         <button class="btn-sign-out" id="btnSignOut" type="button" onclick="handleAdhocLogout()" title="Sign out and return to ADHOC Portal" style="display:none;">🚪 Sign out</button>
+        <!-- Official FRONERI Logo on the Right -->
+        <div class="froneri-right-brand" title="FRONERI Egypt — Live Availability">
+          <img class="froneri-logo-img" src="/assets/froneri-logo.png" alt="FRONERI">
+          <span class="adhoc-live-dot"><b></b>LIVE</span>
+        </div>
       </div>
     </div>
   </header>
@@ -7218,6 +7443,49 @@ body:not(.dark-mode) .kin-login-card {
       <div class="dd-pop">
         <input type="text" class="slicer-search" placeholder="Search Merchandiser..." oninput="filterSlicerSearch('mc', this.value)">
         <div class="slicer-list" id="slicer-mc"></div>
+      </div>
+    </div>
+
+    <!-- Category Slicer -->
+    <div class="slicer-box slicer-chips" data-key="ct">
+      <div class="slicer-header">
+        <span class="slicer-title">Category</span>
+        <div class="slicer-actions">
+          <button class="slicer-btn-mini" title="Clear Category" onclick="clearSlicer('ct')">✕</button>
+        </div>
+      </div>
+      <div class="slicer-list horizontal" id="slicer-ct"></div>
+    </div>
+
+    <!-- Brand Slicer -->
+    <div class="slicer-box slicer-dd" data-key="sb">
+      <div class="slicer-header" role="button" tabindex="0" aria-haspopup="listbox">
+        <span class="slicer-title">Brand</span>
+        <span class="dd-summary" id="ddSum-sb">All</span>
+        <span class="dd-caret">▾</span>
+        <div class="slicer-actions">
+          <button class="slicer-btn-mini" title="Clear Brand" onclick="clearSlicer('sb')">✕</button>
+        </div>
+      </div>
+      <div class="dd-pop">
+        <input type="text" class="slicer-search" placeholder="Search Brand..." oninput="filterSlicerSearch('sb', this.value)">
+        <div class="slicer-list" id="slicer-sb"></div>
+      </div>
+    </div>
+
+    <!-- Product (SKU) Slicer -->
+    <div class="slicer-box slicer-dd" data-key="sk">
+      <div class="slicer-header" role="button" tabindex="0" aria-haspopup="listbox">
+        <span class="slicer-title">Product</span>
+        <span class="dd-summary" id="ddSum-sk">All</span>
+        <span class="dd-caret">▾</span>
+        <div class="slicer-actions">
+          <button class="slicer-btn-mini" title="Clear Product" onclick="clearSlicer('sk')">✕</button>
+        </div>
+      </div>
+      <div class="dd-pop">
+        <input type="text" class="slicer-search" placeholder="Search Product (AR / EN)..." oninput="filterSlicerSearch('sk', this.value)">
+        <div class="slicer-list" id="slicer-sk"></div>
       </div>
     </div>
   </aside>
@@ -7356,6 +7624,26 @@ body:not(.dark-mode) .kin-login-card {
             </div>
           </section>
 
+          <!-- 0.4 INTERACTIVE DAILY AVAILABILITY TREND CHART -->
+          <section class="section-card" id="section-daily-trend">
+            <div class="pill-banner pill-blue">
+              <span class="pill-title-wrap">📈 Daily Availability Trend (Click Point to Filter Day)</span>
+              <span class="pill-controls">
+                <div class="adhoc-seg" id="seg-trend-mode" role="group" aria-label="Trend series mode">
+                  <button type="button" class="adhoc-seg-btn active" data-trend="overall" onclick="setDailyTrendMode('overall')">Overall &amp; MSL</button>
+                  <button type="button" class="adhoc-seg-btn" data-trend="category" onclick="setDailyTrendMode('category')">By Category</button>
+                </div>
+              </span>
+            </div>
+            <div class="chart-box" style="padding: 14px 16px;">
+              <div class="trend-summary-row">
+                <div class="trend-pills" id="trend-summary-pills"></div>
+                <div class="trend-legend" id="trend-legend"></div>
+              </div>
+              <div class="trend-svg-wrap" id="chart-daily-trend"></div>
+            </div>
+          </section>
+
           <!-- 0.5 SUB-BRAND PULSE OVERVIEW (NEW BENTO RANKING STRIP) -->
           <section class="section-card">
             <div class="pill-banner pill-cyan">
@@ -7386,6 +7674,7 @@ body:not(.dark-mode) .kin-login-card {
                 <button class="branch-map-btn" type="button" onclick="resetBranchMap()">Reset Egypt View</button>
               </div>
             </div>
+            <div id="mapScopeBanner" class="map-scope-banner" aria-live="polite"></div>
             <div id="branchMap" aria-label="Interactive map showing filtered branch locations"></div>
             <div class="map-availability-filters" id="mapAvailabilityFilters" role="group" aria-label="Filter map pins by availability band">
               <span class="map-availability-label">Availability:</span>
@@ -7670,7 +7959,17 @@ body:not(.dark-mode) .kin-login-card {
         <div class="charts-area">
           <!-- Impact Simulator & Priority KPIs -->
           <section class="section-card">
-            <div class="pill-banner pill-blue">🎯 AI Availability Uplift Engine & Priority Focus Areas (Dynamic)</div>
+            <div class="pill-banner pill-blue">
+              <span class="pill-title-wrap">🎯 AI Availability Uplift Engine &amp; Priority Focus Areas (Dynamic)</span>
+              <span class="pill-controls rec-export-bar">
+                <button type="button" class="btn-rec-excel" onclick="exportRecommendationsExcel('en')" title="Export Executive Recommendations Action Plan in English (.xlsx)">
+                  <span>📥</span> Export Action Plan (EN .xlsx)
+                </button>
+                <button type="button" class="btn-rec-excel ar" onclick="exportRecommendationsExcel('ar')" title="تصدير خطة التوصيات التنفيذية باللغة العربية (.xlsx)">
+                  <span>📥</span> تصدير التوصيات (عربي .xlsx)
+                </button>
+              </span>
+            </div>
             <div class="rec-hero-grid" id="rec-hero-kpis"></div>
             <div id="rec-strategy-summary" style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:9px 12px; font-size:12.5px; line-height:1.5; color:#1E293B;"></div>
           </section>
@@ -7903,13 +8202,8 @@ body:not(.dark-mode) .kin-login-card {
   <!-- ADHOC PORTAL FOOTER -->
   <footer class="adhoc-footer adhoc-glass">
     <span class="ft-brand">
-      <svg class="mk-sm" viewBox="0 0 48 48" aria-hidden="true">
-        <rect width="48" height="48" rx="13" fill="url(#agPortal)"/>
-        <path d="M14 35 L24 13 L34 35" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M18.6 28 H29.4" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>
-        <path d="M30.5 22 L34.5 16 L37 22 Z" fill="#fff"/>
-      </svg>
-      ADHOC Portal
+      <img class="adhoc-logo-img adhoc-logo-sm adhoc-logo-dark" src="/assets/adhoc-logo-dark.png" alt="ADHOC">
+      <img class="adhoc-logo-img adhoc-logo-sm adhoc-logo-light" src="/assets/adhoc-logo-light.png" alt="ADHOC">
     </span>
     <span>FRONERI Ice Cream · 2026 Availability Intelligence</span>
     <span class="sp"></span>
@@ -7963,7 +8257,10 @@ const filters = {
   gv: new Set(),
   ch: new Set(),
   br: new Set(),
-  mc: new Set()
+  mc: new Set(),
+  ct: new Set(),
+  sb: new Set(),
+  sk: new Set()
 };
 
 const FILTER_LABELS = {
@@ -7972,13 +8269,18 @@ const FILTER_LABELS = {
   gv: 'Governorate',
   ch: 'Chain',
   br: 'Branch',
-  mc: 'Merchandiser'
+  mc: 'Merchandiser',
+  ct: 'Category',
+  sb: 'Brand',
+  sk: 'Product'
 };
 
 const searchQueries = {
   ch: '',
   br: '',
-  mc: ''
+  mc: '',
+  sb: '',
+  sk: ''
 };
 
 let activeTab = 'dashboard';
@@ -7988,6 +8290,68 @@ const RAW_PAGE_SIZE = 100;
 // Row indices:
 // 0: cl, 1: mc, 2: gv, 3: ch, 4: br, 5: sku_idx, 6: ms, 7: av, 8: d_idx, 9: a_idx
 const COL_IDX = { cl: 0, mc: 1, gv: 2, ch: 3, br: 4, ms: 6 };
+
+function getSkuBrandName(sku) {
+  if (!sku) return '';
+  return sku.ct === 'Dolce' ? 'DOLCE' : (sku.sb || sku.ct || '');
+}
+
+function getSkuDisplayLabel(sku) {
+  if (!sku) return '';
+  if (sku.ar && sku.sk && sku.ar !== sku.sk) return `${sku.ar} (${sku.sk})`;
+  return sku.ar || sku.sk || ('#' + sku.sr);
+}
+
+function getRowFilterVal(row, key) {
+  if (key === 'ct') {
+    const sku = DATA.meta.skus[row[5]];
+    return sku ? (sku.ct || '') : '';
+  }
+  if (key === 'sb') {
+    return getSkuBrandName(DATA.meta.skus[row[5]]);
+  }
+  if (key === 'sk') {
+    return row[5];
+  }
+  return row[COL_IDX[key]];
+}
+
+function getFilterDisplayLabel(key, val) {
+  if (key === 'ct' || key === 'sb') return String(val || '');
+  if (key === 'sk') {
+    const sku = DATA.meta.skus[val];
+    return sku ? getSkuDisplayLabel(sku) : String(val);
+  }
+  return (DATA.meta[key] && DATA.meta[key][val] !== undefined) ? DATA.meta[key][val] : String(val);
+}
+
+function getDerivedOptions(key) {
+  const skus = DATA.meta.skus || [];
+  if (key === 'ct') {
+    const preferred = ['Nestle', 'Mondelez', 'Dolce'];
+    const found = new Set();
+    skus.forEach(s => { if (s && s.ct) found.add(s.ct); });
+    const ordered = preferred.filter(c => found.has(c));
+    found.forEach(c => { if (!ordered.includes(c)) ordered.push(c); });
+    return ordered.map(v => ({ val: v, label: v, search: v.toLowerCase() }));
+  }
+  if (key === 'sb') {
+    const found = new Set();
+    skus.forEach(s => { const b = getSkuBrandName(s); if (b) found.add(b); });
+    const ordered = [];
+    (STACK_BRAND_ORDER.subbrand || []).forEach(b => { if (found.has(b)) ordered.push(b); });
+    found.forEach(b => { if (!ordered.includes(b)) ordered.push(b); });
+    return ordered.map(v => ({ val: v, label: v, search: v.toLowerCase() }));
+  }
+  if (key === 'sk') {
+    return skus.map((s, idx) => {
+      const lbl = getSkuDisplayLabel(s);
+      const searchStr = `${s.ar || ''} ${s.sk || ''} ${s.sb || ''} ${s.ct || ''} ${s.sr || ''}`.toLowerCase();
+      return { val: idx, label: lbl, search: searchStr };
+    });
+  }
+  return (DATA.meta[key] || []).map((label, idx) => ({ val: idx, label: String(label), search: String(label).toLowerCase() }));
+}
 
 function switchTab(tabName) {
   activeTab = tabName;
@@ -8010,7 +8374,7 @@ function rowMatches(row, ignoreKey = null) {
   for (const key of Object.keys(filters)) {
     if (key === ignoreKey) continue;
     const set = filters[key];
-    if (set.size > 0 && !set.has(row[COL_IDX[key]])) {
+    if (set.size > 0 && !set.has(getRowFilterVal(row, key))) {
       return false;
     }
   }
@@ -8027,19 +8391,19 @@ function getFilteredRows() {
   return res;
 }
 
-// Remove selected branches that are no longer valid after another filter changes.
-// Example: choose Chain = Metro, then branches from other chains disappear from the
-// Branch slicer and their stale selections are removed as well.
-function pruneBranchFilters() {
-  if (!filters.br.size) return;
-  const availableBranches = new Set();
-  for (let i = 0; i < DATA.rows.length; i++) {
-    const r = DATA.rows[i];
-    if (rowMatches(r, 'br')) availableBranches.add(r[COL_IDX.br]);
-  }
-  for (const idx of Array.from(filters.br)) {
-    if (!availableBranches.has(idx)) filters.br.delete(idx);
-  }
+function pruneDependentFilters(changedKey) {
+  const toPrune = ['br', 'sb', 'sk'].filter(k => k !== changedKey);
+  toPrune.forEach(k => {
+    if (!filters[k] || !filters[k].size) return;
+    const avail = new Set();
+    for (let i = 0; i < DATA.rows.length; i++) {
+      const r = DATA.rows[i];
+      if (rowMatches(r, k)) avail.add(getRowFilterVal(r, k));
+    }
+    for (const v of Array.from(filters[k])) {
+      if (!avail.has(v)) filters[k].delete(v);
+    }
+  });
 }
 
 function toggleFilter(key, idx) {
@@ -8050,13 +8414,11 @@ function toggleFilter(key, idx) {
     filters[key].add(idx);
   }
 
-  // Changing any other filter can make the currently selected branch invalid.
-  if (key !== 'br') pruneBranchFilters();
+  pruneDependentFilters(key);
 
   rawCurrentPage = 1;
   renderAll();
 
-  // Selecting a branch should immediately show it on the map.
   if (key === 'br' && !wasSelected && filters.br.size) {
     focusBranchOnMap();
   }
@@ -8070,7 +8432,6 @@ function focusBranchOnMap() {
     const mapEl = document.getElementById('branchMap');
     const card = mapEl ? mapEl.closest('.branch-map-card') : null;
     if (card && card.scrollIntoView) {
-      // Jump straight to the map so the selected branch is immediately visible.
       card.scrollIntoView({ block: 'center' });
     }
     if (branchMap) branchMap.invalidateSize({ pan: false });
@@ -8080,7 +8441,9 @@ function focusBranchOnMap() {
 }
 
 function clearSlicer(key) {
+  if (!filters[key]) return;
   filters[key].clear();
+  pruneDependentFilters(key);
   rawCurrentPage = 1;
   renderAll();
 }
@@ -8092,6 +8455,8 @@ function clearAllFilters() {
   searchQueries.ch = '';
   searchQueries.br = '';
   searchQueries.mc = '';
+  searchQueries.sb = '';
+  searchQueries.sk = '';
   document.querySelectorAll('.slicer-search').forEach(inp => inp.value = '');
   const sumInp = document.getElementById('summarySearchInput');
   if (sumInp) sumInp.value = '';
@@ -8119,9 +8484,12 @@ function renderActiveChips() {
   if (!bar) return;
   const chips = [];
   for (const key of Object.keys(filters)) {
-    filters[key].forEach(idx => {
-      const label = DATA.meta[key][idx];
-      chips.push(`<span class="filter-chip" onclick="toggleFilter('${key}', ${idx})" title="Click to remove filter">${FILTER_LABELS[key]}: ${label} ✕</span>`);
+    filters[key].forEach(val => {
+      const label = getFilterDisplayLabel(key, val);
+      const argLiteral = typeof val === 'string'
+        ? "'" + val.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"
+        : String(val);
+      chips.push(`<span class="filter-chip" onclick="toggleFilter('${key}', ${argLiteral})" title="Click to remove filter">${FILTER_LABELS[key]}: ${escHtml(label)} ✕</span>`);
     });
   }
   if (chips.length === 0) {
@@ -8135,36 +8503,38 @@ function renderActiveChips() {
 }
 
 function renderSlicers() {
-  const keys = ['ms', 'cl', 'gv', 'ch', 'br', 'mc'];
+  const keys = ['ms', 'cl', 'gv', 'ch', 'br', 'mc', 'ct', 'sb', 'sk'];
   keys.forEach(key => {
     const container = document.getElementById(`slicer-${key}`);
-    const items = DATA.meta[key];
-    const colIdx = COL_IDX[key];
+    if (!container) return;
+    const options = getDerivedOptions(key);
 
     const availableSet = new Set();
     for (let i = 0; i < DATA.rows.length; i++) {
       const r = DATA.rows[i];
       if (rowMatches(r, key)) {
-        availableSet.add(r[colIdx]);
+        availableSet.add(getRowFilterVal(r, key));
       }
     }
 
     const query = searchQueries[key] || '';
-    const hideUnavailable = key === 'br';
+    const hideUnavailable = (key === 'br' || key === 'sb' || key === 'sk');
     let html = '';
-    items.forEach((label, idx) => {
-      if (query && !label.toLowerCase().includes(query)) return;
-      const isSelected = filters[key].has(idx);
-      const isAvailable = availableSet.has(idx);
-      // The Branch slicer should only list branches that belong to the current
-      // Chain / Governorate / Classification / Merchandiser selection.
+    options.forEach(opt => {
+      if (query && !opt.search.includes(query)) return;
+      const isSelected = filters[key].has(opt.val);
+      const isAvailable = availableSet.has(opt.val);
       if (hideUnavailable && !isAvailable && !isSelected) return;
       let cls = 'slicer-item';
       if (isSelected) cls += ' active';
       else if (!isAvailable) cls += ' dimmed';
 
-      html += `<div class="${cls}" onclick="toggleFilter('${key}', ${idx})">
-        <span>${label}</span>
+      const argLiteral = typeof opt.val === 'string'
+        ? "'" + opt.val.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"
+        : String(opt.val);
+
+      html += `<div class="${cls}" onclick="toggleFilter('${key}', ${argLiteral})" title="${escHtml(opt.label)}">
+        <span>${escHtml(opt.label)}</span>
       </div>`;
     });
     if (!html) {
@@ -8172,6 +8542,306 @@ function renderSlicers() {
     }
     container.innerHTML = html;
   });
+}
+
+// =========================================================================
+// INTERACTIVE DAILY AVAILABILITY TREND CHART
+// =========================================================================
+let DAILY_TREND_MODE = 'overall'; // 'overall' | 'category'
+let LAST_TREND_POINTS = [];
+
+function setDailyTrendMode(mode) {
+  DAILY_TREND_MODE = mode === 'category' ? 'category' : 'overall';
+  const seg = document.getElementById('seg-trend-mode');
+  if (seg) {
+    seg.querySelectorAll('.adhoc-seg-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-trend') === DAILY_TREND_MODE);
+    });
+  }
+  renderDailyTrendChart();
+}
+
+function clickTrendDay(isoDate) {
+  if (!isoDate) return;
+  if (DATE_MODE === 'day' && ACTIVE_DATE === isoDate) {
+    const dates = allDates();
+    ACTIVE_DATE = dates[dates.length - 1] || isoDate;
+    DATE_MODE = 'cumulative';
+  } else {
+    ACTIVE_DATE = isoDate;
+    DATE_MODE = 'day';
+  }
+  savePrefs();
+  refreshDateSelect();
+  applyDateView();
+}
+
+function showTrendTooltip(e, idx) {
+  const pt = LAST_TREND_POINTS[idx];
+  if (!pt) return;
+  const deltaHtml = pt.delta !== null
+    ? `<span style="color:${pt.delta >= 0 ? '#10b981' : '#f43f5e'}; font-weight:800;">${pt.delta >= 0 ? '▲ +' : '▼ '}${pt.delta.toFixed(1)}% vs prev</span>`
+    : `<span style="color:var(--muted);">Baseline Day</span>`;
+  const catLines = ['Nestle', 'Mondelez', 'Dolce']
+    .map(c => {
+      const st = pt.byCat[c];
+      if (!st || !st.total) return '';
+      const p = (st.avail / st.total) * 100;
+      const col = STACK_BRAND_COLORS[c] || '#ef4a28';
+      return `<div style="display:flex;justify-content:space-between;gap:12px;font-size:11px;margin-top:2px;">
+        <span style="color:${col};font-weight:700;">● ${c}</span>
+        <span><strong>${p.toFixed(1)}%</strong> (${st.avail}/${st.total})</span>
+      </div>`;
+    }).join('');
+  tooltip.innerHTML = `
+    <div class="tt-head" style="display:flex;justify-content:space-between;gap:12px;">
+      <span>📅 ${escHtml(pt.displayDate)}</span>
+      <span style="font-size:10.5px;color:var(--muted);">${pt.visits} Visits</span>
+    </div>
+    <div class="tt-row">
+      <span class="tt-pct" style="color:var(--brand);">${pt.pct.toFixed(1)}%</span>
+      <span class="tt-cnt">${pt.avail.toLocaleString()} / ${pt.total.toLocaleString()}</span>
+    </div>
+    <div class="tt-bar"><i style="width:${Math.min(100, Math.max(2, pt.pct))}%; background:linear-gradient(90deg,#e5174b,#f5811f);"></i></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-top:5px;">
+      <span>MSL (Yes): <strong style="color:#10b981;">${pt.mslPct !== null ? pt.mslPct.toFixed(1) + '%' : '—'}</strong></span>
+      ${deltaHtml}
+    </div>
+    ${catLines ? `<div style="margin-top:6px;padding-top:5px;border-top:1px solid var(--glass-brd);">${catLines}</div>` : ''}
+    <div style="margin-top:5px;font-size:10px;color:var(--muted);">Click point to filter this day</div>
+  `;
+  tooltip.style.display = 'block';
+  moveTooltip(e);
+}
+
+function renderDailyTrendChart() {
+  const container = document.getElementById('chart-daily-trend');
+  const pillsEl = document.getElementById('trend-summary-pills');
+  const legendEl = document.getElementById('trend-legend');
+  if (!container) return;
+
+  const dayMap = typeof allDayMap === 'function' ? allDayMap() : new Map();
+  const dates = [...dayMap.keys()].sort();
+  if (!dates.length) {
+    container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);font-weight:700;">No daily data loaded yet.</div>`;
+    if (pillsEl) pillsEl.innerHTML = '';
+    if (legendEl) legendEl.innerHTML = '';
+    return;
+  }
+
+  // Snapshot active filter values by string labels so we match accurately across every stored day
+  const activeVals = {};
+  for (const k of ['ms', 'cl', 'gv', 'ch', 'br', 'mc']) {
+    if (filters[k] && filters[k].size) {
+      activeVals[k] = new Set(Array.from(filters[k]).map(i => (DATA.meta[k] || [])[i]).filter(v => v !== undefined));
+    }
+  }
+  const activeSkuKeys = filters.sk && filters.sk.size
+    ? new Set(Array.from(filters.sk).map(i => {
+        const s = DATA.meta.skus[i];
+        return s ? (String(s.sr) + '|' + cleanKey(s.ar)) : '';
+      }).filter(Boolean))
+    : null;
+
+  const points = [];
+  let prevPct = null;
+
+  dates.forEach(iso => {
+    const day = dayMap.get(iso);
+    if (!day || !day.meta || !Array.isArray(day.rows)) return;
+    const m = day.meta;
+    const yesIdx = (m.ms || []).indexOf('Yes');
+    let avail = 0, total = 0, mslAvail = 0, mslTotal = 0;
+    const visits = new Set();
+    const byCat = { Nestle: { avail: 0, total: 0 }, Mondelez: { avail: 0, total: 0 }, Dolce: { avail: 0, total: 0 } };
+
+    for (let i = 0; i < day.rows.length; i++) {
+      const r = day.rows[i];
+      let ok = true;
+      for (const k of Object.keys(activeVals)) {
+        const v = (m[k] || [])[r[COL_IDX[k]]];
+        if (!activeVals[k].has(v)) { ok = false; break; }
+      }
+      if (!ok) continue;
+      const sku = (m.skus || [])[r[5]];
+      if (filters.ct.size && (!sku || !filters.ct.has(sku.ct))) continue;
+      if (filters.sb.size && (!sku || !filters.sb.has(getSkuBrandName(sku)))) continue;
+      if (activeSkuKeys && (!sku || !activeSkuKeys.has(String(sku.sr) + '|' + cleanKey(sku.ar)))) continue;
+
+      const av = r[7] ? 1 : 0;
+      total += 1;
+      avail += av;
+      if (r[6] === yesIdx) { mslTotal += 1; mslAvail += av; }
+      visits.add(`${r[9]}|${r[3]}|${r[4]}`);
+      if (sku && byCat[sku.ct]) {
+        byCat[sku.ct].total += 1;
+        byCat[sku.ct].avail += av;
+      }
+    }
+
+    const pct = total > 0 ? (avail / total) * 100 : 0;
+    const mslPct = mslTotal > 0 ? (mslAvail / mslTotal) * 100 : null;
+    const delta = prevPct !== null ? (pct - prevPct) : null;
+    if (total > 0) prevPct = pct;
+
+    points.push({
+      date: iso,
+      displayDate: displayDate(iso),
+      avail, total, pct, mslPct, delta,
+      visits: visits.size,
+      byCat,
+      isActive: DATE_MODE === 'day' && ACTIVE_DATE === iso
+    });
+  });
+
+  LAST_TREND_POINTS = points;
+  const nonEmpty = points.filter(p => p.total > 0);
+  if (!nonEmpty.length) {
+    container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);font-weight:700;">No daily records match the active filters.</div>`;
+    if (pillsEl) pillsEl.innerHTML = '';
+    return;
+  }
+
+  // Summary KPI Pills
+  const latest = nonEmpty[nonEmpty.length - 1];
+  const first = nonEmpty[0];
+  const bestDay = nonEmpty.reduce((a, b) => (b.pct > a.pct ? b : a), nonEmpty[0]);
+  const netDelta = nonEmpty.length > 1 ? (latest.pct - first.pct) : null;
+
+  if (pillsEl) {
+    pillsEl.innerHTML = `
+      <span class="trend-pill">Days: <strong>${nonEmpty.length}</strong></span>
+      <span class="trend-pill">Latest (${escHtml(latest.displayDate)}): <strong style="color:var(--brand);">${latest.pct.toFixed(1)}%</strong></span>
+      <span class="trend-pill">Peak Day: <strong style="color:#10b981;">${escHtml(bestDay.displayDate)} (${bestDay.pct.toFixed(1)}%)</strong></span>
+      ${netDelta !== null ? `<span class="trend-pill">Net Trend: <strong style="color:${netDelta >= 0 ? '#10b981' : '#f43f5e'};">${netDelta >= 0 ? '▲ +' : '▼ '}${netDelta.toFixed(1)}%</strong></span>` : ''}
+    `;
+  }
+
+  if (legendEl) {
+    if (DAILY_TREND_MODE === 'overall') {
+      legendEl.innerHTML = `
+        <span class="trend-leg-item"><i class="trend-leg-swatch" style="background:linear-gradient(90deg,#e5174b,#f5811f);"></i>Overall Avail %</span>
+        <span class="trend-leg-item"><i class="trend-leg-swatch dashed" style="border-color:#10b981;"></i>MSL (Yes) %</span>
+        <span class="trend-leg-item"><i class="trend-leg-swatch dashed" style="border-color:rgba(229,23,75,.55);"></i>Target 70%</span>
+      `;
+    } else {
+      legendEl.innerHTML = `
+        <span class="trend-leg-item"><i class="trend-leg-swatch" style="background:#e5174b;"></i>Nestle</span>
+        <span class="trend-leg-item"><i class="trend-leg-swatch" style="background:#8b5cf6;"></i>Mondelez</span>
+        <span class="trend-leg-item"><i class="trend-leg-swatch" style="background:#0ea5e9;"></i>Dolce</span>
+        <span class="trend-leg-item"><i class="trend-leg-swatch dashed" style="border-color:rgba(229,23,75,.55);"></i>Target 70%</span>
+      `;
+    }
+  }
+
+  // Responsive SVG Geometry
+  const W = 920, H = 228;
+  const padL = 46, padR = 28, padT = 20, padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const n = points.length;
+  const xAt = (i) => n === 1 ? (padL + plotW / 2) : (padL + (i / (n - 1)) * plotW);
+  const yAt = (pct) => padT + plotH * (1 - Math.min(100, Math.max(0, pct)) / 100);
+
+  const smoothPath = (coords) => {
+    if (!coords.length) return '';
+    if (coords.length === 1) return `M ${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)}`;
+    let d = `M ${coords[0][0].toFixed(1)} ${coords[0][1].toFixed(1)}`;
+    for (let i = 1; i < coords.length; i++) {
+      const [x0, y0] = coords[i - 1];
+      const [x1, y1] = coords[i];
+      const cx = ((x0 + x1) / 2).toFixed(1);
+      d += ` C ${cx} ${y0.toFixed(1)}, ${cx} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    }
+    return d;
+  };
+
+  let gridHtml = '';
+  [0, 25, 50, 75, 100].forEach(v => {
+    const y = yAt(v).toFixed(1);
+    gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`;
+    gridHtml += `<text x="${padL - 8}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10" font-weight="700">${v}%</text>`;
+  });
+  const yTarget = yAt(70).toFixed(1);
+  gridHtml += `<line x1="${padL}" y1="${yTarget}" x2="${W - padR}" y2="${yTarget}" stroke="#e5174b" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.65"/>`;
+  gridHtml += `<text x="${W - padR}" y="${(Number(yTarget) - 5).toFixed(1)}" text-anchor="end" fill="var(--brand-deep)" font-size="9.5" font-weight="800">Target 70%</text>`;
+
+  let seriesHtml = '';
+  if (DAILY_TREND_MODE === 'overall') {
+    const ovCoords = points.map((p, i) => [xAt(i), yAt(p.pct)]);
+    const mslCoords = points.map((p, i) => p.mslPct !== null ? [xAt(i), yAt(p.mslPct)] : null).filter(Boolean);
+    if (ovCoords.length > 1) {
+      const lineD = smoothPath(ovCoords);
+      const areaD = `${lineD} L ${ovCoords[ovCoords.length - 1][0].toFixed(1)} ${(padT + plotH).toFixed(1)} L ${ovCoords[0][0].toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+      seriesHtml += `<path d="${areaD}" fill="url(#trendAreaGrad)"/>`;
+      seriesHtml += `<path d="${lineD}" fill="none" stroke="url(#agPortal)" stroke-width="3" stroke-linecap="round"/>`;
+    } else if (ovCoords.length === 1) {
+      const [cx, cy] = ovCoords[0];
+      seriesHtml += `<rect x="${(cx - 26).toFixed(1)}" y="${cy.toFixed(1)}" width="52" height="${(padT + plotH - cy).toFixed(1)}" rx="10" fill="url(#trendAreaGrad)" stroke="url(#agPortal)" stroke-width="2"/>`;
+    }
+    if (mslCoords.length > 1) {
+      seriesHtml += `<path d="${smoothPath(mslCoords)}" fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round"/>`;
+    }
+    points.forEach((p, i) => {
+      const cx = xAt(i).toFixed(1);
+      const cy = yAt(p.pct).toFixed(1);
+      const r = p.isActive ? 7.5 : 5.5;
+      if (p.mslPct !== null) {
+        seriesHtml += `<circle cx="${cx}" cy="${yAt(p.mslPct).toFixed(1)}" r="4" fill="#10b981" stroke="#fff" stroke-width="1.5"/>`;
+      }
+      if (p.isActive) {
+        seriesHtml += `<circle cx="${cx}" cy="${cy}" r="13" fill="rgba(229,23,75,0.22)"/>`;
+      }
+      seriesHtml += `<circle class="trend-hit-node" cx="${cx}" cy="${cy}" r="${r}" fill="${p.isActive ? '#e5174b' : '#f5811f'}" stroke="#fff" stroke-width="2.2"
+        onclick="clickTrendDay('${p.date}')"
+        onmouseenter="showTrendTooltip(event, ${i})" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()"/>`;
+      seriesHtml += `<text x="${cx}" y="${(Number(cy) - 11).toFixed(1)}" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="800">${p.pct.toFixed(1)}%</text>`;
+    });
+  } else {
+    ['Nestle', 'Mondelez', 'Dolce'].forEach(cat => {
+      const col = STACK_BRAND_COLORS[cat] || '#ef4a28';
+      const coords = points.map((p, i) => {
+        const st = p.byCat[cat];
+        return st && st.total ? { x: xAt(i), y: yAt((st.avail / st.total) * 100), pct: (st.avail / st.total) * 100, i, date: p.date } : null;
+      }).filter(Boolean);
+      if (coords.length > 1) {
+        seriesHtml += `<path d="${smoothPath(coords.map(c => [c.x, c.y]))}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
+      }
+      coords.forEach(c => {
+        seriesHtml += `<circle class="trend-hit-node" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="5" fill="${col}" stroke="#fff" stroke-width="1.8"
+          onclick="clickTrendDay('${c.date}')"
+          onmouseenter="showTrendTooltip(event, ${c.i})" onmousemove="moveTooltip(event)" onmouseleave="hideTooltip()"/>`;
+        if (points.length === 1) {
+          seriesHtml += `<text x="${(c.x + 12).toFixed(1)}" y="${(c.y + 4).toFixed(1)}" fill="${col}" font-size="10.5" font-weight="800">${cat} ${c.pct.toFixed(1)}%</text>`;
+        }
+      });
+    });
+  }
+
+  // X-axis date labels (skip crowded ticks cleanly if many days)
+  const labelStep = n > 14 ? Math.ceil(n / 10) : 1;
+  let xLabelsHtml = '';
+  points.forEach((p, i) => {
+    if (i % labelStep !== 0 && i !== n - 1) return;
+    const cx = xAt(i).toFixed(1);
+    const shortLbl = p.displayDate.length >= 10 ? p.displayDate.slice(0, 5) : p.displayDate;
+    xLabelsHtml += `<text x="${cx}" y="${H - 10}" text-anchor="middle" fill="${p.isActive ? 'var(--brand)' : 'var(--muted)'}" font-size="10.5" font-weight="${p.isActive ? '800' : '700'}" style="cursor:pointer;" onclick="clickTrendDay('${p.date}')">${escHtml(shortLbl)}</text>`;
+  });
+
+  container.innerHTML = `
+    <svg class="trend-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="trendAreaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e5174b" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#f5811f" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      ${gridHtml}
+      ${seriesHtml}
+      ${xLabelsHtml}
+    </svg>
+    ${n === 1 ? '<div class="trend-single-hint">📅 Currently 1 report day loaded — upload additional days in <strong>Data Import</strong> (Admin) to expand the multi-day trend line automatically.</div>' : ''}
+  `;
 }
 
 // =========================================================================
@@ -9206,6 +9876,7 @@ function renderExecutiveInsights() {
 function renderAll() {
   renderActiveChips();
   renderSlicers();
+  renderDailyTrendChart();
   renderBranchMap();
 
   let totalAvail = 0;
@@ -10511,6 +11182,382 @@ function findSkuMention(query) {
   return null;
 }
 
+function translateRecPriorityAr(p) {
+  if (p === 'P1 - Critical MSL') return 'أولوية قصوى (P1) — MSL إلزامي';
+  if (p === 'P1 - Deep OOS') return 'أولوية قصوى (P1) — نقص حاد';
+  if (p === 'P2 - Quick Win') return 'أولوية ثانية (P2) — مكسب سريع';
+  return 'أولوية ثالثة (P3) — حفاظ على التوفر';
+}
+function translateRecActionAr(a) {
+  if (a.includes('Urgent Listing')) return 'تفعيل إدراج عاجل وتخصيص ثلاجات (منتج MSL إلزامي)';
+  if (a.includes('Replenish OOS Branches')) return 'إعادة توريد للفروع الناقصة لتحقيق تارجت +85% MSL';
+  if (a.includes('Verify Distribution')) return 'مراجعة التوزيع والتعاقد في السلاسل الأساسية';
+  if (a.includes('Expand Facing')) return 'توسيع العرض وإعادة الطلب في الفروع غير المتوفرة';
+  if (a.includes('Protect Stock')) return 'حماية المخزون ومتابعة عدم النفاد';
+  if (a.includes('Aggressive Assortment')) return 'توسيع التشكيلة وإعادة توريد مكثف';
+  if (a.includes('Close Branch Gaps')) return 'سد فجوات الفروع (مكسب سريع لرفع النسبة)';
+  if (a.includes('Maintain & Defend')) return 'الحفاظ على الحصة والتوفر الحالي';
+  return a;
+}
+
+function exportRecommendationsExcel(lang) {
+  if (typeof XLSX === 'undefined') {
+    alert(lang === 'ar' ? 'مكتبة Excel غير محمّلة حالياً.' : 'Excel export library is not loaded.');
+    return;
+  }
+  const isAr = lang === 'ar';
+  const data = computeRecommendationAnalytics();
+  if (!data || !data.totalChecks) {
+    alert(isAr ? 'لا توجد بيانات مطابقة للفلاتر الحالية للتصدير.' : 'No records match the current filters to export.');
+    return;
+  }
+
+  const periodStr = (typeof getActivePeriodLabel === 'function' && getActivePeriodLabel()) || (DATA.meta && DATA.meta.reportDate) || '2026';
+  const activeFilterParts = [];
+  for (const k of Object.keys(filters)) {
+    if (filters[k] && filters[k].size) {
+      const vals = Array.from(filters[k]).map(v => getFilterDisplayLabel(k, v)).join(', ');
+      activeFilterParts.push(`${FILTER_LABELS[k]}: ${vals}`);
+    }
+  }
+  const scopeStr = activeFilterParts.length
+    ? activeFilterParts.join(' | ')
+    : (isAr ? 'كل البيانات (بدون فلاتر)' : 'All Data (Full National Scope)');
+
+  const topMslGaps = data.rankedFocusSkus.filter(s => s.isMsl && s.pct < 65);
+  const quickWins = data.rankedFocusSkus.filter(s => s.pct >= 35 && s.pct < 65);
+  const criticalOos = data.rankedFocusSkus.filter(s => s.pct < 35);
+  const underChains = data.chains.filter(c => c.pct < 70);
+  const underBranches = data.branches.filter(b => b.pct < 65);
+  const upliftGain = Math.max(0, data.projectedPctTop15 - data.currentPct);
+
+  const wb = XLSX.utils.book_new();
+
+  // Shared executive styling palette
+  const baseFont = isAr ? 'Cairo' : 'Calibri';
+  const stTitle = {
+    font: { name: baseFont, sz: 15, bold: true, color: { rgb: 'FFFFFF' } },
+    fill: { fgColor: { rgb: '1B141F' } },
+    alignment: { horizontal: isAr ? 'right' : 'left', vertical: 'center', readingOrder: isAr ? 2 : 1 }
+  };
+  const stSub = {
+    font: { name: baseFont, sz: 10.5, italic: true, color: { rgb: 'FFFFFF' } },
+    fill: { fgColor: { rgb: 'C01143' } },
+    alignment: { horizontal: isAr ? 'right' : 'left', vertical: 'center', readingOrder: isAr ? 2 : 1 }
+  };
+  const stSecHead = {
+    font: { name: baseFont, sz: 11.5, bold: true, color: { rgb: '1B141F' } },
+    fill: { fgColor: { rgb: 'F3E8EE' } },
+    alignment: { horizontal: isAr ? 'right' : 'left', vertical: 'center', readingOrder: isAr ? 2 : 1 },
+    border: { bottom: { style: 'medium', color: { rgb: 'C01143' } } }
+  };
+  const stTblHead = {
+    font: { name: baseFont, sz: 10.5, bold: true, color: { rgb: 'FFFFFF' } },
+    fill: { fgColor: { rgb: '241A2E' } },
+    alignment: { horizontal: 'center', vertical: 'center', wrapText: true, readingOrder: isAr ? 2 : 1 },
+    border: {
+      top: { style: 'thin', color: { rgb: '475569' } },
+      bottom: { style: 'medium', color: { rgb: 'E5174B' } },
+      left: { style: 'thin', color: { rgb: '475569' } },
+      right: { style: 'thin', color: { rgb: '475569' } }
+    }
+  };
+  const makeCellStyle = (zebra, align, numFmt, bgRgb, fgRgb, bold) => ({
+    font: { name: baseFont, sz: 10, bold: !!bold, color: { rgb: fgRgb || '1E293B' } },
+    fill: { fgColor: { rgb: bgRgb || (zebra ? 'F8FAFC' : 'FFFFFF') } },
+    alignment: { horizontal: align || (isAr ? 'right' : 'left'), vertical: 'center', wrapText: true, readingOrder: isAr ? 2 : 1 },
+    numFmt: numFmt || undefined,
+    border: {
+      top: { style: 'thin', color: { rgb: 'E2E8F0' } },
+      bottom: { style: 'thin', color: { rgb: 'E2E8F0' } },
+      left: { style: 'thin', color: { rgb: 'E2E8F0' } },
+      right: { style: 'thin', color: { rgb: 'E2E8F0' } }
+    }
+  });
+
+  function styleRange(ws, r1, c1, r2, c2, style) {
+    for (let r = r1; r <= r2; r++) {
+      for (let c = c1; c <= c2; c++) {
+        const ref = XLSX.utils.encode_cell({ r, c });
+        if (!ws[ref]) ws[ref] = { t: 's', v: '' };
+        ws[ref].s = style;
+      }
+    }
+  }
+  function attachSheet(name, aoa, colWidths, merges, headerRows, pctCols, prioCol) {
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = colWidths.map(w => ({ wch: w }));
+    if (merges && merges.length) ws['!merges'] = merges;
+    ws['!rows'] = aoa.map((_, idx) => ({ hpt: idx === 0 ? 30 : (idx === 1 ? 22 : (headerRows.includes(idx) ? 26 : 21)) }));
+    if (isAr) ws['!views'] = [{ rightToLeft: true }];
+
+    const maxC = colWidths.length - 1;
+    styleRange(ws, 0, 0, 0, maxC, stTitle);
+    styleRange(ws, 1, 0, 1, maxC, stSub);
+
+    const headerSet = new Set(headerRows);
+    for (let r = 2; r < aoa.length; r++) {
+      const row = aoa[r];
+      if (!row || !row.length || row.every(v => v === '' || v == null)) continue;
+      if (headerSet.has(r)) {
+        styleRange(ws, r, 0, r, maxC, stTblHead);
+        continue;
+      }
+      if (row.length === 1 && typeof row[0] === 'string' && row[0].startsWith('▸')) {
+        styleRange(ws, r, 0, r, maxC, stSecHead);
+        continue;
+      }
+      const zebra = r % 2 === 1;
+      for (let c = 0; c <= maxC; c++) {
+        const ref = XLSX.utils.encode_cell({ r, c });
+        const cell = ws[ref];
+        if (!cell) continue;
+        const isNum = typeof cell.v === 'number';
+        const isPct = pctCols && pctCols.includes(c) && isNum;
+        let bg = null, fg = null, bold = false;
+        if (prioCol === c && typeof cell.v === 'string') {
+          bold = true;
+          if (cell.v.includes('P1') || cell.v.includes('قصوى')) { bg = 'FEE2E2'; fg = 'B91C1C'; }
+          else if (cell.v.includes('P2') || cell.v.includes('ثانية')) { bg = 'FEF3C7'; fg = 'B45309'; }
+          else { bg = 'DCFCE7'; fg = '15803D'; }
+        } else if (isPct) {
+          bold = true;
+          if (cell.v < 0.40) { bg = 'FEF2F2'; fg = 'DC2626'; }
+          else if (cell.v < 0.65) { bg = 'FFFBEB'; fg = 'D97706'; }
+          else { bg = 'F0FDF4'; fg = '15803D'; }
+        }
+        cell.s = makeCellStyle(
+          zebra,
+          isNum ? 'center' : (isAr ? 'right' : 'left'),
+          isPct ? '0.0%' : (isNum ? '#,##0' : undefined),
+          bg, fg, bold
+        );
+      }
+    }
+    XLSX.utils.book_append_sheet(wb, ws, name);
+  }
+
+  // ==================== SHEET 1: EXECUTIVE ACTION PLAN ====================
+  const s1Cols = [24, 24, 30, 26, 44, 18];
+  const lowestCh = data.chains.find(c => c.visitCount >= 2) || data.chains[0];
+  const topSbGap = data.subBrands[0];
+  const lowestMc = data.merchandisers[0];
+  const s1Rows = isAr ? [
+    ['ADHOC × FRONERI — خطة التوصيات التنفيذية لرفع توفر الآيس كريم 2026', '', '', '', '', ''],
+    [`الفترة: ${periodStr}  |  نطاق الفلاتر: ${scopeStr}`, '', '', '', '', ''],
+    [],
+    ['▸ مؤشرات الأداء وفرص رفع التوفر (Executive KPIs)', '', '', '', '', ''],
+    ['المؤشر الرئيسي', 'القيمة الحالية', 'التفاصيل', 'المستهدف (Target)', 'الأثر المتوقع', 'الحالة'],
+    ['نسبة التوفر الإجمالية الحالية', data.currentPct / 100, `${data.totalAvail.toLocaleString()} متوفر من ${data.totalChecks.toLocaleString()} فحص`, 0.70, `فجوة ${Math.max(0, 70 - data.currentPct).toFixed(1)}% عن التارجت`, data.currentPct >= 70 ? 'P3 - مستقر' : 'P1 - أولوية قصوى'],
+    ['التوفر المتوقع (بتنفيذ أعلى 15 منتج)', data.projectedPctTop15 / 100, `+${data.top15UpliftUnits.toLocaleString()} وحدة فحص قابلة للاسترداد`, 0.70, `رفع إجمالي +${upliftGain.toFixed(1)} نقطة مئوية`, 'P2 - مكسب سريع'],
+    ['فجوات الـ MSL الإلزامي (< 65%)', topMslGaps.length, 'منتجات إلزامية أقل من تارجت 85%', 0, 'أسرع التزام وأعلى عائد على التوفر', topMslGaps.length > 0 ? 'P1 - أولوية قصوى' : 'P3 - ممتاز'],
+    ['فرص المكسب السريع (35%–65%)', quickWins.length, 'منتجات موجودة بالفعل ومحتاجة توسعة فروع', 0, 'دفع سريع لتجاوز 75%–80%', 'P2 - مكسب سريع'],
+    ['منتجات النقص الحاد (< 35%)', criticalOos.length, 'فجوات توزيع عميقة تحتاج تدخل بيعي', 0, 'فتح توزيع في السلاسل الرئيسية', criticalOos.length > 0 ? 'P1 - أولوية قصوى' : 'P3 - ممتاز'],
+    ['السلاسل تحت تارجت 70%', underChains.length, `من إجمالي ${data.chains.length} سلسلة تجارية`, 0, 'تركيز فرق الترويج والطلبات', underChains.length > 0 ? 'P1 - أولوية قصوى' : 'P3 - ممتاز'],
+    [],
+    ['▸ خطة العمل الاستراتيجية المرتبة حسب الأولوية (Strategic Action Plan)', '', '', '', '', ''],
+    ['الأولوية', 'محور التركيز', 'الوضع الحالي (Finding)', 'الأثر التجاري', 'الإجراء التنفيذي الموصى به', 'المستهدف'],
+    ['P1 - أولوية قصوى', 'تغطية منتجات MSL الإلزامية', `${topMslGaps.length} منتج MSL إلزامي تحت 65% توفر`, `استرداد فوري لنقاط التوفر الأساسية`, 'إرسال كشف الفروع الناقصة لفرق المبيعات وإلزام إعادة التوريد خلال 72 ساعة', '≥ 85% MSL'],
+    ['P1 - أولوية قصوى', 'السلاسل ذات الفجوة الأكبر', lowestCh ? `أقل سلسلة: ${lowestCh.name} (${lowestCh.pct.toFixed(1)}% · ${lowestCh.missingUnits} نقص)` : '—', 'أكبر تأثير مباشر على متوسط التوفر العام', 'اجتماع مراجعة طلبات مع مشتريات السلسلة وتفعيل إعادة الطلب الآلي للثلاجات', '≥ 70% توفر'],
+    ['P2 - مكسب سريع', 'أولوية البراندات الفرعية', topSbGap ? `أعلى فرصة رفع: ${topSbGap.sb} (${topSbGap.pct.toFixed(1)}% · +${topSbGap.uplift.toFixed(1)}% أثر)` : '—', `إضافة +${topSbGap ? topSbGap.uplift.toFixed(1) : '0'}% على الإجمالي`, 'توسيع عدد الـ Facings بالثلاجات وإعطاء أولوية لبراندات القمة في الفروع المتوسطة', '≥ 75% توفر'],
+    ['P2 - مكسب سريع', 'متابعة وتدريب المندوبين', lowestMc ? `أقل أداء مندوب: ${lowestMc.name} (${lowestMc.pct.toFixed(1)}% في ${lowestMc.visitCount} زيارة)` : '—', 'تحسين الالتزام الميداني ومنع نفاد الرف', 'مراجعة خط السير وزيارات متابعة مشتركة مع المشرف في الفروع الأقل من 50%', '≥ 65% للمندوب'],
+    ['P3 - حفاظ', 'مراقبة التوفر اليومي (Neon)', `${data.visitCount} زيارة مسجلة و${data.branches.length} فرع`, 'استدامة التحسن واكتشاف النفاد مبكراً', 'متابعة تشارت الترند اليومي أسبوعياً وتصدير الفجوات لكل سلسلة قبل الويك إند', 'ثبات ≥ 70%']
+  ] : [
+    ['ADHOC × FRONERI — Executive Availability Action Plan 2026', '', '', '', '', ''],
+    [`Report Period: ${periodStr}  |  Active Scope: ${scopeStr}`, '', '', '', '', ''],
+    [],
+    ['▸ Executive KPIs & Uplift Simulation', '', '', '', '', ''],
+    ['Key Metric', 'Current Value', 'Details', 'Target', 'Expected Impact', 'Priority'],
+    ['Current Overall Availability', data.currentPct / 100, `${data.totalAvail.toLocaleString()} available / ${data.totalChecks.toLocaleString()} checks`, 0.70, `${Math.max(0, 70 - data.currentPct).toFixed(1)}% gap vs 70% target`, data.currentPct >= 70 ? 'P3 - Maintain' : 'P1 - Critical MSL'],
+    ['Projected Availability (Top 15 SKUs)', data.projectedPctTop15 / 100, `+${data.top15UpliftUnits.toLocaleString()} recoverable audit checks`, 0.70, `+${upliftGain.toFixed(1)} pts overall availability uplift`, 'P2 - Quick Win'],
+    ['Critical MSL Gaps (< 65%)', topMslGaps.length, 'Mandatory MSL SKUs below 85% target', 0, 'Fastest compliance & shelf recovery', topMslGaps.length > 0 ? 'P1 - Critical MSL' : 'P3 - Maintain'],
+    ['Quick-Win SKUs (35%–65%)', quickWins.length, 'Listed SKUs ready for rapid branch push', 0, 'Fast push to 75%–80%+ coverage', 'P2 - Quick Win'],
+    ['Deep OOS SKUs (< 35%)', criticalOos.length, 'Severe distribution gaps requiring listing', 0, 'Unlock core chain assortment', criticalOos.length > 0 ? 'P1 - Deep OOS' : 'P3 - Maintain'],
+    ['Chains Below 70% Target', underChains.length, `Out of ${data.chains.length} tracked retail chains`, 0, 'Focused key-account replenishment', underChains.length > 0 ? 'P1 - Deep OOS' : 'P3 - Maintain'],
+    [],
+    ['▸ Prioritized Strategic Recommendations', '', '', '', '', ''],
+    ['Priority', 'Focus Pillar', 'Current Finding', 'Business Impact', 'Recommended Action Step', 'Target KPI'],
+    ['P1 - Critical MSL', 'Mandatory MSL Compliance', `${topMslGaps.length} mandatory MSL SKUs under 65%`, 'Immediate core availability recovery', 'Dispatch branch-level OOS sheet to field sales for 72-hour urgent restock', '≥ 85% MSL'],
+    ['P1 - Deep OOS', 'Underperforming Key Chains', lowestCh ? `Lowest chain: ${lowestCh.name} (${lowestCh.pct.toFixed(1)}%, ${lowestCh.missingUnits} OOS)` : '—', 'Highest single-account uplift lever', 'Conduct buyer replenishment review and enforce freezer planogram restock', '≥ 70% Avail'],
+    ['P2 - Quick Win', 'Sub-Brand Uplift Focus', topSbGap ? `Top uplift brand: ${topSbGap.sb} (${topSbGap.pct.toFixed(1)}%, +${topSbGap.uplift.toFixed(1)}% impact)` : '—', `Adds +${topSbGap ? topSbGap.uplift.toFixed(1) : '0'}% to overall score`, 'Expand freezer facings and close missing branches across quick-win SKUs', '≥ 75% Avail'],
+    ['P2 - Quick Win', 'Merchandiser Field Execution', lowestMc ? `Lowest rep: ${lowestMc.name} (${lowestMc.pct.toFixed(1)}% across ${lowestMc.visitCount} visits)` : '—', 'Prevent recurring weekend stockouts', 'Schedule supervisor joint-audit visits on branches scoring below 50%', '≥ 65% Rep Avg'],
+    ['P3 - Maintain', 'Daily Trend Governance', `${data.visitCount} visits across ${data.branches.length} branches`, 'Sustain gains & spot early OOS dips', 'Track Daily Availability Trend weekly and share chain gap packs pre-weekend', 'Sustain ≥ 70%']
+  ];
+  attachSheet(
+    isAr ? 'الملخص التنفيذي' : 'Executive Plan',
+    s1Rows,
+    s1Cols,
+    [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 5 } },
+      { s: { r: 1, c: 0 }, e: { r: 1, c: 5 } },
+      { s: { r: 3, c: 0 }, e: { r: 3, c: 5 } },
+      { s: { r: 12, c: 0 }, e: { r: 12, c: 5 } }
+    ],
+    [4, 13],
+    [1, 3],
+    5
+  );
+
+  // ==================== SHEET 2: PRIORITY FOCUS SKUs ====================
+  const s2Cols = [7, 10, 13, 15, 34, 10, 10, 10, 12, 11, 12, 13, 24, 28, 36];
+  const s2Rows = [
+    [isAr ? 'المنتجات ذات الأولوية القصوى — خطة إعادة التوريد ورفع التوفر' : 'Priority Focus SKUs — Restock & Uplift Action List', ...Array(14).fill('')],
+    [isAr ? `الفترة: ${periodStr}  |  عدد المنتجات المستهدفة: ${data.rankedFocusSkus.length}` : `Period: ${periodStr}  |  Opportunity SKUs: ${data.rankedFocusSkus.length}`, ...Array(14).fill('')],
+    [],
+    isAr
+      ? ['الترتيب', 'الكود', 'الفئة', 'البراند', 'اسم المنتج', 'MSL إلزامي', 'متوفر', 'إجمالي الفحص', 'نسبة التوفر %', 'مرات النقص', 'وحدات قابلة للاسترداد', 'أثر الرفع +%', 'الأولوية', 'أكثر السلاسل نقصاً', 'التوصية التنفيذية']
+      : ['Rank', 'Code', 'Category', 'Sub-Brand', 'Product Name', 'MSL', 'Avail', 'Checks', 'Avail %', 'OOS Checks', 'Recoverable', 'Overall Uplift', 'Priority', 'Top Missing Chains', 'Recommended Action']
+  ];
+  data.rankedFocusSkus.forEach((s, idx) => {
+    s2Rows.push([
+      idx + 1,
+      String(s.sr || ''),
+      s.ct,
+      s.sb,
+      isAr ? (s.ar || s.sk) : (s.sk || s.ar),
+      s.isMsl ? (isAr ? 'نعم' : 'Yes') : (isAr ? 'لا' : 'No'),
+      s.avail,
+      s.total,
+      s.pct / 100,
+      s.missingCount,
+      s.recoverableUnits,
+      s.overallUpliftPct / 100,
+      isAr ? translateRecPriorityAr(s.priority) : s.priority,
+      s.topMissingChainsText,
+      isAr ? translateRecActionAr(s.action) : s.action
+    ]);
+  });
+  attachSheet(
+    isAr ? 'المنتجات ذات الأولوية' : 'Priority Focus SKUs',
+    s2Rows,
+    s2Cols,
+    [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 14 } },
+      { s: { r: 1, c: 0 }, e: { r: 1, c: 14 } }
+    ],
+    [3],
+    [8, 11],
+    12
+  );
+
+  // ==================== SHEET 3: PRIORITY CHAINS & BRANCHES ====================
+  const s3Cols = [7, 26, 20, 16, 10, 11, 11, 13, 13, 12, 34];
+  const s3Rows = [
+    [isAr ? 'خطة تنفيذ السلاسل والفروع ذات الأولوية (تارجت 70%)' : 'Priority Chains & Branches Execution Plan (70% Target)', ...Array(10).fill('')],
+    [isAr ? `الفترة: ${periodStr}  |  السلاسل أقل من 70%: ${underChains.length}  |  الفروع أقل من 65%: ${underBranches.length}` : `Period: ${periodStr}  |  Chains < 70%: ${underChains.length}  |  Branches < 65%: ${underBranches.length}`, ...Array(10).fill('')],
+    [],
+    [isAr ? '▸ أولاً: ترتيب السلاسل التجارية حسب فجوة التوفر' : '▸ Part 1: Retail Chains Ranked by Availability Gap', ...Array(10).fill('')],
+    isAr
+      ? ['#', 'السلسلة التجارية', 'النطاق', 'الحالة', 'الزيارات', 'متوفر', 'إجمالي', 'نسبة التوفر %', 'نسبة MSL %', 'مرات النقص', 'التوصية التنفيذية']
+      : ['#', 'Retail Chain', 'Scope', 'Status', 'Visits', 'Avail', 'Checks', 'Avail %', 'MSL %', 'OOS Checks', 'Recommended Action']
+  ];
+  data.chains.forEach((c, idx) => {
+    const gap = Math.max(0, 70 - c.pct);
+    const status = c.pct < 45 ? (isAr ? 'P1 - أولوية قصوى' : 'P1 - Critical') : (c.pct < 70 ? (isAr ? 'P2 - متابعة' : 'P2 - Focus') : (isAr ? 'P3 - محقق التارجت' : 'P3 - On Target'));
+    const act = c.pct < 45
+      ? (isAr ? `تدخل عاجل مع إدارة السلسلة لسد فجوة ${gap.toFixed(1)}% وإعادة توريد الثلاجات` : `Urgent buyer intervention to close ${gap.toFixed(1)}% gap & restock freezers`)
+      : (c.pct < 70
+        ? (isAr ? `تكثيف زيارات المندوبين وإغلاق فجوة ${gap.toFixed(1)}% في الفروع الأقل` : `Increase merchandiser push to close ${gap.toFixed(1)}% gap`)
+        : (isAr ? 'الحفاظ على مستوى التوفر وحماية الـ Facings' : 'Defend shelf share & protect stock levels'));
+    s3Rows.push([idx + 1, c.name, isAr ? 'سلسلة' : 'Chain', status, c.visitCount, c.avail, c.total, c.pct / 100, c.mslPct / 100, c.missingUnits, act]);
+  });
+
+  const brSecRow = s3Rows.length + 1;
+  s3Rows.push([]);
+  s3Rows.push([isAr ? '▸ ثانياً: الفروع الأقل توفراً (الأولوية للزيارات الميدانية)' : '▸ Part 2: Priority Branches for Field Execution', ...Array(10).fill('')]);
+  const brHeaderRow = s3Rows.length;
+  s3Rows.push(isAr
+    ? ['#', 'اسم الفرع', 'السلسلة', 'المحافظة', 'الزيارات', 'متوفر', 'إجمالي', 'نسبة التوفر %', 'الفجوة عن 70%', 'مرات النقص', 'التوصية الميدانية']
+    : ['#', 'Branch Name', 'Chain', 'Governorate', 'Visits', 'Avail', 'Checks', 'Avail %', 'Gap to 70%', 'OOS Checks', 'Field Action']
+  );
+  data.branches.slice(0, 40).forEach((b, idx) => {
+    const gap = Math.max(0, 70 - b.pct);
+    const act = b.pct < 45
+      ? (isAr ? 'زيارة طوارئ ومراجعة حالة الثلاجة والطلبية فوراً' : 'Emergency field visit: audit freezer stock & trigger immediate reorder')
+      : (b.pct < 70
+        ? (isAr ? 'استكمال أصناف الـ MSL والبراندات الأساسية في الزيارة القادمة' : 'Close missing MSL & hero brand gaps on next visit')
+        : (isAr ? 'أداء ممتاز — استمرار المتابعة الدورية' : 'Strong compliance — maintain regular audit cadence'));
+    s3Rows.push([idx + 1, b.name, b.chain, b.gov, b.visitCount, b.avail, b.total, b.pct / 100, gap / 100, b.missingUnits, act]);
+  });
+
+  attachSheet(
+    isAr ? 'السلاسل والفروع' : 'Chains & Branches',
+    s3Rows,
+    s3Cols,
+    [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 10 } },
+      { s: { r: 1, c: 0 }, e: { r: 1, c: 10 } },
+      { s: { r: 3, c: 0 }, e: { r: 3, c: 10 } },
+      { s: { r: brSecRow, c: 0 }, e: { r: brSecRow, c: 10 } }
+    ],
+    [4, brHeaderRow],
+    [7, 8],
+    3
+  );
+
+  // ==================== SHEET 4: BRANDS & MERCHANDISERS ====================
+  const s4Cols = [7, 22, 16, 10, 11, 11, 13, 13, 14, 38];
+  const s4Rows = [
+    [isAr ? 'استراتيجية البراندات وخطة متابعة المندوبين' : 'Sub-Brand Uplift Strategy & Merchandiser Coaching Plan', ...Array(9).fill('')],
+    [isAr ? `الفترة: ${periodStr}  |  البراندات: ${data.subBrands.length}  |  المندوبين: ${data.merchandisers.length}` : `Period: ${periodStr}  |  Sub-Brands: ${data.subBrands.length}  |  Merchandisers: ${data.merchandisers.length}`, ...Array(9).fill('')],
+    [],
+    [isAr ? '▸ أولاً: استراتيجية البراندات الفرعية (تارجت 75%)' : '▸ Part 1: Sub-Brand Focus Strategy (75% Target)', ...Array(9).fill('')],
+    isAr
+      ? ['#', 'البراند الفرعي', 'الفئة', 'عدد SKUs', 'متوفر', 'إجمالي', 'نسبة التوفر %', 'نسبة MSL %', 'أثر الرفع +%', 'الاستراتيجية المقترحة']
+      : ['#', 'Sub-Brand', 'Category', 'SKUs', 'Avail', 'Checks', 'Avail %', 'MSL %', 'Overall Uplift', 'Recommended Strategy']
+  ];
+  data.subBrands.forEach((sb, idx) => {
+    s4Rows.push([
+      idx + 1, sb.sb, sb.ct, sb.skus.size, sb.avail, sb.total,
+      sb.pct / 100, sb.mslPct !== null ? sb.mslPct / 100 : 0, sb.uplift / 100,
+      isAr ? translateRecActionAr(sb.strategy) : sb.strategy
+    ]);
+  });
+
+  const mcSecRow = s4Rows.length + 1;
+  s4Rows.push([]);
+  s4Rows.push([isAr ? '▸ ثانياً: خطة متابعة وتدريب المندوبين (مرتبة من الأقل توفراً)' : '▸ Part 2: Merchandiser Coaching & Follow-Up Plan', ...Array(9).fill('')]);
+  const mcHeaderRow = s4Rows.length;
+  s4Rows.push(isAr
+    ? ['#', 'اسم المندوب', 'الأولوية', 'الزيارات', 'متوفر', 'إجمالي', 'نسبة التوفر %', 'الفجوة عن 70%', 'مرات النقص', 'خطة المتابعة']
+    : ['#', 'Merchandiser', 'Priority', 'Visits', 'Avail', 'Checks', 'Avail %', 'Gap to 70%', 'OOS Checks', 'Coaching Action']
+  );
+  data.merchandisers.forEach((m, idx) => {
+    const gap = Math.max(0, 70 - m.pct);
+    const prio = m.pct < 45 ? (isAr ? 'P1 - أولوية قصوى' : 'P1 - Urgent Coaching') : (m.pct < 65 ? (isAr ? 'P2 - متابعة' : 'P2 - Follow-up') : (isAr ? 'P3 - أداء جيد' : 'P3 - On Track'));
+    const act = m.pct < 45
+      ? (isAr ? 'زيارة ميدانية مشتركة مع المشرف ومراجعة أسباب النقص المتكرر' : 'Joint field coaching with supervisor; audit recurring OOS outlets')
+      : (m.pct < 65
+        ? (isAr ? 'تحديد قائمة بأهم 5 أصناف ناقصة في خط السير لرفع التوفر' : 'Assign top 5 OOS focus SKUs across route to push above 70%')
+        : (isAr ? 'أداء قوي — الحفاظ على الانضباط ومشاركة أفضل الممارسات' : 'Strong execution — maintain standards & share best practices'));
+    s4Rows.push([idx + 1, m.name, prio, m.visitCount, m.avail, m.total, m.pct / 100, gap / 100, m.total - m.avail, act]);
+  });
+
+  attachSheet(
+    isAr ? 'البراندات والمندوبين' : 'Brands & Merchandisers',
+    s4Rows,
+    s4Cols,
+    [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 9 } },
+      { s: { r: 1, c: 0 }, e: { r: 1, c: 9 } },
+      { s: { r: 3, c: 0 }, e: { r: 3, c: 9 } },
+      { s: { r: mcSecRow, c: 0 }, e: { r: mcSecRow, c: 9 } }
+    ],
+    [4, mcHeaderRow],
+    [6, 7],
+    2
+  );
+
+  const safeDate = String(ACTIVE_DATE || '2026').replace(/[^0-9A-Za-z_-]/g, '');
+  const fname = isAr
+    ? `FRONERI_Recommendations_AR_${safeDate}.xlsx`
+    : `FRONERI_Recommendations_EN_${safeDate}.xlsx`;
+  XLSX.writeFile(wb, fname);
+  if (typeof showImportToast === 'function') {
+    showImportToast(isAr ? `تم تصدير خطة التوصيات (عربي): ${fname}` : `Exported Recommendations Action Plan: ${fname}`);
+  }
+}
+
 function toggleAskAIDrawer(forceState = null) {
   const drawer = document.getElementById('aiDrawer');
   const backdrop = document.getElementById('aiDrawerBackdrop');
@@ -11652,12 +12699,92 @@ function buildClusterIcon(cluster) {
   });
 }
 
+function hasProductScopeFilter() {
+  return !!(filters.ct.size || filters.sb.size || filters.sk.size);
+}
+
+function buildFilteredSelectionCardHtml(categoriesMap, brandsMap, skusMap) {
+  let out = '';
+  const hasFilter = hasProductScopeFilter();
+
+  // Category availability chips (always helpful, highlighted when filtered)
+  if (categoriesMap && categoriesMap.size) {
+    const cats = ['Nestle', 'Mondelez', 'Dolce'].filter(c => categoriesMap.has(c));
+    if (cats.length) {
+      out += `<div class="bap-cat-strip">${cats.map(c => {
+        const st = categoriesMap.get(c);
+        const p = statPct(st.avail, st.total);
+        const col = STACK_BRAND_COLORS[c] || '#ef4a28';
+        return `<div class="bap-cat-chip"><span style="color:${col};font-weight:800;">${escHtml(c)}</span><b>${p}%</b></div>`;
+      }).join('')}</div>`;
+    }
+  }
+
+  if (!hasFilter) return out;
+
+  const rows = [];
+  if (filters.sk.size && skusMap) {
+    Array.from(skusMap.values())
+      .sort((a, b) => statPct(b.avail, b.total) - statPct(a.avail, a.total))
+      .slice(0, 8)
+      .forEach(s => {
+        const p = statPct(s.avail, s.total);
+        const col = p >= 60 ? '#16A34A' : (p >= 40 ? '#F59E0B' : '#DC2626');
+        rows.push(`<div class="bap-filtered-row"><span title="${escHtml(s.name)}">🍦 ${escHtml(s.name)}</span><b style="color:${col};">${p}% (${s.avail}/${s.total})</b></div>`);
+      });
+  } else if (filters.sb.size && brandsMap) {
+    Array.from(brandsMap.values())
+      .sort((a, b) => statPct(b.avail, b.total) - statPct(a.avail, a.total))
+      .slice(0, 8)
+      .forEach(b => {
+        const p = statPct(b.avail, b.total);
+        const col = p >= 60 ? '#16A34A' : (p >= 40 ? '#F59E0B' : '#DC2626');
+        rows.push(`<div class="bap-filtered-row"><span title="${escHtml(b.name)}">🏷️ ${escHtml(b.name)}</span><b style="color:${col};">${p}% (${b.avail}/${b.total})</b></div>`);
+      });
+  } else if (filters.ct.size && categoriesMap) {
+    Array.from(categoriesMap.values())
+      .sort((a, b) => statPct(b.avail, b.total) - statPct(a.avail, a.total))
+      .forEach(c => {
+        const p = statPct(c.avail, c.total);
+        const col = p >= 60 ? '#16A34A' : (p >= 40 ? '#F59E0B' : '#DC2626');
+        rows.push(`<div class="bap-filtered-row"><span>📦 ${escHtml(c.name)}</span><b style="color:${col};">${p}% (${c.avail}/${c.total})</b></div>`);
+      });
+  }
+
+  if (rows.length) {
+    const scopeTitle = filters.sk.size ? 'Filtered Product(s) in Location'
+      : (filters.sb.size ? 'Filtered Brand(s) in Location' : 'Filtered Category in Location');
+    out += `<div class="bap-filtered-box"><div class="bap-filtered-title">🎯 ${scopeTitle}</div>${rows.join('')}</div>`;
+  }
+  return out;
+}
+
+function updateMapScopeBanner(filteredRows) {
+  const banner = document.getElementById('mapScopeBanner');
+  if (!banner) return;
+  if (!hasProductScopeFilter()) {
+    banner.classList.remove('visible');
+    banner.innerHTML = '';
+    return;
+  }
+  let av = 0;
+  for (let i = 0; i < filteredRows.length; i++) if (filteredRows[i][7]) av++;
+  const pct = filteredRows.length ? ((av / filteredRows.length) * 100).toFixed(1) : '0.0';
+  const tags = [];
+  filters.ct.forEach(v => tags.push(`<span class="map-scope-tag">📦 ${escHtml(v)}</span>`));
+  filters.sb.forEach(v => tags.push(`<span class="map-scope-tag">🏷️ ${escHtml(v)}</span>`));
+  filters.sk.forEach(idx => tags.push(`<span class="map-scope-tag">🍦 ${escHtml(getFilterDisplayLabel('sk', idx))}</span>`));
+  banner.innerHTML = `<strong>📍 Map Filtered Scope:</strong> ${tags.join(' ')} <span style="margin-inline-start:auto; font-weight:800; color:var(--brand-deep);">${pct}% (${av.toLocaleString()}/${filteredRows.length.toLocaleString()})</span>`;
+  banner.classList.add('visible');
+}
+
 function clusterPopupHtml(cluster, clusterIndex) {
   const avgPct = cluster.avgPct;
   const barCol = avgPct >= 60 ? '#16A34A' : (avgPct >= 40 ? '#F59E0B' : '#DC2626');
   const uniqueBranches = [...new Set(cluster.items.map(it => it.branch))];
   const tagsHtml = uniqueBranches.slice(0, 12).map(b => `<span class="cluster-branch-tag">${escHtml(b)}</span>`).join('') +
     (uniqueBranches.length > 12 ? `<span class="cluster-branch-tag">+${uniqueBranches.length - 12} more</span>` : '');
+  const filteredBreakdown = buildFilteredSelectionCardHtml(cluster.categories, cluster.brands, cluster.skus);
   return `<div class="branch-map-popup branch-analysis-popup">
     <div class="bap-head">
       <strong>🫧 Cluster Analysis</strong>
@@ -11668,6 +12795,7 @@ function clusterPopupHtml(cluster, clusterIndex) {
       <div class="bap-kpi"><span>Total Visits</span><b>${cluster.totalVisits.toLocaleString()}</b></div>
     </div>
     <div class="bap-bar"><i style="width:${Math.min(100, Math.round(avgPct))}%; background:${barCol};"></i></div>
+    ${filteredBreakdown}
     <div class="cluster-popup-bands">
       <div class="cluster-band-pill high">High: ${cluster.high}</div>
       <div class="cluster-band-pill med">Med: ${cluster.med}</div>
@@ -11739,6 +12867,9 @@ function drawMapClusters() {
       let totalAvail = 0, totalChecks = 0, totalVisits = 0;
       let best = null, worst = null;
       const countedBranches = new Set();
+      const clusterCats = new Map();
+      const clusterBrands = new Map();
+      const clusterSkus = new Map();
 
       c.items.forEach(it => {
         sumLat += it.lat;
@@ -11756,6 +12887,28 @@ function drawMapClusters() {
           const p = it.stats.total > 0 ? (it.stats.avail / it.stats.total) * 100 : 0;
           if (!best || p > best.pct) best = { name: it.branch, pct: p };
           if (!worst || p < worst.pct) worst = { name: it.branch, pct: p };
+
+          if (it.stats.categories) {
+            it.stats.categories.forEach((v, k) => {
+              let x = clusterCats.get(k);
+              if (!x) { x = { name: v.name, avail: 0, total: 0 }; clusterCats.set(k, x); }
+              x.avail += v.avail; x.total += v.total;
+            });
+          }
+          if (it.stats.brands) {
+            it.stats.brands.forEach((v, k) => {
+              let x = clusterBrands.get(k);
+              if (!x) { x = { name: v.name, avail: 0, total: 0 }; clusterBrands.set(k, x); }
+              x.avail += v.avail; x.total += v.total;
+            });
+          }
+          if (it.stats.skus) {
+            it.stats.skus.forEach((v, k) => {
+              let x = clusterSkus.get(k);
+              if (!x) { x = { name: v.name, avail: 0, total: 0 }; clusterSkus.set(k, x); }
+              x.avail += v.avail; x.total += v.total;
+            });
+          }
         }
       });
 
@@ -11766,7 +12919,10 @@ function drawMapClusters() {
         high, med, low, none,
         totalAvail, totalChecks, totalVisits,
         avgPct: totalChecks > 0 ? (totalAvail / totalChecks) * 100 : 0,
-        best, worst
+        best, worst,
+        categories: clusterCats,
+        brands: clusterBrands,
+        skus: clusterSkus
       };
       const idx = ACTIVE_CLUSTERS.length;
       ACTIVE_CLUSTERS.push(clusterObj);
@@ -11919,6 +13075,7 @@ function buildBranchAnalysis(rows) {
         visits: new Set(),
         mc: new Map(),
         chains: new Map(),
+        categories: new Map(),
         brands: new Map(),
         skus: new Map()
       };
@@ -11933,7 +13090,13 @@ function buildBranchAnalysis(rows) {
 
     const sku = DATA.meta.skus[r[5]];
     if (!sku) continue;
-    const brandName = sku.sb || sku.ct || 'Unknown';
+    const catName = sku.ct || 'Unknown';
+    let cSt = s.categories.get(catName);
+    if (!cSt) { cSt = { name: catName, total: 0, avail: 0 }; s.categories.set(catName, cSt); }
+    cSt.total += 1;
+    cSt.avail += av;
+
+    const brandName = getSkuBrandName(sku) || 'Unknown';
     let b = s.brands.get(brandName);
     if (!b) { b = { name: brandName, total: 0, avail: 0 }; s.brands.set(brandName, b); }
     b.total += 1;
@@ -11998,6 +13161,7 @@ function branchPopupHtml(branch, stats, point, pointIndex, pointCount) {
       <div class="bap-kpi"><span>Visits</span><b>${stats.visits.size}</b></div>
     </div>
     <div class="bap-bar"><i style="width:${pct}%; background:${barColor};"></i></div>
+    ${buildFilteredSelectionCardHtml(stats.categories, stats.brands, stats.skus)}
     <div class="bap-row"><span>Coordinator</span><b>${escHtml(mcName || '—')}</b></div>
     <div class="bap-row"><span>Branch</span><b>${escHtml(branch)}</b></div>
     <div class="bap-row"><span>Checks</span><b>${avail.toLocaleString()} / ${total.toLocaleString()}</b></div>`;
@@ -12032,6 +13196,7 @@ function renderBranchMap() {
   branchMapMarkers = [];
 
   const filteredRows = getFilteredRows();
+  updateMapScopeBanner(filteredRows);
   const branchAnalysis = buildBranchAnalysis(filteredRows);
   const visibleBranchIdx = new Set(filteredRows.map(r => r[4]));
   const visibleBranches = Array.from(visibleBranchIdx)
@@ -12199,6 +13364,19 @@ const I18N_AR = {
   "🛰️ Satellite": "🛰️ قمر صناعي",
   "🫧 Clustering: ON": "🫧 التجميع: مُفعّل",
   "📍 Clustering: OFF": "📍 التجميع: مُتوقف",
+  "📈 Daily Availability Trend (Click Point to Filter Day)": "📈 ترند التوفر اليومي التفاعلي (اضغط على أي يوم للفلترة)",
+  "Overall & MSL": "الإجمالي و MSL",
+  "By Category": "حسب الفئة",
+  "Category": "الفئة (Category)",
+  "Brand": "البراند (Brand)",
+  "Product": "المنتج (Product)",
+  "Search Brand...": "ابحث عن البراند...",
+  "Search Product (AR / EN)...": "ابحث عن المنتج (عربي / إنجليزي)...",
+  "Export Action Plan (EN .xlsx)": "تصدير الخطة (إنجليزي .xlsx)",
+  "📍 Map Filtered Scope:": "📍 نطاق الفلترة على الخريطة:",
+  "🎯 Filtered Product(s) in Location": "🎯 نسبة المنتج المفلتر في الفرع",
+  "🎯 Filtered Brand(s) in Location": "🎯 نسبة البراند المفلتر في الفرع",
+  "🎯 Filtered Category in Location": "🎯 نسبة الفئة المفلترة في الفرع",
   "🫧 Cluster Analysis": "🫧 تحليل المجموعة (Cluster)",
   "Avg Availability": "متوسط التوفر",
   "Total Visits": "إجمالي الزيارات",
@@ -13484,17 +14662,37 @@ function buildView(dateISO, mode) {
 function snapshotFiltersByValue() {
   const snap = {};
   for (const key of Object.keys(filters)) {
-    snap[key] = Array.from(filters[key]).map(i => (DATA.meta[key] || [])[i]).filter(v => v !== undefined);
+    if (key === 'ct' || key === 'sb') {
+      snap[key] = Array.from(filters[key]);
+    } else if (key === 'sk') {
+      snap[key] = Array.from(filters[key]).map(i => {
+        const s = (DATA.meta.skus || [])[i];
+        return s ? (String(s.sr) + '|' + cleanKey(s.ar)) : null;
+      }).filter(Boolean);
+    } else {
+      snap[key] = Array.from(filters[key]).map(i => (DATA.meta[key] || [])[i]).filter(v => v !== undefined);
+    }
   }
   return snap;
 }
 function restoreFiltersByValue(snap) {
   for (const key of Object.keys(filters)) {
     filters[key].clear();
-    const values = DATA.meta[key] || [];
-    for (const v of snap[key] || []) {
-      const idx = values.indexOf(v);
-      if (idx >= 0) filters[key].add(idx);
+    if (key === 'ct' || key === 'sb') {
+      const validSet = new Set(getDerivedOptions(key).map(o => o.val));
+      for (const v of snap[key] || []) if (validSet.has(v)) filters[key].add(v);
+    } else if (key === 'sk') {
+      const lookup = new Map((DATA.meta.skus || []).map((s, i) => [String(s.sr) + '|' + cleanKey(s.ar), i]));
+      for (const v of snap[key] || []) {
+        const idx = lookup.get(v);
+        if (idx !== undefined) filters[key].add(idx);
+      }
+    } else {
+      const values = DATA.meta[key] || [];
+      for (const v of snap[key] || []) {
+        const idx = values.indexOf(v);
+        if (idx >= 0) filters[key].add(idx);
+      }
     }
   }
 }
@@ -15058,7 +16256,7 @@ window.addEventListener('resize', () => { if (branchMap) setTimeout(() => branch
 </script>
 <script id="filterbar-v3-js">
 (function () {
-  var KEYS = ['ch', 'br', 'mc'];
+  var KEYS = ['ch', 'br', 'mc', 'sb', 'sk'];
   function isAr() { try { return typeof CURRENT_LANG !== 'undefined' && CURRENT_LANG === 'ar'; } catch (e) { return false; } }
   function closeAll(except) {
     document.querySelectorAll('.slicer-dd.open').forEach(function (d) { if (d !== except) d.classList.remove('open'); });
@@ -15095,7 +16293,10 @@ window.addEventListener('resize', () => { if (branchMap) setTimeout(() => branch
       var el = document.getElementById('ddSum-' + k); if (!el) return;
       var n = filters[k].size, t;
       if (!n) t = isAr() ? 'الكل' : 'All';
-      else if (n === 1) t = (DATA.meta[k] || [])[Array.from(filters[k])[0]] || '';
+      else if (n === 1) {
+        var firstVal = Array.from(filters[k])[0];
+        t = (typeof getFilterDisplayLabel === 'function') ? getFilterDisplayLabel(k, firstVal) : ((DATA.meta[k] || [])[firstVal] || '');
+      }
       else t = n + (isAr() ? ' محدد' : ' selected');
       el.textContent = t; el.title = t;
       el.closest('.slicer-dd').classList.toggle('has-sel', n > 0);
